@@ -6,8 +6,8 @@
 
 Marketplace: Amazon India (the Label Cropper also reads Flipkart and Meesho labels).
 Fees, GST and settlement formats are India-specific.
-Pricing: free tools need no account. Starter ₹199/month (or ₹999/year), Pro ₹499/month
-(or ₹2,499/year).
+Pricing: free tools need no account. Starter ₹199/month (or ₹2,149/year), Pro ₹499/month
+(or ₹5,389/year).
 
 ## Free calculators
 
@@ -54,6 +54,5 @@ Pricing: free tools need no account. Starter ₹199/month (or ₹999/year), Pro 
 ## About
 
 - [Pricing](https://sellertoolsindia.com/pricing): plans and what each one includes
-- [What's new](https://sellertoolsindia.com/changelog): release notes
 - [Privacy](https://sellertoolsindia.com/privacy): what is collected, and why uploaded files are not
 - [Contact](https://sellertoolsindia.com/contact): support email

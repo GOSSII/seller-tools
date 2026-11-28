@@ -35,7 +35,7 @@ Please enable:
 - The Subscriptions product, including the `subscription.*` webhook events
   (activated, charged, cancelled, completed, halted, paused, resumed)
 
-Our plans are ₹199/month and ₹999/year (Starter) and ₹499/month and ₹2,499/year
+Our plans are ₹199/month and ₹2,149/year (Starter) and ₹499/month and ₹5,389/year
 (Pro) — standard low-value SaaS subscriptions, no high-risk category.
 
 If anything further is needed from our side (KYC documents, business details,

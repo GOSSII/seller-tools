@@ -45,7 +45,7 @@ const PORT = 8907;
    noindex by nature and must never be pre-rendered into a static file. */
 const ROUTES = [
   '',
-  'pricing', 'changelog',
+  'pricing',
   // calculators (CALCS)
   'profit', 'fba-fee', 'fba-storage', 'acos', 'break-even-acos', 'advertising-roi',
   'marketing-budget', 'launch-budget', 'coupon-roi', 'price-bands', 'target-price',
@@ -217,15 +217,14 @@ function writeLlms(meta) {
     '',
     'Marketplace: Amazon India (the Label Cropper also reads Flipkart and Meesho labels).',
     'Fees, GST and settlement formats are India-specific.',
-    'Pricing: free tools need no account. Starter ₹199/month (or ₹999/year), Pro ₹499/month',
-    '(or ₹2,499/year).',
+    'Pricing: free tools need no account. Starter ₹199/month (or ₹2,149/year), Pro ₹499/month',
+    '(or ₹5,389/year).',
     '',
     ...LLMS_GROUPS.flatMap(([heading, routes]) => [
       `## ${heading}`, '', ...routes.map(line).filter(Boolean), '',
     ]),
     '## About', '',
     `- [Pricing](${ORIGIN}/pricing): plans and what each one includes`,
-    `- [What's new](${ORIGIN}/changelog): release notes`,
     `- [Privacy](${ORIGIN}/privacy): what is collected, and why uploaded files are not`,
     `- [Contact](${ORIGIN}/contact): support email`,
     '',
