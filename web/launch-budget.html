@@ -1496,6 +1496,9 @@ const CATS = [
 ].map(([key,name,referral,b,tacos,amzCat,verified,closeGroup])=>({key,name,referral,bench:{low:b[0],median:b[1],high:b[2]},tacos,amzCat,verified:!!verified,closeGroup:closeGroup||"std"}));
 
 const CATMAP = Object.fromEntries(CATS.map(c=>[c.key,c]));
+/* Shown under every calculator's Category field: Amazon's 0% referral fee up
+   to ₹1,000 (from 16 Mar 2026) does not cover every category. */
+const CAT_HINT="Most categories pay 0% referral fee up to ₹1,000 (since 16 March 2026). Electronic devices, mobile phones, laptops and large appliances still pay it at every price.";
 /* Closing fees (Table 1 for Easy Ship / Self-Ship / Seller Flex, Table 2 for
    fulfilment centre). Bands are on item price including shipping charges.
    FBA "select fee categories" pay less in the two lowest bands; we apply the
@@ -1656,7 +1659,7 @@ const CALCS = [
   fields:[
     {k:"sp",label:"Selling Price (₹)",t:"num",d:999},
     {k:"cost",label:"Product Cost (₹)",t:"num",d:400},
-    {k:"cat",label:"Category",t:"sel",o:catOptions,d:"electronics",full:1},
+    {k:"cat",label:"Category",t:"sel",o:catOptions,d:"home-kitchen",full:1,hint:CAT_HINT},
     {k:"kg",label:"Weight (kg)",t:"num",dec:1,d:0.5},
     {k:"L",label:"Length (cm)",t:"num",dec:1,d:20},
     {k:"W",label:"Width (cm)",t:"num",dec:1,d:15},
@@ -1782,7 +1785,7 @@ const CALCS = [
   desc:"Estimate FBA fees, fulfilment costs, and net settlement before scaling SKUs.",
   fields:[
     {k:"sp",label:"Selling Price (₹)",t:"num",d:999,full:1},
-    {k:"cat",label:"Category",t:"sel",o:catOptions,d:"electronics",full:1},
+    {k:"cat",label:"Category",t:"sel",o:catOptions,d:"home-kitchen",full:1,hint:CAT_HINT},
     {k:"kg",label:"Weight (kg)",t:"num",dec:1,d:0.5},
     {k:"L",label:"Length (cm)",t:"num",dec:1,d:20},
     {k:"W",label:"Width (cm)",t:"num",dec:1,d:15},
@@ -2046,7 +2049,7 @@ const CALCS = [
   desc:"Turn a revenue target and a TACoS you choose into a monthly, weekly and daily ad budget.",
   fields:[
     {k:"revenue",label:"Monthly Revenue Target (₹)",t:"num",d:500000,full:1},
-    {k:"cat",label:"Category",t:"sel",o:catOptions,d:"electronics",full:1},
+    {k:"cat",label:"Category",t:"sel",o:catOptions,d:"home-kitchen",full:1,hint:CAT_HINT},
     {k:"custom",label:"Your TACoS % (optional)",t:"num",dec:1,d:0,full:1,
       hint:"Use your own TACoS from Multi-Month Trends or your ad reports. Left blank, this tool falls back to a rough starting figure for the category — a placeholder, not a researched benchmark."},
   ],
@@ -2183,7 +2186,7 @@ const CALCS = [
   fields:[
     {k:"sp",label:"Planned Price (₹)",t:"num",d:999},
     {k:"cost",label:"Product Cost (₹)",t:"num",d:400},
-    {k:"cat",label:"Category",t:"sel",o:catOptions,d:"electronics",full:1},
+    {k:"cat",label:"Category",t:"sel",o:catOptions,d:"home-kitchen",full:1,hint:CAT_HINT},
     {k:"kg",label:"Weight (kg)",t:"num",dec:1,d:0.5},
     {k:"size",label:"Size",t:"seg",o:[{v:"standard",l:"Standard"},{v:"large",l:"Large"},{v:"oversize",l:"Oversize"}],d:"standard"},
     {k:"ful",label:"Fulfillment",t:"seg",o:[{v:"self",l:"Self"},{v:"easyship",l:"Easy Ship"},{v:"fba",l:"FBA"}],d:"self",full:1},
@@ -2259,7 +2262,7 @@ const CALCS = [
     {k:"target",label:"Target Value",t:"num",dec:1,d:20,
       hint:"Reads as a percentage when Target Type is “Margin %”, and as a rupee amount when it is “Profit ₹”."},
     {k:"cost",label:"Product Cost (₹)",t:"num",d:400},
-    {k:"cat",label:"Category",t:"sel",o:catOptions,d:"electronics",full:1},
+    {k:"cat",label:"Category",t:"sel",o:catOptions,d:"home-kitchen",full:1,hint:CAT_HINT},
     {k:"kg",label:"Weight (kg)",t:"num",dec:1,d:0.5},
     {k:"size",label:"Size",t:"seg",o:[{v:"standard",l:"Standard"},{v:"large",l:"Large"},{v:"oversize",l:"Oversize"}],d:"standard"},
     {k:"ful",label:"Fulfillment",t:"seg",o:[{v:"self",l:"Self"},{v:"easyship",l:"Easy Ship"},{v:"fba",l:"FBA"}],d:"self",full:1},
