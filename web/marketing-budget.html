@@ -1276,6 +1276,17 @@
     .xh *,.xh *::before,.xh *::after{animation:none!important;transition:none!important}
     .xh.xjs .xrv{opacity:1;transform:none}
   }
+  /* scroll progress + back to top (bottom-left) */
+  .totop{position:fixed;left:22px;bottom:22px;z-index:60;width:54px;height:54px;border:0;padding:0;border-radius:50%;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 12px 26px -10px rgba(0,0,0,.55);opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity .25s,transform .25s}
+  .totop.show{opacity:1;transform:none;pointer-events:auto}
+  .totop svg.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+  .totop .trk{fill:none;stroke:#3A3D45;stroke-width:3}
+  .totop .pbar{fill:none;stroke:var(--or);stroke-width:3;stroke-linecap:round}
+  .totop .arw{width:20px;height:20px;transition:transform .2s}
+  @media(hover:hover){.totop:hover .arw{transform:translateY(-3px)}}
+  .totop:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+  @media(max-width:600px){.totop{left:14px;bottom:14px;width:48px;height:48px}}
+  @media print{.totop{display:none}}
 </style>
 </head>
 <body>
@@ -13874,6 +13885,15 @@ window.addEventListener("unhandledrejection",e=>{
   sendPing();
   if(!handled) route();
 })();
+</script>
+<button class="totop" id="totop" type="button" aria-label="Back to top"><svg class="ring" viewBox="0 0 54 54" aria-hidden="true"><circle class="trk" cx="27" cy="27" r="25"/><circle class="pbar" id="totopBar" cx="27" cy="27" r="25" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(()=>{const b=document.getElementById('totop'),bar=document.getElementById('totopBar');if(!b)return;let t=0;
+const up=()=>{t=0;const max=document.documentElement.scrollHeight-innerHeight,p=max>0?Math.min(1,scrollY/max):0;bar.style.strokeDashoffset=100-p*100;b.classList.toggle('show',max>innerHeight*.5&&scrollY>innerHeight*.6)};
+const q=()=>{if(!t)t=requestAnimationFrame(up)};
+addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('hashchange',q);
+if('ResizeObserver' in window)new ResizeObserver(q).observe(document.body);up();
+b.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));})();
 </script>
 </body>
 </html>
