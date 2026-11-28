@@ -1445,7 +1445,7 @@
                 <div class="lc-row"><label class="lc-ck"><input type="checkbox" id="lc-a-inv"> Include invoice (next page)</label><i class="lc-tip" tabindex="0" role="img" aria-label="Prints each order's invoice on the page after its label." data-tip="Prints each order's invoice on the page after its label.">i</i></div>
                 <details class="lc-more lc-amore">
                 <summary>Label position &amp; layout</summary>
-                <div class="lc-row lc-stack">
+                <div class="lc-row lc-stack" hidden="">
                   <label for="lc-preset" class="lc-rowh">Label position on the page</label>
                   <select id="lc-preset"><option value="es-quadrant">Easy Ship — label only (top-left quarter)</option><option value="top-half">Top half of page</option><option value="left-half">Left half of page</option><option value="full" selected="">Full page (resize to 4×6) — Recommended for Amazon labels</option><option value="custom">Custom (set % below)</option></select>
                   <div class="cropgrid lc-cropgrid" id="lc-cropgrid" hidden="">
@@ -9281,7 +9281,9 @@ function lcBody(){
   backBtn.hidden=false;
   let saved={};
   try{saved=JSON.parse(localStorage.getItem("lc_crop")||"{}");}catch(e){}
-  const preset=saved.preset||"full";
+  // 4×6 only (2026-11-29): the label-position choice is gone; every page is
+  // the full page resized to 4×6.
+  const preset="full";
   const c=Object.assign({},CROP_PRESETS[preset]||CROP_PRESETS["es-quadrant"],saved.custom&&preset==="custom"?saved.custom:{});
   // Legacy "yes" (before the position option) becomes the new default.
   const skuPosSaved=saved.skuPrint==="yes"?"mid":(saved.skuPrint||"mid");
@@ -9388,7 +9390,7 @@ function lcBody(){
                 ${ck("lc-a-inv",invSaved.a.inc,"Include invoice (next page)","Prints each order's invoice on the page after its label.")}
                 <details class="lc-more lc-amore">
                 <summary>Label position &amp; layout</summary>
-                <div class="lc-row lc-stack">
+                <div class="lc-row lc-stack" hidden>
                   <label for="lc-preset" class="lc-rowh">Label position on the page</label>
                   <select id="lc-preset">${Object.entries(CROP_PRESETS).map(([k,p])=>`<option value="${k}"${k===preset?" selected":""}>${esc(p.name)}</option>`).join("")}</select>
                   <div class="cropgrid lc-cropgrid" id="lc-cropgrid"${preset==="custom"?"":" hidden"}>
@@ -9785,7 +9787,10 @@ function lcBody(){
             // in its text layer.
             // "Amazon (or other)" still names the marketplace, but every page
             // keeps the crop settings — the tool as it was.
-            info.plat=platMode==="auto"||platMode==="amazon"?lcPlatOf(text):platMode;
+            // The tab only decides pages whose marketplace can't be read: a
+            // page that says Flipkart is Flipkart even on the Meesho tab.
+            const det=lcPlatOf(text); info.det=det;
+            info.plat=platMode==="auto"||platMode==="amazon"?det:(det==="flipkart"||det==="meesho"?det:platMode);
             info.inv=invRe.test(text)&&!(is4x6&&(info.plat==="flipkart"||info.plat==="meesho"));
             if(info.plat==="flipkart"&&/Shopsy/i.test(text)) info.mkt="Shopsy";
             if((info.plat==="flipkart"||info.plat==="meesho")&&platMode!=="amazon"&&!is4x6
