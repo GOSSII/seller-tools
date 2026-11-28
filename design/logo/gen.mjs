@@ -37,6 +37,8 @@ const files={
     +`<text x="104" y="98" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="31" letter-spacing="-1" fill="#16181D">Seller</text>`
     +`<text x="104" y="128" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="31" letter-spacing="-1" fill="#FF5B14">Tools</text>`
     +`<text x="106" y="146" font-family="JetBrains Mono, Menlo, monospace" font-weight="700" font-size="10.5" letter-spacing="4.2" fill="#62656D">INDIA</text>`,"0 0 200 200"),
+  // app / home-screen icon: the full parcel on an ink tile, as in the site header
+  "app-icon.svg": wrap(`<rect width="100" height="100" rx="22" fill="#16181D"/><g transform="translate(11 9) scale(.78)">${parcel()}</g>`),
   "mono.svg": wrap(parcel({stamp:"#FFFFFF",label:false,c:{t:"#16181D",l:"#16181D",r:"#16181D",tape:"#3A3D45",edge:"#3A3D45"}})),
 };
 for(const [n,s] of Object.entries(files)) fs.writeFileSync(path.join(OUT,n),s);
