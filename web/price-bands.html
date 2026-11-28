@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="/icon-192.png">
 <title>Amazon Price Band Optimizer — Seller Tools India</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Calistoga&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
 <meta name="description" content="Amazon India fees can change sharply at specific selling-price bands. Many categories currently have lower or zero referral fees up to ₹1,000, while the exact threshold and rate depend on category. Compare nearby prices to see which gives the highest estimated contribution per unit.">
 <link rel="canonical" href="https://sellertoolsindia.com/price-bands">
 <meta property="og:title" content="Amazon Price Band Optimizer — Seller Tools India">
@@ -926,6 +926,356 @@
 .tk-job a .ar{opacity:.6;transition:transform .18s}
 .tk-job a:hover .ar{transform:translateX(4px);opacity:1}
 
+
+  /* ============================================================
+     V3 THEME (2026-11-28) — warm paper, ink, one orange accent.
+     Overrides the base look for every page; layout rules above
+     are untouched.
+     ============================================================ */
+  :root{
+    --ink:#16181D; --muted:#62656D; --faint:#7E8189;
+    --line:#E3DFD7; --bg:#F4F2EE; --card:#fff;
+    --blue:#C2410C; --blue-soft:#FFEDE3; --blue-line:#FBCFB6;
+    --green:#0E8A45; --green-soft:#E2F5EA; --green-line:#B5E2C6;
+    --or:#FF5B14; --or2:#FF8A3D; --orsoft:#FFE6D8;
+    --kraft:#C99A5C; --kraft3:#A57638; --tape:#E9D7B4;
+    --fs:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --fm:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --fh:"Permanent Marker",cursive;
+  }
+  body{font-family:var(--fs);background:var(--bg)}
+  :focus-visible{outline-color:var(--or)}
+  ::selection{background:var(--orsoft)}
+
+  /* header: floating dark pill */
+  header{background:transparent;border:0;padding:10px 10px 0;pointer-events:none}
+  header .mast{pointer-events:auto;max-width:1180px;margin:0 auto;background:rgba(22,24,29,.95);
+    backdrop-filter:saturate(1.3) blur(12px);-webkit-backdrop-filter:saturate(1.3) blur(12px);
+    border-radius:999px;padding:0 8px 0 14px;min-height:58px;color:#fff;
+    box-shadow:0 14px 36px -18px rgba(0,0,0,.5)}
+  @media(min-width:600px){header{padding:14px 16px 0}header .mast{min-height:62px;padding:0 10px 0 18px}}
+  .brand{color:#fff;font-variation-settings:"wdth" 108}
+  .logo{background:var(--kraft);color:var(--ink);border-radius:10px;width:34px;height:34px;position:relative;
+    font-family:var(--fm);box-shadow:inset 0 -3px 0 var(--kraft3)}
+  .logo::after{content:"";position:absolute;left:0;right:0;top:13px;height:6px;background:var(--tape);opacity:.75}
+  .logo{isolation:isolate}.logo::after{z-index:-1}
+  .back{color:#C9CBD1}
+  .back:hover{color:#fff}
+  .xnav{display:none;gap:22px;font-size:14.5px;color:#C9CBD1;margin-left:auto;margin-right:6px}
+  .xnav a:hover{color:#fff}
+  @media(min-width:1000px){.xnav{display:flex}}
+  .hdr-login{background:var(--or);color:var(--ink);border-radius:999px;min-height:42px;padding:0 18px}
+  .hdr-user{border-radius:999px;background:#2A2D35;border-color:#2A2D35;color:#fff;min-height:42px}
+  .hdr-user .av{background:var(--or);color:var(--ink)}
+
+  /* type */
+  .page h1,.page h2,.acct-head h2{font-weight:850;letter-spacing:-.03em;font-variation-settings:"wdth" 86;line-height:1.05}
+  .page h1{font-size:clamp(30px,6.4vw,52px);margin-bottom:10px}
+  .page .lede{font-size:15.5px;color:#3A3D45;max-width:46em}
+  @media(min-width:600px){.page .lede{font-size:17px}}
+  .page{padding-top:28px}
+  @media(min-width:600px){.page{padding-top:40px}}
+
+  /* surfaces */
+  .card,.guide,.tile,.rows,.tblwrap,.act,details.howto,.acct-card,.pr-card{border-color:transparent;border-radius:22px}
+  .card{padding:20px}
+  @media(min-width:600px){.card{padding:26px}}
+  .rows{border:1px solid var(--line)}
+  .tblwrap{border:1px solid var(--line);border-radius:16px}
+  table.sa th{background:#FAF8F5}
+
+  /* fields: white, clearly bordered, orange focus */
+  input,select,textarea{border:1.5px solid #CFC9BE;border-radius:14px;background-color:#fff}
+  input:hover,select:hover,textarea:hover{border-color:#9C968B}
+  input:focus,select:focus,textarea:focus{border-color:var(--or);box-shadow:0 0 0 4px rgba(255,91,20,.18)}
+  input[type="checkbox"],input[type="radio"]{accent-color:var(--or)}
+  input[type="checkbox"]:focus{box-shadow:0 0 0 3px rgba(255,91,20,.25)}
+  input[type="range"]{accent-color:var(--or);border:0;box-shadow:none;background:none}
+  input[type="number"],input[inputmode="decimal"],input[inputmode="numeric"]{font-family:var(--fm);font-weight:600}
+  label{font-size:13.5px;font-weight:700;color:#3A3D45}
+  .seg{background:#fff;border:1.5px solid #CFC9BE;border-radius:14px}
+  .seg button{border-radius:10px;color:#3A3D45;font-weight:700}
+  @media(hover:hover){.seg button:hover{background:var(--bg)}}
+  .seg button.on{background:var(--ink);color:#fff;box-shadow:0 4px 10px -4px rgba(0,0,0,.4)}
+
+  /* numbers */
+  .stat{border:0;border-radius:18px;padding:14px 16px}
+  .stat .k{font-family:var(--fm);font-size:11.5px;letter-spacing:.08em;color:var(--muted)}
+  .stat .v{font-weight:850;font-variation-settings:"wdth" 80;letter-spacing:-.03em;font-size:clamp(20px,5.4vw,26px)}
+  .stat.blue{background:var(--ink);border:0}.stat.blue .k{color:#9A9DA5}.stat.blue .v{color:#fff}
+  .stat.green{background:var(--ink);border:0}.stat.green .k{color:#9A9DA5}.stat.green .v{color:#4ADE80}
+  .r .rv,.leg .amt,table.sa td.num{font-family:var(--fm);font-weight:700;font-size:13.5px}
+  .r.hl{background:var(--orsoft)}
+  .r.fin{background:var(--ink);color:#fff}.r.fin .rl{color:#fff}.r.fin .rv{color:#4ADE80;font-size:18px}
+  .r.fin.loss{background:#3A1512}.r.fin.loss .rv{color:#FF8A80}
+  .bar{border-radius:8px;height:18px}
+
+  /* buttons */
+  .bigbtn,.lp-btn,.pr-btn,.au-btn,button.primary{border-radius:999px}
+  .bigbtn,.lp-btn{background:var(--or);color:var(--ink);font-weight:800}
+  .bigbtn.sec,.lp-btn.sec{background:#fff;color:var(--ink);border:1.5px solid #CFC9BE}
+  .fbtn{border-radius:999px;min-height:40px}
+  .fbtn.on{background:var(--ink);border-color:var(--ink)}
+  .chip{background:#fff;border-color:var(--line)}
+  .pill{background:var(--or);color:var(--ink);font-family:var(--fm);font-size:11px;letter-spacing:.06em}
+  .tile .ico{background:var(--bg)}
+  @media(hover:hover){.tile:hover{border-color:transparent;box-shadow:0 22px 40px -22px rgba(22,24,29,.35)}}
+
+  /* drop zones (settlement, labels, every upload tool) */
+  .sa-drop{border:2px dashed #C9C4BA;border-radius:22px;background:#fff}
+  .sa-drop:hover,.sa-drop.over{border-color:var(--or);background:var(--orsoft)}
+  .sa-priv{border-radius:14px}
+  .banner{border-radius:16px}
+  details.howto summary{color:var(--ink)}
+  details.howto summary::before{color:var(--or)}
+  .guide{padding-top:28px}
+  .guide h2{font-weight:850;font-size:clamp(24px,5vw,32px);font-variation-settings:"wdth" 86;letter-spacing:-.03em}
+  .guide a,.act a{color:var(--blue)}
+
+  /* footer */
+  footer{background:var(--ink);color:#9A9DA5;border:0;padding:34px 0 30px;font-size:13px}
+  footer a,.foot-nav a{color:#D9DADF}
+  footer a:hover{color:var(--or)}
+
+  /* ============================================================
+     V3 HOME (route "") — every class starts with x so nothing
+     here can touch a tool page.
+     ============================================================ */
+  .xh{--r:22px;overflow-x:clip}
+  .xh .xw{max-width:1220px;margin:0 auto;padding:0 18px}
+  @media(min-width:600px){.xh .xw{padding:0 28px}}
+  .xh h1,.xh h2,.xh h3{letter-spacing:-.03em;font-variation-settings:"wdth" 88}
+  .xey{display:inline-flex;align-items:center;gap:10px;font:700 12px/1.2 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:#D2470C}
+  .xey::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--or);flex:none}
+  .xscr{font-family:var(--fh);font-weight:400;color:var(--or);letter-spacing:0;font-variation-settings:normal}
+  .xbtn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 8px 0 22px;border-radius:999px;font:700 15.5px/1 var(--fs);border:0;cursor:pointer;background:var(--ink);color:#fff;transition:transform .2s,box-shadow .2s;white-space:nowrap}
+  .xbtn .xi{width:34px;height:34px;border-radius:50%;background:var(--or);display:grid;place-items:center;color:var(--ink);transition:transform .25s}
+  @media(hover:hover){.xbtn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(0,0,0,.4)}.xbtn:hover .xi{transform:rotate(-45deg)}}
+  .xbtn.or{background:var(--or);color:var(--ink)}.xbtn.or .xi{background:var(--ink);color:#fff}
+  .xbtn.gh{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);padding:0 22px}
+
+  /* hero */
+  .xhero{position:relative;padding:34px 0 40px;overflow:hidden}
+  @media(min-width:1000px){.xhero{padding:60px 0 70px;min-height:calc(100vh - 80px);display:flex;align-items:center}}
+  .xbgw{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);font:900 clamp(150px,30vw,440px)/1 var(--fs);font-variation-settings:"wdth" 70;color:#ECE8E1;letter-spacing:-.06em;white-space:nowrap;user-select:none;pointer-events:none}
+  .xhero .xw{position:relative;display:grid;grid-template-columns:1fr;gap:20px;width:100%}
+  @media(min-width:1000px){.xhero .xw{grid-template-columns:1.05fr 1fr;align-items:center;gap:30px}}
+  .xhero h1{font-size:clamp(44px,6.4vw,92px);line-height:.95;font-weight:880;font-variation-settings:"wdth" 80;margin:16px 0 20px}
+  .xhero h1 .xscr{font-size:.82em;display:inline-block;transform:rotate(-3deg)}
+  .xlede{font-size:17px;color:#3A3D45;max-width:31em;margin:0 0 26px}
+  @media(min-width:600px){.xlede{font-size:19px}}
+  .xcta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .xtrust{display:flex;gap:10px 18px;flex-wrap:wrap;margin-top:24px;font-size:14px;color:#3A3D45}
+  .xtrust span{display:inline-flex;align-items:center;gap:7px}
+  .xtrust i,.xck{width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:700 12px/1 var(--fs);font-style:normal;flex:none}
+
+  .xstage{position:relative;height:360px;perspective:1300px}
+  @media(min-width:600px){.xstage{height:440px}}
+  @media(min-width:1000px){.xstage{height:520px}}
+  .xchip{position:absolute;z-index:5;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:9px 14px 9px 9px;box-shadow:0 18px 40px -18px rgba(22,24,29,.35),0 0 0 1px rgba(22,24,29,.04);animation:xfloat 6s ease-in-out infinite;white-space:nowrap}
+  .xchip .xci{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--orsoft);color:var(--or)}
+  .xchip .xci svg{width:19px;height:19px}
+  .xchip small{display:block;font:700 12px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  .xchip b{font:700 14px/1 var(--fm)}
+  .xchip.c1{left:0;top:6%}.xchip.c2{right:0;bottom:6%;animation-delay:-2s}
+  .xchip.c3,.xchip.c4{display:none}
+  @media(min-width:600px){.xchip.c1{left:-2%;top:12%}.xchip.c2{right:0;top:4%;bottom:auto}.xchip.c3{display:flex;left:4%;bottom:12%;animation-delay:-4s}.xchip.c4{display:flex;right:2%;bottom:20%;animation-delay:-1s}}
+  .xchip.dk{background:var(--ink);color:#fff}.xchip.dk small{color:#9A9DA5}.xchip.dk .xci{background:#2A2D35}
+  @keyframes xfloat{50%{transform:translateY(-12px)}}
+  .xshadow{position:absolute;left:50%;top:79%;width:280px;height:44px;margin-left:-140px;background:radial-gradient(closest-side,rgba(22,24,29,.28),transparent);filter:blur(4px)}
+
+  /* the parcel box (CSS 3D) */
+  .xscene{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+  .xcube{--W:200px;--H:150px;--D:156px;position:absolute;left:calc(var(--W)/-2);top:calc(var(--H)/-2);width:var(--W);height:var(--H);transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(-34deg)}
+  @media(min-width:600px){.xcube{--W:270px;--H:200px;--D:210px}}
+  .xf{position:absolute;left:0;top:0;background:var(--kraft)}
+  .xf.fr{width:var(--W);height:var(--H);transform:translateZ(calc(var(--D)/2));background:linear-gradient(180deg,#D9AE73,var(--kraft) 55%)}
+  .xf.bk{width:var(--W);height:var(--H);transform:rotateY(180deg) translateZ(calc(var(--D)/2));background:var(--kraft3)}
+  .xf.rt{width:var(--D);height:var(--H);left:calc((var(--W) - var(--D))/2);transform:rotateY(90deg) translateZ(calc(var(--W)/2));background:linear-gradient(180deg,var(--kraft),#B8884A)}
+  .xf.lf{width:var(--D);height:var(--H);left:calc((var(--W) - var(--D))/2);transform:rotateY(-90deg) translateZ(calc(var(--W)/2));background:#B8884A}
+  .xf.bt{width:var(--W);height:var(--D);top:calc((var(--H) - var(--D))/2);transform:rotateX(-90deg) translateZ(calc(var(--H)/2));background:var(--kraft3)}
+  .xf.in{width:var(--W);height:var(--D);top:calc((var(--H) - var(--D))/2);transform:rotateX(90deg) translateZ(calc(var(--H)/2 - 2px));background:#8E6330}
+  .xfl{position:absolute;left:0;top:0;width:var(--W);height:calc(var(--D)/2);transform-origin:top center;background:linear-gradient(180deg,#D9AE73,var(--kraft))}
+  .xfl.ff{transform:translateZ(calc(var(--D)/2)) rotateX(calc(-90deg - var(--o,0) * 135deg))}
+  .xfl.fb{transform:translateZ(calc(var(--D)/-2)) rotateX(calc(90deg + var(--o,0) * 135deg));background:linear-gradient(0deg,#D9AE73,var(--kraft))}
+  .xfl::after{content:"";position:absolute;left:50%;width:64px;margin-left:-32px;top:0;bottom:0;background:var(--tape);opacity:calc(.8 - var(--o,0) * .8)}
+  .xstamp{position:absolute;left:18px;top:24px;font:400 20px/1.05 var(--fh);color:#3B2A16;transform:rotate(-6deg);opacity:.85}
+  .xstamp em{display:block;font-style:normal;color:#B3261E;font-size:13px;margin-top:6px}
+  @media(min-width:600px){.xstamp{left:22px;top:30px;font-size:22px}.xstamp em{font-size:15px}}
+  .xarr{position:absolute;right:16px;top:22px;width:34px;height:34px;border:2.5px solid #3B2A16;border-radius:4px;opacity:.7;display:grid;place-items:center;font:700 17px/1 var(--fs);color:#3B2A16}
+  .xslip{position:absolute;right:14px;bottom:14px;width:86px;height:62px;background:#fff;border-radius:3px;padding:7px}
+  @media(min-width:600px){.xslip{right:18px;bottom:18px;width:104px;height:76px;padding:8px}}
+  .xslip i{display:block;height:4px;background:#D6D3CC;margin:4px 0;border-radius:2px}
+  .xbc{height:18px;margin-top:6px;background:repeating-linear-gradient(90deg,#16181D 0 2px,#fff 2px 3px,#16181D 3px 5px,#fff 5px 7px)}
+  .xf.rt span{position:absolute;left:18px;bottom:18px;font:400 15px/1 var(--fh);color:#3B2A16;opacity:.7}
+  .xit{position:absolute;left:50%;top:50%;color:var(--ink);opacity:0}
+  .xit.lb{width:108px;height:160px;margin:-80px 0 0 -54px;background:#fff;border:2px solid var(--ink);border-radius:4px;padding:8px;font:700 8px/1.35 var(--fm)}
+  .xit.lb .c{font:800 13px/1 var(--fs);border-bottom:2px solid var(--ink);padding-bottom:5px;margin-bottom:6px}
+  .xit.lb .xbc{height:34px}
+  .xit.rc{width:112px;height:150px;margin:-75px 0 0 -56px;background:#fff;padding:9px;font:500 7.5px/1.6 var(--fm);border-radius:2px}
+  .xit.rc div{display:flex;justify-content:space-between}
+  .xit.rc .t{border-top:1.5px solid var(--ink);margin-top:5px;padding-top:4px;font-weight:700;font-size:8.5px}
+  .xit.cn{width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFD27A,#F2A93B 55%,#C97C14);display:grid;place-items:center;font:800 46px/1 var(--fs);color:#7A4A06;box-shadow:inset 0 -6px 0 rgba(0,0,0,.15)}
+
+  /* pinned story */
+  .xstory{position:relative;height:340vh;background:var(--ink);color:#fff}
+  .xpin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:1fr;align-content:center;max-width:1220px;margin:0 auto;padding:70px 18px 0}
+  @media(min-width:1000px){.xpin{grid-template-columns:1fr 1fr;align-items:center;align-content:normal;padding:0 28px}}
+  .xbign{position:absolute;right:-2vw;bottom:-6vh;font:900 46vh/1 var(--fs);font-variation-settings:"wdth" 70;color:#1E2027;letter-spacing:-.06em;user-select:none;pointer-events:none}
+  .xpin .xstage{order:-1;height:320px;margin-top:10px}
+  @media(min-width:1000px){.xpin .xstage{order:0;height:560px;margin:0}}
+  .xpin .xshadow{background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
+  .xsteps{position:relative;height:290px}
+  @media(min-width:1000px){.xsteps{height:320px}}
+  .xstep{position:absolute;inset:0;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .5s;pointer-events:none}
+  .xstep.on{opacity:1;transform:none;pointer-events:auto}
+  .xstep .xey{color:var(--or2)}
+  .xstep h2{font-size:clamp(34px,5vw,70px);line-height:.98;font-weight:860;margin:14px 0 14px;font-variation-settings:"wdth" 82;color:#fff}
+  .xstep p{color:#B9BBC2;font-size:16px;max-width:27em;margin:0 0 20px}
+  @media(min-width:600px){.xstep p{font-size:18px}}
+  .xtl{display:flex;gap:8px;flex-wrap:wrap}
+  .xtl a{font-size:14px;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:#24272F;color:#E4E5E9}
+  .xtl a:hover{background:var(--or);color:var(--ink)}
+  .xdots{position:absolute;left:18px;bottom:28px;display:flex;gap:8px}
+  @media(min-width:600px){.xdots{left:28px;bottom:40px}}
+  .xdots i{width:34px;height:4px;border-radius:2px;background:#2E3139;overflow:hidden;position:relative}
+  .xdots b{position:absolute;inset:0;background:var(--or);transform-origin:left;transform:scaleX(0)}
+
+  /* stats */
+  .xstats{padding:60px 0 20px}
+  @media(min-width:600px){.xstats{padding:90px 0 40px}}
+  .xstats .xw{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(min-width:900px){.xstats .xw{grid-template-columns:repeat(4,1fr);gap:16px}}
+  .xst{background:#fff;border-radius:var(--r);padding:22px 20px}
+  .xst .v{font:850 clamp(30px,3.6vw,48px)/1 var(--fs);font-variation-settings:"wdth" 80;letter-spacing:-.03em}
+  .xst .k{color:var(--muted);font-size:14px;margin-top:10px}
+  .xst.hot{background:var(--or)}.xst.hot .k{color:var(--ink)}
+  .xlive{display:inline-flex;align-items:center;gap:6px;font:700 12px/1 var(--fm);letter-spacing:.1em;color:#0B5E30;margin-left:6px}
+  .xlive::before{content:"";width:7px;height:7px;border-radius:50%;background:#0B5E30;animation:xblink 1.4s infinite}
+  @keyframes xblink{50%{opacity:.25}}
+
+  /* sections */
+  .xsec{padding:64px 0}
+  @media(min-width:600px){.xsec{padding:90px 0}}
+  .xsec.alt{background:#ECE8E1}
+  .xsh{text-align:center;max-width:760px;margin:0 auto 40px}
+  .xsh h2{font-size:clamp(34px,4.8vw,64px);line-height:1;font-weight:860;margin:16px 0 14px;font-variation-settings:"wdth" 82}
+  .xsh p{color:#3A3D45;font-size:17px;margin:0}
+
+  /* before/after */
+  .xba{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;background:#fff;border-radius:32px;padding:18px}
+  @media(min-width:1000px){.xba{grid-template-columns:1.1fr .9fr;gap:40px;padding:40px}}
+  .xcmp{position:relative;height:400px;border-radius:20px;background:#ECE8E1;overflow:hidden;user-select:none;touch-action:pan-y;cursor:ew-resize}
+  @media(min-width:600px){.xcmp{height:480px}}
+  .xcmp .lay{position:absolute;inset:0;display:grid;place-items:center}
+  .xa4{width:280px;height:396px;background:#fff;box-shadow:0 14px 30px -14px rgba(0,0,0,.3);padding:16px;position:relative;font:500 7px/1.4 var(--fm);color:#555;transform:scale(.8)}
+  @media(min-width:600px){.xa4{transform:none}}
+  .xa4 .lb{width:170px;height:250px;border:1.5px solid #222;padding:9px}
+  .xa4 i{display:block;height:5px;background:#E3E0D9;margin:6px 0;border-radius:2px}
+  .xa4 .iv{position:absolute;left:16px;right:16px;bottom:16px;height:110px;border-top:1px dashed #bbb;padding-top:10px}
+  .xtag{position:absolute;top:-12px;left:16px;background:var(--ink);color:#fff;font:700 11px/1 var(--fm);padding:6px 8px;border-radius:5px;letter-spacing:.08em}
+  .xcmp .after{clip-path:inset(0 0 0 var(--x,50%));background:var(--orsoft)}
+  .x46{width:220px;height:330px;background:#fff;border:2.5px solid var(--ink);border-radius:6px;padding:14px;display:flex;flex-direction:column;font:600 10px/1.45 var(--fm);box-shadow:0 18px 36px -16px rgba(0,0,0,.4);transform:scale(.88)}
+  @media(min-width:600px){.x46{transform:none}}
+  .x46 .c{font:800 22px/1 var(--fs);border-bottom:2.5px solid var(--ink);padding-bottom:8px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+  .x46 .c small{font:700 10px/1 var(--fm);background:var(--ink);color:#fff;padding:4px 6px;border-radius:4px}
+  .x46 .xbc{height:62px;margin:10px 0}
+  .x46 .s{margin-top:auto;border-top:2.5px solid var(--ink);padding-top:8px;font:800 13px/1.2 var(--fm)}
+  .x46 .by{font-size:8px;color:var(--muted);text-align:right;margin-top:4px}
+  .xcmp .after .xtag{left:auto;right:22px;top:22px;background:var(--or);color:var(--ink)}
+  .xknob{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:var(--ink);pointer-events:none}
+  .xknob::after{content:"⟷";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+  .xba h3{font-size:clamp(28px,3.4vw,44px);line-height:1.02;font-weight:850;margin:14px 0;font-variation-settings:"wdth" 84}
+  .xba ul{list-style:none;padding:0;margin:16px 0 24px}
+  .xba li{display:flex;gap:12px;align-items:flex-start;padding:7px 0;font-size:16px}
+  .xmk{display:flex;gap:8px;flex-wrap:wrap}
+  .xmk span{font:700 13px/1 var(--fs);padding:8px 13px;border-radius:999px;background:var(--bg)}
+  .xfree{display:flex;align-items:center;gap:16px;background:var(--bg);border-radius:18px;padding:14px 16px;margin-bottom:6px}
+  .xfree b{width:60px;height:60px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 22px/1 var(--fs);flex:none}
+  .xfree div{font-size:14.5px;color:#3A3D45}.xfree strong{display:block;font-size:18px;color:var(--ink)}
+
+  /* tool grid */
+  .xtabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+  .xtabs button{font:700 14.5px/1 var(--fs);min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#fff;color:#3A3D45;cursor:pointer}
+  .xtabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+  .xgrid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:600px){.xgrid{grid-template-columns:1fr 1fr}}
+  @media(min-width:1000px){.xgrid{grid-template-columns:repeat(4,1fr);gap:14px}}
+  .xtool{position:relative;background:#fff;border-radius:var(--r);padding:20px;min-height:160px;display:flex;flex-direction:column;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;overflow:hidden}
+  @media(hover:hover){.xtool:hover{transform:translateY(-4px);box-shadow:0 22px 40px -22px rgba(22,24,29,.35)}.xtool:hover .ti{background:var(--or);transform:rotate(-8deg)}.xtool:hover .go{background:var(--ink);color:#fff;transform:rotate(-45deg)}}
+  .xtool .ti{width:44px;height:44px;border-radius:13px;background:var(--bg);display:grid;place-items:center;color:var(--ink);margin-bottom:14px;transition:.25s}
+  .xtool .ti svg{width:22px;height:22px}
+  .xtool b{font-size:17px;letter-spacing:-.01em;line-height:1.2;padding-right:30px}
+  .xtool span.d{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.4;padding-right:58px}
+  .xtool .go{position:absolute;right:16px;top:18px;width:30px;height:30px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:14px;transition:.25s}
+  .xtool .pz{position:absolute;right:16px;bottom:16px;font:700 11px/1 var(--fm);letter-spacing:.08em;padding:5px 8px;border-radius:6px;background:var(--orsoft);color:#9A3412}
+  @media(min-width:1000px){.xtool.big,.xtool.wide{grid-column:span 2}}
+  .xtool.big{background:var(--ink);color:#fff}.xtool.big span.d{color:#B9BBC2}.xtool.big .ti{background:#2A2D35;color:#fff}.xtool.big .go{background:#2A2D35}.xtool.big .pz{background:var(--or);color:var(--ink)}
+  .xtool[hidden]{display:none}
+
+  /* time calc */
+  .xcalc{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:900px){.xcalc{grid-template-columns:1.1fr 1fr 1fr;gap:14px}}
+  .xcalc>div{background:#fff;border-radius:var(--r);padding:24px}
+  .xcalc label{font:700 12px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0}
+  .xcalc .n{font:800 56px/1 var(--fs);font-variation-settings:"wdth" 78;letter-spacing:-.04em;margin:14px 0 6px}
+  .xcalc input{min-height:44px}
+  .xcalc .v{font:800 clamp(40px,4.6vw,60px)/1 var(--fs);font-variation-settings:"wdth" 78;letter-spacing:-.04em;margin-top:16px}
+  .xcalc .hot{background:var(--or)}.xcalc .hot label{color:var(--ink)}
+  .xcalc small{display:block;color:var(--muted);font-size:13px;margin-top:10px}
+
+  /* steps */
+  .xhow{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:900px){.xhow{grid-template-columns:repeat(3,1fr);gap:14px}}
+  .xhw{background:#fff;border-radius:var(--r);padding:26px}
+  .xhw .no{font:400 58px/1 var(--fh);color:var(--or)}
+  .xhw b{display:block;font-size:20px;margin:10px 0 6px}
+  .xhw p{margin:0;color:var(--muted)}
+  .xhw code{font:600 13px var(--fm);background:var(--bg);padding:2px 6px;border-radius:5px}
+
+  /* pricing */
+  .xprice{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:900px){.xprice{grid-template-columns:repeat(3,1fr)}}
+  .xpl{background:#fff;border-radius:28px;padding:30px;display:flex;flex-direction:column}
+  .xpl.pop{background:var(--ink);color:#fff;box-shadow:0 30px 60px -30px rgba(22,24,29,.6)}
+  @media(min-width:900px){.xpl.pop{transform:translateY(-10px)}}
+  .xpl .nm{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:19px}
+  .xpl .nm em{font:700 11px/1 var(--fm);letter-spacing:.08em;font-style:normal;background:var(--or);color:var(--ink);padding:6px 9px;border-radius:999px}
+  .xpl .pr{font:850 58px/1 var(--fs);font-variation-settings:"wdth" 78;letter-spacing:-.04em;margin:20px 0 6px}
+  .xpl .pr small{font:500 16px var(--fs);opacity:.65;letter-spacing:0}
+  .xpl .alt{font-size:14px;opacity:.7;margin-bottom:18px}
+  .xpl ul{list-style:none;padding:0;margin:0 0 24px;flex:1}
+  .xpl li{display:flex;gap:10px;padding:7px 0;font-size:15px}
+  .xpl li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;background:var(--orsoft);color:#9A3412;display:grid;place-items:center;font-size:11px;font-weight:800}
+  .xpl.pop li::before{background:#2A2D35;color:var(--or2)}
+  .xpl .xbtn{justify-content:space-between}
+  .xpl.pop .xbtn{background:var(--or);color:var(--ink)}.xpl.pop .xbtn .xi{background:var(--ink);color:#fff}
+
+  /* faq */
+  .xfaq{max-width:860px;margin:0 auto;display:grid;gap:10px}
+  .xfaq details{background:#fff;border-radius:18px;padding:0 22px}
+  .xfaq summary{list-style:none;cursor:pointer;padding:18px 0;min-height:60px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:20px;align-items:center}
+  .xfaq summary::-webkit-details-marker{display:none}
+  .xfaq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:20px;transition:.25s}
+  .xfaq details[open] summary::after{transform:rotate(45deg);background:var(--or)}
+  .xfaq p{margin:0 0 20px;color:#3A3D45}
+  .xfaq a{color:var(--blue);font-weight:600}
+
+  /* final */
+  .xfinal{margin:30px 12px 50px;border-radius:32px;background:var(--or);padding:56px 22px;text-align:center;position:relative;overflow:hidden}
+  @media(min-width:600px){.xfinal{margin:40px 28px 70px;border-radius:36px;padding:80px 40px}}
+  .xfinal h2{font-size:clamp(40px,6vw,88px);line-height:.95;font-weight:880;font-variation-settings:"wdth" 78;max-width:11em;margin:0 auto 18px}
+  .xfinal p{font-size:18px;max-width:30em;margin:0 auto 28px}
+  .xfinal .xcta{justify-content:center}
+  .xfinal .tp{position:absolute;font:400 20px/1 var(--fh);color:rgba(22,24,29,.35);transform:rotate(-8deg);display:none}
+  @media(min-width:900px){.xfinal .tp{display:block}}
+
+  .xh.xjs .xrv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+  .xh.xjs .xrv.on{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .xh *,.xh *::before,.xh *::after{animation:none!important;transition:none!important}
+    .xh.xjs .xrv{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
@@ -933,6 +1283,7 @@
 <header>
   <div class="wrap mast">
     <a class="brand" href="/"><span class="logo" aria-hidden="true">₹</span><span class="txt"><span class="brand-full">Seller Tools India</span><span class="brand-short">Seller Tools</span></span></a>
+    <nav class="xnav" aria-label="Main"><a href="/label-cropper">Label Cropper</a><a href="/profit">Profit Calculator</a><a href="/settlement-analyzer">Settlement Analyzer</a><a href="/pricing">Pricing</a></nav>
     <div class="mast-right">
       <a class="back" id="back" href="/" hidden title="All calculators" aria-label="All calculators">← <span class="backtxt">All calculators</span></a>
       <span id="authslot" class="authslot"></span>
@@ -4012,229 +4363,337 @@ function adminConfirmThen(btn,text,fn){
   no.addEventListener("click",cleanup);
 }
 
+/* Home (v3, 2026-11-28): a parcel box that opens on scroll, a before/after
+   label slider, the free-tool grid and the paid reports. Every listener and
+   animation loop it starts is stopped by homeCleanup when the route changes. */
+let homeCleanup=null;
+const XI={
+ calc:'<path d="M4 2h16v20H4z"/><path d="M8 6h8M8 11h2m4 0h2m-8 4h2m4 0h2m-8 4h2m4 0h2"/>',
+ crop:'<path d="M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2"/>',
+ print:'<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/>',
+ bar:'<path d="M3 5v14M7 5v14M11 5v14M14 5v14M18 5v14M21 5v14"/>',
+ doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+ cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+ ware:'<path d="M3 21V8l9-5 9 5v13"/><path d="M7 21v-8h10v8M7 17h10"/>',
+ steps:'<path d="M4 20h4v-4h4v-4h4V8h4"/>',
+ tag:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/>',
+ truck:'<path d="M1 3h15v13H1zM16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
+ pct:'<path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
+ target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+ trend:'<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
+ down:'<path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/>',
+ wallet:'<path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM16 3H6a2 2 0 0 0-2 2v2"/><circle cx="17" cy="14" r="1.5"/>',
+ rocket:'<path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2M15 9l-6 6M9 11 5 10l3-4h5M13 15l1 4 4-3v-5"/><path d="M13 5c3-3 7-3 7-3s0 4-3 7l-6 6-4-4z"/>',
+ link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+ key:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
+ check:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+ undo:'<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/>',
+ pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+ receipt:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+ chart:'<path d="M3 3v18h18"/><path d="M7 14v3m5-8v8m5-5v5"/>',
+ rupee:'<path d="M6 3h12M6 8h12M9 8a4.5 4.5 0 1 1 0 9H6l8 5"/>',
+ book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M8 7h8M8 11h6"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
+};
+const xsvg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${XI[k]}</svg>`;
+const SB_URL="https://play.google.com/store/apps/details?id=studio.gossii.stockbook&referrer=utm_source%3Dsellertoolsindia%26utm_medium%3Dhome_tile%26utm_campaign%3Dsite_wide";
+/* [route, icon, name, line, filter, size(1 dark wide · 2 wide), badge] */
+const HOME_FREE=[
+ ["label-cropper","crop","Label Cropper — Amazon, Flipkart, Meesho","A4 label PDFs to 4×6 thermal labels, sorted by courier and SKU","ship",1,"MOST USED"],
+ ["profit","calc","Amazon Profit Calculator","Profit per unit after 2026 referral, closing and FBA fees, cost and ads","fees",1,"POPULAR"],
+ ["order-printer","print","Amazon Order Printer","Picklists and packing slips","ship"],
+ ["fnsku-labels","bar","FBA Barcode Stickers","Code 128 stickers, A4 or 4×6","ship"],
+ ["gst-invoice","doc","GST Invoice Generator","Self-ship invoices in one A4 PDF, CGST+SGST or IGST by state","ship",2],
+ ["payout-forecast","cal","Payout Date Forecaster","Your next 6 payout dates","fees"],
+ ["fba-fee","box","FBA Fee Calculator","Every FBA fee for one product, from the 2026 rate card","fees",2],
+ ["fba-storage","ware","FBA Storage Fee Calculator","Monthly warehouse rent","fees"],
+ ["price-bands","steps","Price Band Optimizer","Stay just under a fee band","fees"],
+ ["target-price","tag","Target Price Calculator","Price for the profit you want","fees"],
+ ["restock-planner","truck","Restock Planner","When and how much to send","fees"],
+ ["acos","pct","ACOS Calculator","Ad spend vs ad sales","ads"],
+ ["break-even-acos","target","Break-Even ACOS Calculator","Where ads stop paying","ads"],
+ ["advertising-roi","trend","Advertising ROAS Calculator","Sales per rupee of ads","ads"],
+ ["marketing-budget","wallet","Marketing Budget Planner","Split your ad budget","ads"],
+ ["launch-budget","rocket","Launch Budget Calculator","Cost of a new launch","ads"],
+ ["coupon-roi","tag","Coupon ROI Calculator","Does a coupon pay off?","ads"],
+ ["link-builder","link","Amazon Link Builder","Review, cart and search links","list"],
+ ["keyword-combiner","key","Keyword Combiner","Mix word lists into keywords","list"],
+ ["listing-checker","check","Listing Quality Checker","Check title and bullets","list"]
+];
+const HOME_PAID=[
+ ["settlement-analyzer","receipt","Settlement Analyzer","Every rupee of your payout, matched to your bank deposit","",1,"STARTER"],
+ ["reconcile","rupee","Reconciliation & SAFE-T Finder","What to review and what you can actually claim","",1,"PRO"],
+ ["gst-report","doc","GST & TCS Report","TCS, TDS 194-O and the GST on fees, ready for your CA","",2,"STARTER"],
+ ["sku-report","chart","SKU Profitability Report","Which product really earns, after fees and refunds","",2,"STARTER"],
+ ["trends","trend","Multi-Month Trends","Growing, or just sales?","",0,"STARTER"],
+ ["fee-bands","steps","Fee Band Optimizer","A rupee over a band? See the cost","",0,"PRO"],
+ ["ads-optimizer","target","Ads Optimizer","Search terms to review and negate","",0,"PRO"],
+ ["ad-profit","down","Ad Profitability by SKU","Profit left after ads","",0,"PRO"],
+ ["storage","ware","Storage Fee Analyzer","Stock paying rent, not selling","",0,"PRO"],
+ ["returns","undo","Returns Analyzer","Reasons, SKUs, what came back","",0,"PRO"],
+ ["rto","pin","RTO Radar","States and pincodes that return","",0,"PRO"],
+ ["stranded","box","Stranded Inventory","Stuck stock and Amazon's fix","",0,"PRO"]
+];
+function xTile(t){
+  const [id,ic,n,d,c,sz,pz]=t;
+  return `<a class="xtool${sz===1?" big":sz===2?" wide":""}" data-c="${c||""}" href="/${id}"><span class="ti">${xsvg(ic)}</span><b>${esc(n)}</b><span class="d">${esc(d)}</span><span class="go" aria-hidden="true">↗</span>${pz?`<span class="pz">${pz}</span>`:""}</a>`;
+}
+function xBox(items){
+  return `<div class="xf bk"></div><div class="xf lf"></div><div class="xf bt"></div><div class="xf in"></div>${items||""}
+  <div class="xf rt"><span>handle with care</span></div>
+  <div class="xf fr"><div class="xstamp">FRAGILE<em>profits inside</em></div><div class="xarr">↑↑</div><div class="xslip"><i style="width:70%"></i><i></i><i style="width:50%"></i><div class="xbc"></div></div></div>
+  <div class="xfl ff"></div><div class="xfl fb"></div>`;
+}
 function renderHome(){
   setMeta("Free Amazon India seller tools — profit, fees & settlement analyzer",
     "Free calculators and tools for Amazon India sellers: true profit per SKU, FBA fees, settlement analyzer, GST report and a 4×6 label cropper for Amazon, Flipkart and Meesho. Files never leave your browser.");
   backBtn.hidden=true;
-  const heroBars=[34,48,28,60,44,72,52,88,64,96,70,100].map(h=>`<i style="height:${h}%"></i>`).join("");
-  const minis=[{id:"link-builder",icon:"🔗",name:"Amazon Link Builder"},{id:"keyword-combiner",icon:"🔤",name:"Keyword Combiner"},{id:"listing-checker",icon:"📝",name:"Listing Quality Checker"}]
-    .concat(CALCS.filter(c=>c.id!=="profit").map(c=>({id:c.id,icon:c.icon,name:c.name.replace(/^Amazon /,"")})));
-  app.innerHTML=`
-    <div class="wrap">
-      <section class="lp2-hero">
-        <div>
-          <span class="lp2-eyebrow">🇮🇳 Built for Amazon.in sellers</span>
-          <h1>Know your <em>real munafa</em> — after Amazon fees, ads and product cost</h1>
-          <p class="sub">Fees, settlements, GST, labels — 20+ tools that turn Seller Central's messy files into clear answers. Everything runs in your browser; your files are never uploaded.</p>
-          <div class="lp-cta">
-            <button type="button" class="lp-btn" data-scroll="tools">Try the free tools →</button>
-            <a class="lp-btn sec" href="/pricing">See plans from ₹199/mo</a>
-          </div>
-          <div class="lp-trust">
-            <span><span class="tick">✓</span> No login for free tools</span>
-            <span><span class="tick">✓</span> Files stay on your device</span>
-            <span><span class="tick">✓</span> 2026 rate cards</span>
-          </div>
+  const chip=(cls,ic,k,v,style)=>`<div class="xchip ${cls}"><span class="xci">${xsvg(ic)}</span><span><small>${k}</small><b${style?` style="${style}"`:""}>${v}</b></span></div>`;
+  app.innerHTML=`<div class="xh" data-strip-class="xjs">
+  <section class="xhero">
+    <div class="xbgw" aria-hidden="true">munafa</div>
+    <div class="xw">
+      <div>
+        <span class="xey">For Amazon · Flipkart · Meesho sellers</span>
+        <h1>Pack less. Guess less. <span class="xscr">Earn more.</span></h1>
+        <p class="xlede">Labels cropped, fees worked out, settlements matched to the paisa. 20 free tools that turn your Seller Central files into clear answers, right in your browser.</p>
+        <div class="xcta">
+          <a class="xbtn or" href="/label-cropper">Crop my labels free <span class="xi">→</span></a>
+          <a class="xbtn gh" href="#tools">See all tools</a>
         </div>
-        <div class="lp2-art" aria-hidden="true">
-          <div class="lp2-card lp2-c1">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-              <b style="font-size:13.5px">Settlement · 12–26 Jul</b>
-              <span style="font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue)">parsed locally</span></div>
-            <div class="lp-mock" style="border:0;box-shadow:none;padding:0;border-radius:0">
-              <div class="row"><span>Product charges</span><b class="amt pos">+₹42,180.00</b></div>
-              <div class="row"><span>Amazon fees</span><b class="amt neg">−₹10,756.35</b></div>
-              <div class="row"><span>Refunds</span><b class="amt neg">−₹1,841.30</b></div>
-              <div class="row"><span style="color:var(--ink);font-weight:700">Deposited to bank</span><b style="font-size:18px">₹29,582.35</b></div>
-            </div>
-            <div class="lp2-bars">${heroBars}</div>
-          </div>
-          <div class="lp2-card lp2-c2">
-            <b style="font-size:13px;display:block;margin-bottom:6px">Profit / unit · KURTA-RED-M</b>
-            <div class="lp-mock" style="border:0;box-shadow:none;padding:0;border-radius:0">
-              <div class="row"><span>Selling price</span><b>₹999</b></div>
-              <div class="row"><span>All-in fees</span><b class="amt neg">−₹168.66</b></div>
-              <div class="row"><span>Product cost</span><b class="amt neg">−₹468.99</b></div>
-              <div class="row"><span style="font-weight:700;color:var(--ink)">Net profit</span><b class="amt pos" style="font-size:16px">₹361.35</b></div>
-            </div>
-          </div>
-          <div class="lp2-card lp2-c3">
-            <span style="font-size:20px">🔒</span>
-            <span style="font-size:12.5px;color:var(--muted);max-width:150px;line-height:1.4"><b style="color:var(--ink)">0 files uploaded.</b> Everything parsed in-browser.</span>
-          </div>
+        <div class="xtrust"><span><i>✓</i>No login for free tools</span><span><i>✓</i>Files stay on your device</span><span><i>✓</i>2026 rate cards</span></div>
+      </div>
+      <div class="xstage" id="xHeroStage" aria-hidden="true">
+        <div class="xshadow"></div>
+        <div class="xscene"><div class="xcube" id="xHeroCube" data-live>${xBox()}</div></div>
+        ${chip("c1","crop","A4 → 4×6","Labels ready")}
+        ${chip("c2 dk","lock","Files uploaded","0, ever")}
+        ${chip("c3","trend","To your bank · sample","₹29,582.35","color:var(--green)")}
+        ${chip("c4","truck","Sorted by courier","Delhivery first")}
+      </div>
+    </div>
+  </section>
+
+  <section class="xstory" id="xStory" aria-label="What the tools do">
+    <div class="xpin">
+      <div class="xbign" id="xBigNo" aria-hidden="true">01</div>
+      <div class="xsteps">
+        <div class="xstep on">
+          <span class="xey">01 — Crop</span>
+          <h2>Labels in seconds, not hours.</h2>
+          <p>Drop an A4 label PDF from Amazon, Flipkart or Meesho. Get clean 4×6 thermal labels, sorted by courier and SKU.</p>
+          <div class="xtl"><a href="/label-cropper">Label Cropper</a><a href="/order-printer">Order Printer</a><a href="/fnsku-labels">FBA Barcode Stickers</a></div>
         </div>
-      </section>
-
-      <section class="lp2-stats"><div class="lp2-stats-in">
-        <div><div class="v">20</div><div class="k">free tools &amp; calculators</div></div>
-        <div><div class="v">100%</div><div class="k">in-browser — nothing uploaded</div></div>
-        <div><div class="v">₹199</div><div class="k">/mo for the paid reports</div></div>
-        <div><div class="v">2026</div><div class="k">Amazon.in rate cards</div></div>
-      </div></section>
-
-      ${(()=>{
-        const TKI={
-          rupee:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 8h12m-9.5 0a4.5 4.5 0 1 1 0 9H6l8 8"/></svg>',
-          undo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>',
-          pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
-          boxx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>',
-          ware:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12M6 14h12"/></svg>',
-          steps:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4v-4h4v-4h4V8h4"/></svg>',
-          target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
-          tdown:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></svg>',
-          receipt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/></svg>',
-          file:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M8 13h8M8 17h5"/></svg>',
-          chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 14v3m5-8v8m5-5v5"/></svg>',
-          trend:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>',
-          arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>'
-        };
-        const tkTool=(href,ic,name,line)=>`<a href="${href}">${TKI[ic]}<span class="t"><b>${name}</b><span>${line}</span></span><span class="ar">${TKI.arrow}</span></a>`;
-        return `
-      <div class="tk-h"><h2>Teen kaam. Barah tools. <span class="chip warnchip" style="vertical-align:middle;font-size:12px">Paid plans</span></h2>
-        <p>Har tool ek hi sawaal ka jawab deta hai — <b>mera paisa kahan hai?</b> Reports aap Seller Central se download karte ho, jawab yahan milta hai. <b>Ye baarah tools paid plan mein hain</b> (₹199/mahina se); <a href="#tools">20 free tools</a> alag hain aur unke liye login bhi nahi chahiye.</p></div>
-      <section class="tk-jobs">
-        <div class="tk-job g">
-          <div class="tag">Kaam #1</div><h3>Paisa wapas lo</h3>
-          <p class="why">Jo Amazon ko dena tha par diya nahi — refunds, kho gaya stock, kabhi na laute parcels.</p>
-          ${tkTool("#/reconcile","rupee","Reconciliation &amp; SAFE-T Finder","Refunds aur fee mismatches — kya review karna hai, kya actually claimable hai")}
-          ${tkTool("#/returns","undo","Returns Analyzer","Return patterns samjho — reason, SKU aur fulfilment ke hisaab se")}
-          ${tkTool("#/rto","pin","RTO Radar","Kaun se state, kaun se pincode parcels wapas bhejte hain")}
-          ${tkTool("#/stranded","boxx","Stranded Inventory","Warehouse mein phansa stock — kitna, kab se, aur fix kya hai")}
+        <div class="xstep">
+          <span class="xey">02 — Count</span>
+          <h2>See your real munafa.</h2>
+          <p>Every Amazon fee for 2026, your product cost and ads, so you know the profit on each unit before you list it.</p>
+          <div class="xtl"><a href="/profit">Profit Calculator</a><a href="/fba-fee">FBA Fee</a><a href="/break-even-acos">Break-even ACOS</a></div>
         </div>
-        <div class="tk-job b">
-          <div class="tag">Kaam #2</div><h3>Kharcha ghatao</h3>
-          <p class="why">Fees, rent aur ads — jahan chupchaap paisa nikal jaata hai, wahan roshni.</p>
-          ${tkTool("#/fee-bands","steps","Fee Band Optimizer","Ek rupaya upar, ek band bhaari — utarne ki keemat gin ke")}
-          ${tkTool("#/ads-optimizer","target","Ads Optimizer","High-spend, weak-result search terms identify karo — decide karo kya negate karna hai")}
-          ${tkTool("#/ad-profit","tdown","Ad Profitability by SKU","Ads ke baad bhi munafa bachta hai ya nahi — SKU-dar-SKU")}
-          ${tkTool("#/storage","ware","Storage Fee Analyzer","Kaun sa stock kiraya de raha hai par bik nahi raha")}
+        <div class="xstep">
+          <span class="xey">03 — Collect</span>
+          <h2>Find money Amazon owes you.</h2>
+          <p>Match every payout to your bank, spot refunds and lost stock to claim, and get a GST report ready for your CA.</p>
+          <div class="xtl"><a href="/settlement-analyzer">Settlement Analyzer</a><a href="/reconcile">SAFE-T Finder</a><a href="/gst-report">GST &amp; TCS</a></div>
         </div>
-        <div class="tk-job k">
-          <div class="tag">Kaam #3</div><h3>Hisaab samjho</h3>
-          <p class="why">Har rupaye ka thikana — settlement se GST filing tak, paise ki poori kahani.</p>
-          ${tkTool("#/settlement-analyzer","receipt","Settlement Analyzer","Payout ka har rupaya itemised — bank deposit se paisa-paisa match")}
-          ${tkTool("#/gst-report","file","GST &amp; TCS Report","TCS, TDS 194-O aur fees ka ITC — CA ke liye taiyaar")}
-          ${tkTool("#/sku-report","chart","SKU Profitability Report","Kaun sa product sach mein kamaata hai — fees ke baad")}
-          ${tkTool("#/trends","trend","Multi-Month Trends","Mahine-dar-mahine — business badh raha hai ya sirf sales?")}
-        </div>
-      </section>`;})()}
+      </div>
+      <div class="xstage" aria-hidden="true">
+        <div class="xshadow"></div>
+        <div class="xscene"><div class="xcube" id="xStoryCube" data-live>${xBox(`
+          <div class="xit lb" id="xIL" data-live><div class="c">DELHIVERY</div>SHIP TO<br><span style="color:#999">████ █████<br>Surat 395xxx</span><div class="xbc"></div>KURTA-RED-M · 1</div>
+          <div class="xit rc" id="xIR" data-live><b>SETTLEMENT</b><div><span>Sales</span><span>42,180</span></div><div><span>Fees</span><span>−10,756</span></div><div><span>Refunds</span><span>−1,841</span></div><div class="t"><span>Bank</span><span>29,582</span></div></div>
+          <div class="xit cn" id="xIC" data-live>₹</div>`)}</div></div>
+      </div>
+      <div class="xdots" aria-hidden="true"><i><b data-live></b></i><i><b data-live></b></i><i><b data-live></b></i></div>
+    </div>
+  </section>
 
-      <section class="lp2-sec">
-        <h2>Three steps to your numbers</h2>
-        <p>No setup, no imports, no waiting. If you can download a report, you're done.</p>
-      </section>
-      <div class="lp2-how">
-        <div class="lp2-step"><div class="n">1</div><div class="ico">📥</div><b>Download from Seller Central</b><p>Payments → All Statements → Flat File V2. The same files you already know.</p></div>
-        <div class="lp2-step"><div class="n">2</div><div class="ico">🖱️</div><b>Drop it on the tool</b><p>Parsed instantly in your browser. Your file never touches our servers.</p></div>
-        <div class="lp2-step"><div class="n">3</div><div class="ico">📊</div><b>Read your real numbers</b><p>Every fee itemised, settlement contribution per SKU — and true profit once you add your product cost.</p></div>
-      </div>
+  <section class="xstats"><div class="xw">
+    <div class="xst hot xrv"><div class="v" id="xCtr" data-static-text="29,000+">29,000+</div><div class="k">labels cropped <span class="xlive">LIVE</span></div></div>
+    <div class="xst xrv"><div class="v">20</div><div class="k">free tools, no login</div></div>
+    <div class="xst xrv"><div class="v">3</div><div class="k">marketplaces for labels</div></div>
+    <div class="xst xrv"><div class="v">0</div><div class="k">files sent to our servers</div></div>
+  </div></section>
 
-      <section class="lp2-sec">
-        <h2>What does label time cost you?</h2>
-        <p>At an assumed <b>90 seconds per order</b> and <b>₹150/hour</b>, here is what manual cropping, sorting and invoice-matching adds up to. Both figures are assumptions — change your own numbers mentally if they differ.</p>
-      </section>
-      <div class="card" style="max-width:620px;margin:16px auto 0">
-        <label for="sv-orders">Orders you ship per day</label>
-        <input id="sv-orders" inputmode="numeric" value="30">
-        <div class="lp-mock" style="margin-top:12px">
-          <div class="row"><span>Time saved every month</span><b id="sv-hours">—</b></div>
-          <div class="row"><span>Worth per year (at an assumed ₹150/hour)</span><b class="amt pos" id="sv-value">—</b></div>
-        </div>
-        <div class="note" style="margin-top:10px">The <a href="/label-cropper">Label Cropper</a> and <a href="/order-printer">Order Printer</a> do all of it in one click — free, with your files never leaving your browser.</div>
+  <section class="xsec" id="cropper" style="padding-top:30px"><div class="xw">
+    <div class="xsh xrv"><span class="xey">Label Cropper · Free</span><h2>Drag to see the <span class="xscr">magic.</span></h2><p>The same label, before and after. No scissors, no wasted paper.</p></div>
+    <div class="xba xrv">
+      <div class="xcmp" id="xCmp" data-live role="img" aria-label="An A4 label page next to the cropped 4×6 thermal label">
+        <div class="lay"><div class="xa4"><span class="xtag">BEFORE · A4</span>
+          <div class="lb"><i style="width:60%"></i><i></i><i style="width:80%"></i><i style="width:45%;margin-top:18px"></i><i></i><i style="width:70%"></i><i style="margin-top:26px;height:30px;background:repeating-linear-gradient(90deg,#999 0 2px,#fff 2px 4px)"></i></div>
+          <div class="iv">TAX INVOICE<i></i><i style="width:70%"></i><i></i><i style="width:50%"></i></div></div></div>
+        <div class="lay after"><div class="x46"><div class="c">DELHIVERY <small>COD</small></div>
+          <div>SHIP TO</div><div style="color:#888">██████ ██████<br>██, ███████ Road<br>Surat, Gujarat 395xxx</div>
+          <div class="xbc"></div><div style="color:#888">AWB ████████████</div>
+          <div class="s">KURTA-RED-M · Qty 1</div><div class="by">by SellerToolsIndia.com</div></div>
+          <span class="xtag">AFTER · 4×6</span></div>
+        <div class="xknob"></div>
       </div>
+      <div>
+        <div class="xmk"><span>Amazon</span><span>Flipkart</span><span>Meesho</span></div>
+        <h3>A4 sheets in. Print-ready 4×6 out.</h3>
+        <div class="xfree"><b>₹0</b><div><strong>Free for every seller.</strong>No plan, no card, no login. Drop the PDF and print.</div></div>
+        <ul>
+          <li><i class="xck">✓</i>Sorts by courier, then SKU, then quantity</li>
+          <li><i class="xck">✓</i>SKU and quantity printed on every label</li>
+          <li><i class="xck">✓</i>SKU and courier summary pages for packing</li>
+          <li><i class="xck">✓</i>Customer addresses never leave your browser</li>
+        </ul>
+        <a class="xbtn or" href="/label-cropper">Start cropping <span class="xi">→</span></a>
+      </div>
+    </div>
+  </div></section>
 
-      <section class="lp2-sec" id="tools">
-        <h2>Every tool an Amazon.in seller needs</h2>
-        <p>Start free, no login. Upgrade only when the paid reports save you more than they cost.</p>
-      </section>
-      <div class="lp2-plan"><span class="tag free">Free forever</span><span>No login needed — click any tool to open it</span></div>
-      <div class="grid" style="padding:14px 0 0">
-        <a class="tile" href="/profit"><span class="pill">Popular</span><div class="ico">🧮</div><h3>Amazon Profit Calculator</h3><p>Estimate profit per unit after Amazon's 2026 referral, closing and FBA fees, your product cost and the ad spend you expect.</p></a>
-        <a class="tile" href="/label-cropper"><div class="ico">🏷️</div><h3>Label Cropper — Amazon, Flipkart, Meesho</h3><p>Crop A4 label PDFs from any of the three into clean 4×6 thermal labels, sorted by SKU or courier.</p></a>
-        <a class="tile" href="/order-printer"><div class="ico">🖨️</div><h3>Amazon Order Printer</h3><p>Picklists and packing slips from your unshipped-orders report.</p></a>
-        <a class="tile" href="/payout-forecast"><div class="ico">💸</div><h3>Payout Date Forecaster</h3><p>Your next 6 settlement closes and estimated bank-credit dates — from your cycle and daily sales.</p></a>
-        <a class="tile" href="/gst-invoice"><div class="ico">🧾</div><h3>GST Invoice Generator</h3><p>Invoices for your self-ship orders — one merged A4 PDF, numbered in sequence, CGST+SGST or IGST by state.</p></a>
-        <a class="tile" href="/fnsku-labels"><div class="ico">📦</div><h3>FBA Barcode Sticker Generator</h3><p>Code 128 barcode stickers for FBA units — A4 65/40/24-up sheets or 4×6 thermal.</p></a>
-        <a class="tile" href="https://play.google.com/store/apps/details?id=studio.gossii.stockbook&amp;referrer=utm_source%3Dsellertoolsindia%26utm_medium%3Dhome_tile%26utm_campaign%3Dsite_wide" target="_blank" rel="noopener"><span class="pill">Free app</span><div class="ico">📒</div><h3>StockBook — Stock &amp; Inventory App ↗</h3><p>Our free Android app for Amazon, Flipkart and Meesho sellers: purchases, sales, returns and vendor dues in one stock book. No ads.</p></a>
-      </div>
-      <div class="minigrid">
-        ${minis.map(m=>`<a class="tile-mini" href="/${m.id}"><span class="ico">${m.icon}</span>${esc(m.name)}</a>`).join("")}
-      </div>
-      <div class="lp2-plan"><span class="tag starter">Starter · ₹199/mo</span><span>The reports that find money</span></div>
-      <div class="grid" style="padding:14px 0 0">
-        <a class="tile" href="/settlement-analyzer"><div class="ico">🧾</div><h3>Amazon Settlement Analyzer</h3><p>Every rupee of your payout itemised — reconciles to your deposit to the paisa.</p></a>
-        <a class="tile" href="/gst-report"><div class="ico">🧾</div><h3>GST &amp; TCS Report</h3><p>TCS, TDS 194-O and the GST charged on Amazon fees — a CA-ready breakdown for your ITC eligibility review.</p></a>
-        <a class="tile" href="/sku-report"><div class="ico">📊</div><h3>SKU Profitability Report</h3><p>Each SKU's settlement contribution after fees, taxes and refunds — and true profit once you add product costs.</p></a>
-      </div>
-      <div class="lp2-plan"><span class="tag pro">Pro · ₹499/mo</span><span>For serious sellers</span></div>
-      <div class="grid" style="padding:14px 0 8px">
-        <a class="tile" href="/sku-report/advanced"><span class="pill">Pro</span><div class="ico">⚡</div><h3>SKU P&amp;L with your costs</h3><p>Add product costs to turn each SKU's settlement contribution into real profit, with loss-makers flagged.</p></a>
-        <a class="tile" href="/reconcile"><span class="pill">Pro</span><div class="ico">🕵️</div><h3>Reconciliation &amp; SAFE-T Finder</h3><p>Cross-check settlements and your MTR for missing referral-fee credits, potential SAFE-T cases and unpaid shipments — separating what is confirmed from what needs more evidence.</p></a>
-        <a class="tile" href="/ad-profit"><span class="pill">Pro</span><div class="ico">📉</div><h3>Ad Profitability by SKU</h3><p>ACOS and break-even ACOS per SKU — and which products stop making money once ads and product cost are counted.</p></a>
-        <a class="tile" href="/trends"><span class="pill">Starter</span><div class="ico">📈</div><h3>Multi-Month Trends</h3><p>Sales, fees %, refund rate and net payout month by month — overall and per SKU.</p></a>
-        <a class="tile" href="/fee-bands"><span class="pill">Pro</span><div class="ico">🪜</div><h3>Fee Band Optimizer</h3><p>The SKUs sitting a rupee over a referral step or a gram over a weight band — and what moving under is worth.</p></a>
-        <a class="tile" href="/ads-optimizer"><span class="pill">Pro</span><div class="ico">🎯</div><h3>Ads Optimizer</h3><p>Search terms to negate, winners that earned an exact match, and a campaign scoreboard — from the Search Term report.</p></a>
-        <a class="tile" href="/returns"><span class="pill">Pro</span><div class="ico">↩️</div><h3>Returns Analyzer</h3><p>What returns cost per SKU, how much stock comes back sellable, and Amazon's reasons bucketed into RTO, product and listing problems.</p></a>
-        <a class="tile" href="/storage"><span class="pill">Pro</span><div class="ico">📦</div><h3>Storage Fee Analyzer</h3><p>Which ASINs pay the warehouse rent, which pay rent while selling nothing, and months of cover per ASIN — from Amazon's own billing report.</p></a>
-        <a class="tile" href="/rto"><span class="pill">Pro</span><div class="ico">🔁</div><h3>RTO Radar</h3><p>RTO rate by state and pincode, per-SKU return-to-origin economics, and the order value stuck in transit back to you.</p></a>
-        <a class="tile" href="/stranded"><span class="pill">Pro</span><div class="ico">🚧</div><h3>Stranded Inventory</h3><p>Stock in the warehouse that cannot sell — its value, how long it has been stuck, and Amazon's own fix for every row.</p></a>
-        <a class="tile" href="/traffic"><span class="pill">Pro</span><div class="ico">🩺</div><h3>Traffic Doctor</h3><p>Where to investigate an underperforming ASIN first — low traffic, weak conversion or low Featured Offer share — from the Business Report.</p></a>
-      </div>
+  <section class="xsec alt" id="tools"><div class="xw">
+    <div class="xsh xrv"><span class="xey">Free forever</span><h2>20 tools. <span class="xscr">Zero</span> login.</h2><p>Pick a job. Click a tool. It opens right away.</p></div>
+    <div class="xtabs" role="group" aria-label="Filter tools">
+      <button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="ship">Shipping &amp; labels</button><button type="button" aria-pressed="false" data-f="fees">Fees &amp; profit</button><button type="button" aria-pressed="false" data-f="ads">Ads</button><button type="button" aria-pressed="false" data-f="list">Listings</button>
+    </div>
+    <div class="xgrid" id="xFree">${HOME_FREE.map(xTile).join("")}</div>
+    <a class="xtool" href="${SB_URL}" target="_blank" rel="noopener" style="margin-top:14px;flex-direction:row;align-items:center;gap:16px;min-height:0"><span class="ti" style="margin:0;flex:none">${xsvg("book")}</span><span style="display:flex;flex-direction:column"><b>StockBook — Stock &amp; Inventory App ↗</b><span class="d" style="padding-right:70px">Our free Android app for Amazon, Flipkart and Meesho sellers: purchases, sales, returns and vendor dues in one stock book. No ads.</span></span><span class="pz">FREE APP</span></a>
+  </div></section>
 
-      <section class="lp2-sec">
-        <h2>Simple, honest pricing</h2>
-        <p>Start free. Upgrade when the paid reports save you more than they cost.</p>
-      </section>
-      <div class="pr-grid" style="padding-top:16px">
-        <div class="pr-card"><h3>Free</h3><div class="pr-price">₹0</div><div class="pr-alt">Forever. No login needed.</div>
-          <ul class="pr-feats"><li><span class="tick">✓</span> All 20 free calculators &amp; tools</li><li><span class="tick">✓</span> Label extractor &amp; order printer</li><li><span class="tick">✓</span> FBA barcode stickers &amp; GST invoices</li><li><span class="tick">✓</span> Files never leave your browser</li></ul>
-          <button type="button" class="lp-btn sec" data-scroll="tools">Use free tools</button></div>
-        <div class="pr-card pop"><span class="pr-badge">Most popular</span><h3>Starter</h3><div class="pr-price">₹199 <small>/ month</small></div><div class="pr-alt">or ₹999 / year (save ~58%)</div>
-          <ul class="pr-feats"><li><span class="tick">✓</span> Everything in Free</li><li><span class="tick">✓</span> Settlement Analyzer</li><li><span class="tick">✓</span> GST &amp; TCS filing report</li><li><span class="tick">✓</span> SKU Profitability Report</li><li><span class="tick">✓</span> Multi-Month Trends</li></ul>
-          <a class="lp-btn" href="/pricing">See pricing &amp; unlock</a></div>
-        <div class="pr-card"><h3>Pro</h3><div class="pr-price">₹499 <small>/ month</small></div><div class="pr-alt">or ₹2,499 / year (save ~58%)</div>
-          <ul class="pr-feats"><li><span class="tick">✓</span> Everything in Starter</li><li><span class="tick">✓</span> SKU P&amp;L with product costs</li><li><span class="tick">✓</span> Reconciliation &amp; SAFE-T finder</li><li><span class="tick">✓</span> Ads Optimizer &amp; Ad Profitability</li><li><span class="tick">✓</span> Returns, RTO, Storage &amp; Stranded</li><li><span class="tick">✓</span> Share reports as branded PDFs</li></ul>
-          <a class="lp-btn sec" href="/pricing">See pricing</a></div>
-      </div>
+  <section class="xsec" id="reports"><div class="xw">
+    <div class="xsh xrv"><span class="xey">Paid reports · from ₹199/mo</span><h2>Teen kaam. <span class="xscr">Barah</span> reports.</h2><p>Each one answers one question: where did my money go?</p></div>
+    <div class="xgrid">${HOME_PAID.map(xTile).join("")}</div>
+  </div></section>
 
-      <section class="lp-faq" aria-label="Frequently asked questions">
-        <h2>Questions sellers ask</h2>
-        <details><summary>Is it really free?</summary><p>Yes — all 20 free tools are free with no login: every calculator, the label cropper (Amazon, Flipkart and Meesho), order printer, FBA barcode sticker generator, GST invoice generator, link builder and keyword combiner. The advanced reports (Settlement Analyzer, GST report, SKU report, Trends and the Pro reports) are on a paid plan from ₹199/month. The free tools stay free.</p></details>
-        <details><summary>Do you upload or store my files?</summary><p>No. Settlement reports and label PDFs are processed entirely in your browser — they are never uploaded to any server. That is our core promise and it will always be true. Most other label-cropping sites upload your PDFs — including your customers' names and addresses — to their servers and promise to delete them later; we never receive them in the first place.</p></details>
-        <details><summary>Which marketplaces do you support?</summary><p>Amazon India (Amazon.in) only. Fees, GST and settlement formats are all specific to the India marketplace.</p></details>
-        <details><summary>How do I get my settlement report?</summary><p>In Seller Central go to Payments → Reports Repository (or Date Range Reports) and download the transaction/settlement report, then paste or upload it into the Settlement Analyzer.</p></details>
-        <details><summary>Do plans auto-renew?</summary><p>Yes — plans renew automatically at the same price so your reports don't stop mid-month. You can <b>cancel anytime</b> from your account page in one click; you keep access until the end of the period you've already paid for, and you're never charged again after cancelling. Under RBI rules your bank or UPI app notifies you before each automatic payment, so a renewal is never a surprise.</p></details>
-        <details><summary>What is your refund policy?</summary><p>You keep access until your paid period ends. Payments are non-refundable once a plan is activated, except for duplicate or failed charges. See our <a href="/refunds">Refund Policy</a> for details.</p></details>
-        <details><summary>How do I contact you?</summary><p>Email <a href="mailto:gossiistudio@gmail.com">gossiistudio@gmail.com</a> — see the <a href="/contact">Contact</a> page for expected reply times.</p></details>
-      </section>
+  <section class="xsec" style="padding-top:10px"><div class="xw">
+    <div class="xsh xrv"><span class="xey">Your time</span><h2>What does label work <span class="xscr">cost</span> you?</h2><p>We assume 90 seconds per order by hand, 26 shipping days a month and ₹150 an hour. Move the slider.</p></div>
+    <div class="xcalc xrv">
+      <div><label for="sv-orders">Orders per day</label><div class="n" id="xOrdV">30</div><input type="range" id="sv-orders" min="5" max="500" step="5" value="30"><small>Both numbers are guesses. Use your own.</small></div>
+      <div><label>Time lost every month</label><div class="v" id="sv-hours">—</div></div>
+      <div class="hot"><label>Worth per year</label><div class="v" id="sv-value">—</div></div>
+    </div>
+  </div></section>
 
-      <div class="lp2-cta">
-        <h2>Stop guessing. Start with one settlement file.</h2>
-        <p>Drop last month's statement into the analyzer and see where every rupee went — it takes under a minute.</p>
-        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-          <a class="lp-btn" href="/settlement-analyzer">Open the Settlement Analyzer</a>
-          <a class="lp-btn ghost" href="/pricing">See pricing</a>
-        </div>
-        <div class="fine">🔒 Your files never leave your browser — reports are parsed on your own device</div>
-      </div>
-    </div>`;
-  app.querySelectorAll("[data-scroll]").forEach(b=>b.addEventListener("click",()=>{
-    const g=document.getElementById(b.dataset.scroll);
-    if(g) g.scrollIntoView({behavior:"smooth",block:"start"});
+  <section class="xsec" style="padding-top:10px"><div class="xw">
+    <div class="xsh xrv"><span class="xey">How it works</span><h2>Three steps. <span class="xscr">No setup.</span></h2></div>
+    <div class="xhow">
+      <div class="xhw xrv"><div class="no">1</div><b>Download your file</b><p>From Seller Central, e.g. Payments → All Statements → <code>Flat File V2</code>.</p></div>
+      <div class="xhw xrv"><div class="no">2</div><b>Drop it on the tool</b><p>Your browser reads it instantly. It never touches our servers.</p></div>
+      <div class="xhw xrv"><div class="no">3</div><b>Get your answer</b><p>Labels to print, fees itemised, profit per SKU. Done.</p></div>
+    </div>
+  </div></section>
+
+  <section class="xsec alt" id="pricing-plans"><div class="xw">
+    <div class="xsh xrv"><span class="xey">Pricing</span><h2>Simple, <span class="xscr">honest</span> pricing.</h2><p>Start free. Cancel any time from your account page.</p></div>
+    <div class="xprice">
+      <div class="xpl xrv"><div class="nm">Free</div><div class="pr">₹0</div><div class="alt">Forever. No login needed.</div>
+        <ul><li>All 20 free calculators &amp; tools</li><li>Label Cropper &amp; Order Printer</li><li>FBA barcode stickers &amp; GST invoices</li><li>Files never leave your browser</li></ul>
+        <a class="xbtn gh" href="#tools">Use free tools</a></div>
+      <div class="xpl pop xrv"><div class="nm">Starter <em>MOST POPULAR</em></div><div class="pr">₹199<small> /month</small></div><div class="alt">or ₹999 / year (save ~58%)</div>
+        <ul><li>Everything in Free</li><li>Settlement Analyzer</li><li>GST &amp; TCS filing report</li><li>SKU Profitability Report</li><li>Multi-Month Trends</li></ul>
+        <a class="xbtn" href="/pricing">Get Starter <span class="xi">→</span></a></div>
+      <div class="xpl xrv"><div class="nm">Pro</div><div class="pr">₹499<small> /month</small></div><div class="alt">or ₹2,499 / year (save ~58%)</div>
+        <ul><li>Everything in Starter</li><li>SKU P&amp;L with product costs</li><li>Reconciliation &amp; SAFE-T finder</li><li>Ads Optimizer &amp; Ad Profitability</li><li>Returns, RTO, Storage &amp; Stranded</li><li>Share reports as branded PDFs</li></ul>
+        <a class="xbtn" href="/pricing">Get Pro <span class="xi">→</span></a></div>
+    </div>
+  </div></section>
+
+  <section class="xsec" aria-label="Frequently asked questions"><div class="xw">
+    <div class="xsh xrv"><span class="xey">Good questions</span><h2>Questions sellers ask.</h2></div>
+    <div class="xfaq">
+      <details><summary>Is it really free?</summary><p>Yes — all 20 free tools are free with no login: every calculator, the label cropper (Amazon, Flipkart and Meesho), order printer, FBA barcode sticker generator, GST invoice generator, link builder and keyword combiner. The advanced reports (Settlement Analyzer, GST report, SKU report, Trends and the Pro reports) are on a paid plan from ₹199/month. The free tools stay free.</p></details>
+      <details><summary>Do you upload or store my files?</summary><p>No. Settlement reports and label PDFs are processed entirely in your browser — they are never uploaded to any server. That is our core promise and it will always be true. Most other label-cropping sites upload your PDFs — including your customers' names and addresses — to their servers and promise to delete them later; we never receive them in the first place.</p></details>
+      <details><summary>Does the label cropper work with my thermal printer?</summary><p>Yes. It makes 4×6 inch labels that print on standard thermal label printers.</p></details>
+      <details><summary>Which marketplaces do you support?</summary><p>The fee calculators and reports are for Amazon India (Amazon.in) — fees, GST and settlement formats are all specific to the India marketplace. The Label Cropper also works with Flipkart and Meesho labels.</p></details>
+      <details><summary>How do I get my settlement report?</summary><p>In Seller Central go to Payments → Reports Repository (or Date Range Reports) and download the transaction/settlement report, then paste or upload it into the Settlement Analyzer.</p></details>
+      <details><summary>Do plans auto-renew?</summary><p>Yes — plans renew automatically at the same price so your reports don't stop mid-month. You can <b>cancel anytime</b> from your account page in one click; you keep access until the end of the period you've already paid for, and you're never charged again after cancelling. Under RBI rules your bank or UPI app notifies you before each automatic payment, so a renewal is never a surprise.</p></details>
+      <details><summary>What is your refund policy?</summary><p>You keep access until your paid period ends. Payments are non-refundable once a plan is activated, except for duplicate or failed charges. See our <a href="/refunds">Refund Policy</a> for details.</p></details>
+      <details><summary>How do I contact you?</summary><p>Email <a href="mailto:gossiistudio@gmail.com">gossiistudio@gmail.com</a> — see the <a href="/contact">Contact</a> page for expected reply times.</p></details>
+    </div>
+  </div></section>
+
+  <section class="xfinal xrv">
+    <span class="tp" style="left:6%;top:16%">fragile: profits inside</span>
+    <span class="tp" style="right:7%;bottom:14%;transform:rotate(6deg)">this side up ↑</span>
+    <h2>Your next parcel ships faster.</h2>
+    <p>Crop today's labels in under a minute. Free, no login, nothing uploaded.</p>
+    <div class="xcta"><a class="xbtn" href="/label-cropper">Crop labels free <span class="xi">→</span></a><a class="xbtn gh" href="/settlement-analyzer">Analyze a settlement</a></div>
+  </section>
+  </div>`;
+  initHome();
+}
+function initHome(){
+  if(homeCleanup) homeCleanup();
+  const root=app.querySelector(".xh"); if(!root) return;
+  root.classList.add("xjs");
+  const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ease=x=>1-Math.pow(1-x,3);
+  const offs=[]; let alive=true, raf=0;
+  const on=(t,ev,fn,o)=>{t.addEventListener(ev,fn,o);offs.push(()=>t.removeEventListener(ev,fn,o));};
+
+  /* hero box: slow sway + pointer tilt; pauses while the hero is off screen */
+  const hc=document.getElementById("xHeroCube"), hs=document.getElementById("xHeroStage");
+  let mx=0,my=0,heroVis=true; const t0=performance.now();
+  on(root.querySelector(".xhero"),"pointermove",e=>{const r=hs.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;});
+  const hio=new IntersectionObserver(es=>{heroVis=es[0].isIntersecting;});hio.observe(hs);
+  const loop=t=>{ if(!alive) return; if(heroVis&&!RM){const s=Math.sin((t-t0)/2200);
+      hc.style.transform=`rotateX(${-24-my*14}deg) rotateY(${-34+s*8+mx*26}deg) translateY(${s*-8}px)`;
+      hc.style.setProperty("--o",(Math.sin((t-t0)/1800)+1)*.06);}
+    raf=requestAnimationFrame(loop); };
+  raf=requestAnimationFrame(loop);
+
+  /* story: the box opens as you scroll, a label, a receipt and a coin rise */
+  const story=document.getElementById("xStory"), sc=document.getElementById("xStoryCube"),
+    steps=[...root.querySelectorAll(".xstep")], dots=[...root.querySelectorAll(".xdots b")], big=document.getElementById("xBigNo"),
+    its=[document.getElementById("xIL"),document.getElementById("xIR"),document.getElementById("xIC")];
+  const onScroll=()=>{
+    const r=story.getBoundingClientRect(), total=story.offsetHeight-innerHeight;
+    if(r.bottom<-50||r.top>innerHeight+50) return;
+    const p=clamp(-r.top/total), open=ease(clamp(p/.18));
+    sc.style.setProperty("--o",open);
+    sc.style.transform=`rotateX(${-24-open*8}deg) rotateY(${-34+p*50}deg)`;
+    const seg=[clamp((p-.12)/.22),clamp((p-.42)/.22),clamp((p-.72)/.22)];
+    const sm=innerWidth<600, L=sm?150:250, XS=sm?.55:1, dx=[-130,0,130], rz=[-10,4,0];
+    its.forEach((el,i)=>{const e=ease(seg[i]);el.style.transform=`translate3d(${dx[i]*XS*e}px,${-e*L}px,0) rotateY(${34-p*50}deg) rotateZ(${rz[i]*e}deg)`;el.style.opacity=seg[i]>0?1:0;});
+    const idx=p<.38?0:p<.68?1:2;
+    steps.forEach((s,i)=>s.classList.toggle("on",i===idx));
+    big.textContent="0"+(idx+1);
+    dots.forEach((d,i)=>d.style.transform=`scaleX(${seg[i]})`);
+  };
+  on(window,"scroll",onScroll,{passive:true}); on(window,"resize",onScroll); onScroll();
+
+  /* live label counter (same endpoint as the Label Cropper page) */
+  fetch("/api/counter?tool=label-cropper").then(r=>r.json()).then(d=>{
+    if(!alive||!d||!d.value) return; const el=document.getElementById("xCtr"); if(!el) return;
+    const end=d.value, st=Math.max(0,end-1500), t=performance.now();
+    if(RM){el.textContent=end.toLocaleString("en-IN");return;}
+    (function tick(n){ if(!alive) return; const k=clamp((n-t)/1400);el.textContent=Math.round(st+(end-st)*ease(k)).toLocaleString("en-IN");if(k<1)requestAnimationFrame(tick);})(t);
+  }).catch(()=>{});
+
+  /* before/after slider: drag sideways; vertical swipes still scroll */
+  const cmp=document.getElementById("xCmp"); let drag=false;
+  const setX=cx=>{const r=cmp.getBoundingClientRect();cmp.style.setProperty("--x",clamp((cx-r.left)/r.width,.04,.96)*100+"%");};
+  on(cmp,"pointerdown",e=>{drag=true;try{cmp.setPointerCapture(e.pointerId);}catch(_){} setX(e.clientX);});
+  on(cmp,"pointermove",e=>{if(drag)setX(e.clientX);});
+  on(cmp,"pointerup",()=>{drag=false;}); on(cmp,"pointercancel",()=>{drag=false;});
+  const cio=new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting&&!RM){o.disconnect();const t=performance.now();
+    (function a(n){const k=(n-t)/1800;if(!alive||k>1||drag)return;cmp.style.setProperty("--x",(50+Math.sin(k*Math.PI*2)*28)+"%");requestAnimationFrame(a);})(t);}}),{threshold:.5});
+  cio.observe(cmp);
+
+  /* free-tool filter */
+  const fg=document.getElementById("xFree");
+  root.querySelectorAll(".xtabs button").forEach(b=>on(b,"click",()=>{
+    root.querySelectorAll(".xtabs button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+    fg.querySelectorAll(".xtool").forEach(a=>{a.hidden=!(b.dataset.f==="all"||a.dataset.c===b.dataset.f);});
   }));
-  // Savings calculator: 90 sec of manual crop/sort work per order, 26
-  // shipping days a month, valued at ₹150/hour.
+
+  /* label-time calculator: 90 s per order, 26 shipping days, ₹150/hour */
   const svo=document.getElementById("sv-orders");
-  if(svo){
-    const svCalc=()=>{
-      const n=Math.max(0,parseInt(svo.value,10)||0);
-      const hrsMo=n*1.5*26/60;
-      document.getElementById("sv-hours").textContent=n?hrsMo.toFixed(1).replace(/\.0$/,"")+" hours":"—";
-      document.getElementById("sv-value").textContent=n?"₹"+Math.round(hrsMo*12*150).toLocaleString("en-IN")+" / year":"—";
-    };
-    svo.addEventListener("input",svCalc);
-    svCalc();
-  }
+  const svCalc=()=>{const n=Math.max(0,parseInt(svo.value,10)||0), h=n*1.5*26/60;
+    document.getElementById("xOrdV").textContent=n;
+    document.getElementById("sv-hours").textContent=h.toFixed(1).replace(/\.0$/,"")+" hrs";
+    document.getElementById("sv-value").textContent="₹"+Math.round(h*12*150).toLocaleString("en-IN");};
+  on(svo,"input",svCalc); svCalc();
+
+  /* reveal on scroll */
+  const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");rio.unobserve(e.target);}}),{threshold:.1});
+  root.querySelectorAll(".xrv").forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+"ms";rio.observe(el);});
+
+  homeCleanup=()=>{alive=false;cancelAnimationFrame(raf);offs.forEach(f=>f());hio.disconnect();cio.disconnect();rio.disconnect();homeCleanup=null;};
 }
 
 /* Pricing page — plans/prices per docs/SAAS_PLAN.md section 1. Logged-in
@@ -8423,6 +8882,7 @@ function revokeUrls(list){
   for(const u of list){ if(!u) continue; routeUrls.delete(u); try{URL.revokeObjectURL(u);}catch(e){} }
 }
 function releaseRoute(){
+  if(homeCleanup) homeCleanup();
   for(const h of [...livePreviews]) releasePreview(h);
   revokeUrls([...routeUrls]);
 }
