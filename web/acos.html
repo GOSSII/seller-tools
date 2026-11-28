@@ -410,6 +410,8 @@
   @media(max-width:560px){
     .lc-tabs{display:grid;grid-template-columns:repeat(4,1fr)}
     .lc-tab{flex-direction:column;gap:4px;padding:9px 2px 10px;font-size:13px;min-width:0}
+    .lc-tab{position:relative}
+    .lc-cnt{position:absolute;top:5px;left:calc(50% + 8px);min-width:18px;height:18px;padding:0 5px;font-size:10.5px;margin:0;box-shadow:0 0 0 2px var(--card)}
     .lc-tab[aria-selected="true"]{padding-bottom:11px}
     .lc-long{display:none}
   }
@@ -417,7 +419,12 @@
     font-weight:800;font-size:14px;line-height:1;flex:none}
   .lc-ico.all{background:#3b4252;color:#fff}
   .lc-ico.amazon{background:#232f3e;color:#ff9900}
-  .lc-ico.flipkart{background:#2874f0;color:#ffe11b}
+  .lc-ico.flipkart{background:#FFE11B;color:#2874f0}
+  .lc-ico svg{width:64%;height:64%;display:block}
+  .lc-ico.amazon svg{width:60%;height:60%;margin-top:1px}
+  .lc-ico.meesho svg{width:70%;height:70%}
+  .lc-cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--orsoft,#FFE6D8);color:var(--blue);font-size:11.5px;font-weight:800;margin-left:2px}
+  .lc-cnt[hidden]{display:none}
   .lc-ico.meesho{background:#570a57;color:#fff}
   .lc-panel{background:var(--card);border:1px solid var(--line);border-radius:0 14px 14px 14px}
   .lc-grid{display:grid;gap:16px;padding:14px}
@@ -495,6 +502,8 @@
   @media(hover:hover){.lc-mini:hover{border-color:var(--ink)}}
   .lc-printbtn{display:inline-flex;align-items:center;gap:6px}
   .lc-acts button[hidden]{display:none}
+  .lc-cropgrid[hidden]{display:none}
+  .lc-amore{border-top:0}
   .lc-priv{margin-top:12px;font-size:12.5px;color:#166534}
   .lc-sec{padding:9px 18px;background:#f8f9fc;border-bottom:1px solid var(--line);font-size:11.5px;font-weight:700;
     letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
@@ -9156,6 +9165,13 @@ async function lcFindBoxes(pageObj,posItems){
   return {box:toBox(bbox(0,sepSolid?sep:cut-1)),ibox:toBox(bbox(sepSolid?sep:sep+1,H-1))};
 }
 
+// Marketplace marks for the tabs, file list and settings (shapes from
+// Simple Icons; Meesho's rounded "m" drawn here).
+const LC_MKT_SVG={
+  amazon:`<svg viewBox="0 0 24 24" fill="#fff"><path d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.12.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.617 17.617 0 01-10.951-.577 17.88 17.88 0 01-5.43-3.35c-.1-.074-.151-.15-.151-.22 0-.047.021-.09.051-.13zm6.565-6.218c0-1.005.247-1.863.743-2.577.495-.71 1.17-1.25 2.04-1.615.796-.335 1.756-.575 2.912-.72.39-.046 1.033-.103 1.92-.174v-.37c0-.93-.105-1.558-.3-1.875-.302-.43-.78-.65-1.44-.65h-.182c-.48.046-.896.196-1.246.46-.35.27-.575.63-.675 1.096-.06.3-.206.465-.435.51l-2.52-.315c-.248-.06-.372-.18-.372-.39 0-.046.007-.09.022-.15.247-1.29.855-2.25 1.82-2.88.976-.616 2.1-.975 3.39-1.05h.54c1.65 0 2.957.434 3.888 1.29.135.15.27.3.405.48.12.165.224.314.283.45.075.134.15.33.195.57.06.254.105.42.135.51.03.104.062.3.076.615.01.313.02.493.02.553v5.28c0 .376.06.72.165 1.036.105.313.21.54.315.674l.51.674c.09.136.136.256.136.36 0 .12-.06.226-.18.314-1.2 1.05-1.86 1.62-1.963 1.71-.165.135-.375.15-.63.045a6.062 6.062 0 01-.526-.496l-.31-.347a9.391 9.391 0 01-.317-.42l-.3-.435c-.81.886-1.603 1.44-2.4 1.665-.494.15-1.093.227-1.83.227-1.11 0-2.04-.343-2.76-1.034-.72-.69-1.08-1.665-1.08-2.94l-.05-.076zm3.753-.438c0 .566.14 1.02.425 1.364.285.34.675.512 1.155.512.045 0 .106-.007.195-.02.09-.016.134-.023.166-.023.614-.16 1.08-.553 1.424-1.178.165-.28.285-.58.36-.91.09-.32.12-.59.135-.8.015-.195.015-.54.015-1.005v-.54c-.84 0-1.484.06-1.92.18-1.275.36-1.92 1.17-1.92 2.43l-.035-.02zm9.162 7.027c.03-.06.075-.11.132-.17.362-.243.714-.41 1.05-.5a8.094 8.094 0 011.612-.24c.14-.012.28 0 .41.03.65.06 1.05.168 1.172.33.063.09.099.228.099.39v.15c0 .51-.149 1.11-.424 1.8-.278.69-.664 1.248-1.156 1.68-.073.06-.14.09-.197.09-.03 0-.06 0-.09-.012-.09-.044-.107-.12-.064-.24.54-1.26.806-2.143.806-2.64 0-.15-.03-.27-.087-.344-.145-.166-.55-.257-1.224-.257-.243 0-.533.016-.87.046-.363.045-.7.09-1 .135-.09 0-.148-.014-.18-.044-.03-.03-.036-.047-.02-.077 0-.017.006-.03.02-.063v-.06z"/></svg>`,
+  flipkart:`<svg viewBox="0 0 24 24" fill="#2874F0"><path d="M3.833 1.333a.993.993 0 0 0-.333.061V1c0-.551.449-1 1-1h14.667c.551 0 1 .449 1 1v.333H3.833zm17.334 2.334H2.833c-.551 0-1 .449-1 1V23c0 .551.449 1 1 1h7.3l1.098-5.645h-2.24c-.051 0-5.158-.241-5.158-.241l4.639-.327-.078-.366-1.978-.285 1.882-.158-.124-.449-3.075-.467s3.341-.373 3.392-.373h3.232l.247-1.331c.289-1.616.945-2.807 1.973-3.693 1.033-.892 2.344-1.332 3.937-1.332.643 0 1.053.151 1.231.463.118.186.201.516.279.859.074.352.14.671.095.903-.057.345-.461.465-1.197.465h-.253c-1.327 0-2.134.763-2.405 2.31l-.243 1.355h1.54c.574 0 .781.402.622 1.306-.17.941-.539 1.36-1.111 1.36H14.9L13.804 24h7.362c.551 0 1-.449 1-1V4.667a1 1 0 0 0-.999-1zM20.5 2.333A.334.334 0 0 0 20.167 2H3.833a.334.334 0 0 0-.333.333V3h17v-.667z"/></svg>`,
+  meesho:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V9.5M5.5 11.6a3 3 0 0 1 6.2 0V17M11.7 11.6a3 3 0 0 1 6.2 0V17"/></svg>`,
+};
 function renderLabelCropper(){ lcBody(); }
 function lcBody(){
   setPageMeta("label-cropper","Label Cropper for Amazon, Flipkart & Meesho — Seller Tools India",
@@ -9197,7 +9213,7 @@ function lcBody(){
   const PLATS=[["auto",`All<span class="lc-long"> platforms</span>`],["amazon","Amazon"],["flipkart","Flipkart"],["meesho","Meesho"]];
   const icon=p=>p==="auto"
     ?`<span class="lc-ico all" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>`
-    :`<span class="lc-ico ${p}" aria-hidden="true">${{amazon:"a",flipkart:"f",meesho:"m"}[p]}</span>`;
+    :`<span class="lc-ico ${p}" aria-hidden="true">${LC_MKT_SVG[p]||""}</span>`;
   const tip=t=>`<i class="lc-tip" tabindex="0" role="img" aria-label="${esc(t)}" data-tip="${esc(t)}">i</i>`;
   const ck=(id,on,text,t)=>`<div class="lc-row"><label class="lc-ck"><input type="checkbox" id="${id}"${on?" checked":""}> ${text}</label>${t?tip(t):""}</div>`;
   const sel=(id,label,val,opts)=>`<div class="lc-row lc-selrow"><label for="${id}">${label}</label><select id="${id}">${
@@ -9213,7 +9229,7 @@ function lcBody(){
       ${helpHtml("label-cropper")}
       <div class="lc-shell">
         <div class="lc-tabs" role="tablist" aria-label="Marketplace">${PLATS.map(([p,t])=>
-          `<button type="button" class="lc-tab" role="tab" data-plat="${p}" aria-selected="${p===curPlat}">${icon(p)}<span>${t}</span></button>`).join("")}</div>
+          `<button type="button" class="lc-tab" role="tab" data-plat="${p}" aria-selected="${p===curPlat}">${icon(p)}<span>${t}</span>${p==="auto"?`<b class="lc-cnt" id="lc-cnt" hidden></b>`:""}</button>`).join("")}</div>
         <div class="lc-panel">
           <div class="lc-grid">
             <div class="lc-left">
@@ -9268,10 +9284,12 @@ function lcBody(){
               <div class="lc-psec" data-p="amazon" hidden>
                 <div class="lc-psec-h">${icon("amazon")} Amazon &amp; other labels</div>
                 ${ck("lc-a-inv",invSaved.a.inc,"Include invoice (next page)","Prints each order's invoice on the page after its label.")}
+                <details class="lc-more lc-amore">
+                <summary>Label position &amp; layout</summary>
                 <div class="lc-row lc-stack">
                   <label for="lc-preset" class="lc-rowh">Label position on the page</label>
                   <select id="lc-preset">${Object.entries(CROP_PRESETS).map(([k,p])=>`<option value="${k}"${k===preset?" selected":""}>${esc(p.name)}</option>`).join("")}</select>
-                  <div class="cropgrid lc-cropgrid">
+                  <div class="cropgrid lc-cropgrid" id="lc-cropgrid"${preset==="custom"?"":" hidden"}>
                     <div><label for="lc-left">From left (%)</label><input id="lc-left" inputmode="decimal" value="${c.left}"></div>
                     <div><label for="lc-top">From top (%)</label><input id="lc-top" inputmode="decimal" value="${c.top}"></div>
                     <div><label for="lc-w">Width (%)</label><input id="lc-w" inputmode="decimal" value="${c.width}"></div>
@@ -9280,6 +9298,7 @@ function lcBody(){
                 </div>
                 ${sel("lc-invpos","Invoice area",saved.invPos||"full",[["full","Full original page"],["right","Right half"],["bottom","Bottom half"]])}
                 ${sel("lc-split","Labels per page",saved.split||"auto",[["auto","Auto detect"],["1","1"],["2","2 — stacked"]])}
+                </details>
               </div>
               <details class="lc-more">
                 <summary>More options</summary>
@@ -9363,6 +9382,8 @@ function lcBody(){
       s.hidden=!show; any=any||show;
     }
     $("lc-ph").hidden=any;
+    // The four % boxes only matter for a custom position.
+    $("lc-cropgrid").hidden=$("lc-preset").value!=="custom";
     $("lc-gmkt-row").hidden=curPlat!=="auto";
     // Invoice-on-new-page only means something while the invoice is kept.
     for(const [inc,np] of [["lc-m-inv","lc-m-newp"],["lc-f-inv","lc-f-newp"]]){
@@ -9404,7 +9425,8 @@ function lcBody(){
   // with Amazon.
   const lcPk=x=>x.plat==="flipkart"||x.plat==="meesho"?x.plat:"amazon";
   const fileRows=()=>{
-    const box=$("lc-files");
+    const box=$("lc-files"),cnt=$("lc-cnt");
+    if(cnt){ cnt.hidden=!lcFiles.length; cnt.textContent=lcFiles.length; cnt.setAttribute("aria-label",lcFiles.length+" file"+(lcFiles.length===1?"":"s")+" loaded"); }
     if(!lcFiles.length){ box.innerHTML=""; return; }
     const pl=(n,w)=>n+" "+w+(n===1?"":"s");
     box.innerHTML=`<div class="lc-ftab" role="table" aria-label="Loaded files">
@@ -9492,7 +9514,7 @@ function lcBody(){
       if(!r){ status(`Could not build the ${PNAME[p]} PDF — try again.`); return; }
       const url=ownUrl(URL.createObjectURL(new Blob([r.bytes],{type:"application/pdf"})));
       const now=new Date(),pad=n=>String(n).padStart(2,"0");
-      const name=`${PNAME[p]}_Labels_${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}_${now.getHours()%12||12}_${pad(now.getMinutes())}${now.getHours()<12?"AM":"PM"}.pdf`;
+      const name=`${PNAME[p]}_Labels_${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}_${now.getHours()%12||12}_${pad(now.getMinutes())}${now.getHours()<12?"AM":"PM"}_SellerToolsIndia.pdf`;
       lcByPlat[p]={url,name};
       const row=b.closest(".lc-prow").querySelector(".lc-pt span");
       if(row) row.textContent=`${r.labels} label${r.labels===1?"":"s"} · ${r.pages} page${r.pages===1?"":"s"} out`;
@@ -10436,11 +10458,11 @@ function lcBody(){
       revokeUrls([dl.dataset.blob,dl2.dataset.blob]);
       const url=ownUrl(URL.createObjectURL(new Blob([outBytes],{type:"application/pdf"})));
       // File names say what is inside and when, e.g.
-      // Meesho_Labels_20261020_3_19PM.pdf.
+      // Meesho_Labels_20261020_3_19PM_SellerToolsIndia.pdf.
       const now=new Date(),pad=n=>String(n).padStart(2,"0");
       const mkNames=[...new Set(orderList.map(mktOf).filter(Boolean))];
       const stamp=`${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}_${now.getHours()%12||12}_${pad(now.getMinutes())}${now.getHours()<12?"AM":"PM"}`;
-      const base=(mkNames.length===1?mkNames[0]+"_":"")+"%s_"+stamp+".pdf";
+      const base=(mkNames.length===1?mkNames[0]+"_":"")+"%s_"+stamp+"_SellerToolsIndia.pdf";
       revokeUrls(Object.values(lcByPlat).map(r=>r&&r.url)); lcByPlat={};
       dl.href=url;dl.dataset.blob=url;dl.download=base.replace("%s","Labels");setDl(true); $("lc-print").hidden=false;
       const lcPromo=$("lc-promo"); if(lcPromo) lcPromo.hidden=false;
