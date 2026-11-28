@@ -502,6 +502,8 @@
   @media(hover:hover){.lc-mini:hover{border-color:var(--ink)}}
   .lc-printbtn{display:inline-flex;align-items:center;gap:6px}
   .lc-acts button[hidden]{display:none}
+  .lc-cropgrid[hidden]{display:none}
+  .lc-amore{border-top:0}
   .lc-priv{margin-top:12px;font-size:12.5px;color:#166534}
   .lc-sec{padding:9px 18px;background:#f8f9fc;border-bottom:1px solid var(--line);font-size:11.5px;font-weight:700;
     letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
@@ -9277,10 +9279,12 @@ function lcBody(){
               <div class="lc-psec" data-p="amazon" hidden>
                 <div class="lc-psec-h">${icon("amazon")} Amazon &amp; other labels</div>
                 ${ck("lc-a-inv",invSaved.a.inc,"Include invoice (next page)","Prints each order's invoice on the page after its label.")}
+                <details class="lc-more lc-amore">
+                <summary>Label position &amp; layout</summary>
                 <div class="lc-row lc-stack">
                   <label for="lc-preset" class="lc-rowh">Label position on the page</label>
                   <select id="lc-preset">${Object.entries(CROP_PRESETS).map(([k,p])=>`<option value="${k}"${k===preset?" selected":""}>${esc(p.name)}</option>`).join("")}</select>
-                  <div class="cropgrid lc-cropgrid">
+                  <div class="cropgrid lc-cropgrid" id="lc-cropgrid"${preset==="custom"?"":" hidden"}>
                     <div><label for="lc-left">From left (%)</label><input id="lc-left" inputmode="decimal" value="${c.left}"></div>
                     <div><label for="lc-top">From top (%)</label><input id="lc-top" inputmode="decimal" value="${c.top}"></div>
                     <div><label for="lc-w">Width (%)</label><input id="lc-w" inputmode="decimal" value="${c.width}"></div>
@@ -9289,6 +9293,7 @@ function lcBody(){
                 </div>
                 ${sel("lc-invpos","Invoice area",saved.invPos||"full",[["full","Full original page"],["right","Right half"],["bottom","Bottom half"]])}
                 ${sel("lc-split","Labels per page",saved.split||"auto",[["auto","Auto detect"],["1","1"],["2","2 — stacked"]])}
+                </details>
               </div>
               <details class="lc-more">
                 <summary>More options</summary>
@@ -9372,6 +9377,8 @@ function lcBody(){
       s.hidden=!show; any=any||show;
     }
     $("lc-ph").hidden=any;
+    // The four % boxes only matter for a custom position.
+    $("lc-cropgrid").hidden=$("lc-preset").value!=="custom";
     $("lc-gmkt-row").hidden=curPlat!=="auto";
     // Invoice-on-new-page only means something while the invoice is kept.
     for(const [inc,np] of [["lc-m-inv","lc-m-newp"],["lc-f-inv","lc-f-newp"]]){
@@ -9502,7 +9509,7 @@ function lcBody(){
       if(!r){ status(`Could not build the ${PNAME[p]} PDF — try again.`); return; }
       const url=ownUrl(URL.createObjectURL(new Blob([r.bytes],{type:"application/pdf"})));
       const now=new Date(),pad=n=>String(n).padStart(2,"0");
-      const name=`${PNAME[p]}_Labels_${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}_${now.getHours()%12||12}_${pad(now.getMinutes())}${now.getHours()<12?"AM":"PM"}.pdf`;
+      const name=`${PNAME[p]}_Labels_${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}_${now.getHours()%12||12}_${pad(now.getMinutes())}${now.getHours()<12?"AM":"PM"}_SellerToolsIndia.pdf`;
       lcByPlat[p]={url,name};
       const row=b.closest(".lc-prow").querySelector(".lc-pt span");
       if(row) row.textContent=`${r.labels} label${r.labels===1?"":"s"} · ${r.pages} page${r.pages===1?"":"s"} out`;
@@ -10446,11 +10453,11 @@ function lcBody(){
       revokeUrls([dl.dataset.blob,dl2.dataset.blob]);
       const url=ownUrl(URL.createObjectURL(new Blob([outBytes],{type:"application/pdf"})));
       // File names say what is inside and when, e.g.
-      // Meesho_Labels_20261020_3_19PM.pdf.
+      // Meesho_Labels_20261020_3_19PM_SellerToolsIndia.pdf.
       const now=new Date(),pad=n=>String(n).padStart(2,"0");
       const mkNames=[...new Set(orderList.map(mktOf).filter(Boolean))];
       const stamp=`${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}_${now.getHours()%12||12}_${pad(now.getMinutes())}${now.getHours()<12?"AM":"PM"}`;
-      const base=(mkNames.length===1?mkNames[0]+"_":"")+"%s_"+stamp+".pdf";
+      const base=(mkNames.length===1?mkNames[0]+"_":"")+"%s_"+stamp+"_SellerToolsIndia.pdf";
       revokeUrls(Object.values(lcByPlat).map(r=>r&&r.url)); lcByPlat={};
       dl.href=url;dl.dataset.blob=url;dl.download=base.replace("%s","Labels");setDl(true); $("lc-print").hidden=false;
       const lcPromo=$("lc-promo"); if(lcPromo) lcPromo.hidden=false;
