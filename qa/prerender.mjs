@@ -278,6 +278,12 @@ const run = async () => {
       // Scripts and live counters must not be frozen into a static file.
       app.querySelectorAll('script,noscript').forEach(n => n.remove());
       app.querySelectorAll('[id="lc-odo"],[id="op-odo"]').forEach(n => n.setAttribute('hidden', ''));
+      // Animated nodes (the home page's parcel box, slider, counter) are reset
+      // to their first-paint state so the static file never depends on timing.
+      app.querySelectorAll('[data-live]').forEach(n => n.removeAttribute('style'));
+      app.querySelectorAll('[data-static-text]').forEach(n => { n.textContent = n.getAttribute('data-static-text'); });
+      app.querySelectorAll('[data-strip-class]').forEach(n => n.getAttribute('data-strip-class').split(' ').forEach(c => n.classList.remove(c)));
+      app.querySelectorAll('.xrv.on').forEach(n => n.classList.remove('on'));
       return {
         title: document.title,
         desc: (document.querySelector('meta[name="description"]') || {}).content || '',
