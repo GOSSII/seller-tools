@@ -447,6 +447,54 @@
   .lc-file .x{flex:none;width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--muted);
     font-size:20px;line-height:1;cursor:pointer;padding:0}
   .lc-file .x:hover{background:var(--red-soft);color:var(--red)}
+  /* file table (columns as ecommango's: file · pages · labels · status) */
+  .lc-left{display:flex;flex-direction:column;gap:16px;min-width:0;align-self:start}
+  .lc-left>.lc-box{align-self:stretch}
+  .lc-ftab{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .lc-fhead,.lc-frow{display:grid;grid-template-columns:minmax(0,1fr) 52px 56px 84px 34px;align-items:center;gap:8px;padding:10px 8px 10px 14px}
+  .lc-fhead{background:#FAF8F5;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:8px;padding-bottom:8px}
+  .lc-fhead span:nth-child(2),.lc-fhead span:nth-child(3){text-align:right}
+  .lc-clear{border:0;background:none;color:var(--blue);font:inherit;font-size:11px;font-weight:700;cursor:pointer;padding:4px;text-transform:none;letter-spacing:0;white-space:nowrap;justify-self:end}
+  .lc-clear:hover{text-decoration:underline}
+  .lc-frow{border-top:1px solid var(--line)}
+  .lc-frow.bad{background:#FFF7F6}
+  .lc-fname{display:flex;align-items:center;gap:10px;min-width:0}
+  .lc-ficos{display:flex;flex:none}
+  .lc-ficos .lc-ico{width:24px;height:24px;font-size:12px;font-weight:800;border:2px solid #fff}
+  .lc-ficos .lc-ico+.lc-ico{margin-left:-8px}
+  .lc-fnm{min-width:0;display:flex;flex-direction:column}
+  .lc-fnm .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650;font-size:14px}
+  .lc-fnm .meta{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lc-frow .num{text-align:right;font-family:var(--fm,monospace);font-weight:700;font-size:13px}
+  .lc-pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .lc-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .lc-pill.ok{background:#E2F5EA;color:#0E7A3D}
+  .lc-pill.wait{background:#F1EFEA;color:var(--muted)}
+  .lc-pill.warn{background:#FFF3D6;color:#8A5A00}
+  .lc-pill.bad{background:#FDE4E1;color:#B42318}
+  .lc-frow .x{width:30px;height:30px;border:0;border-radius:8px;background:none;color:var(--muted);font-size:18px;cursor:pointer}
+  .lc-frow .x:hover{background:var(--red-soft);color:var(--red)}
+  .lc-ferr{grid-column:1/-1;font-size:12.5px;color:#B42318;background:#FDE4E1;border-radius:8px;padding:7px 10px}
+  @media(max-width:560px){
+    .lc-fhead{display:flex;justify-content:space-between;padding:6px 8px 6px 12px}
+    .lc-fhead span:nth-child(n+2){display:none}
+    .lc-platbox .lc-box-h small{display:none}
+    .lc-frow{grid-template-columns:minmax(0,1fr) auto 30px;row-gap:6px;padding:10px 6px 10px 10px}
+    .lc-frow .lc-fname{grid-column:1/2}
+    .lc-frow .num{display:none}
+  }
+  /* one PDF per marketplace */
+  .lc-prow{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid var(--line)}
+  .lc-prow:first-child{border-top:0}
+  .lc-pt{flex:1;min-width:0;display:flex;flex-direction:column}
+  .lc-pt b{font-size:14.5px}.lc-pt span{font-size:12.5px;color:var(--muted)}
+  .lc-pa{display:flex;gap:6px;flex:none}
+  .lc-mini{min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid #CFC9BE;background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .lc-mini.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+  .lc-mini:disabled{opacity:.6;cursor:progress}
+  @media(hover:hover){.lc-mini:hover{border-color:var(--ink)}}
+  .lc-printbtn{display:inline-flex;align-items:center;gap:6px}
+  .lc-acts button[hidden]{display:none}
   .lc-priv{margin-top:12px;font-size:12.5px;color:#166534}
   .lc-sec{padding:9px 18px;background:#f8f9fc;border-bottom:1px solid var(--line);font-size:11.5px;font-weight:700;
     letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
@@ -9155,6 +9203,7 @@ function lcBody(){
           `<button type="button" class="lc-tab" role="tab" data-plat="${p}" aria-selected="${p===curPlat}">${icon(p)}<span>${t}</span></button>`).join("")}</div>
         <div class="lc-panel">
           <div class="lc-grid">
+            <div class="lc-left">
             <div class="lc-box">
               <div class="lc-box-h" id="lc-uptitle">Upload label PDFs</div>
               <div class="lc-box-b">
@@ -9168,6 +9217,11 @@ function lcBody(){
                 <div id="lc-files"></div>
                 <div class="lc-priv">🔒 Processed entirely in your browser — your customers' names and addresses are never uploaded anywhere.</div>
               </div>
+            </div>
+            <div class="lc-box lc-platbox" id="lc-plats" hidden>
+              <div class="lc-box-h">One PDF per marketplace <small>each numbered 1 / N on its own</small></div>
+              <div id="lc-platrows"></div>
+            </div>
             </div>
             <aside class="lc-box lc-set" id="lc-set" aria-label="Print settings">
               <div class="lc-box-h">Print Settings <small id="lc-scope"></small></div>
@@ -9228,6 +9282,7 @@ function lcBody(){
             <div class="lc-stat"><i class="lc-sti" aria-hidden="true">i</i><span id="lc-status" role="status">Add label PDFs from any marketplace to begin.</span></div>
             <div class="lc-acts">
               <a class="bigbtn sec" id="lc-dl2" hidden download="invoices.pdf">Download invoices</a>
+              <button type="button" class="bigbtn sec lc-printbtn" id="lc-print" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg> Print</button>
               <a class="bigbtn lc-dl" id="lc-dl" aria-disabled="true" download="labels.pdf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg> Download PDF</a>
             </div>
           </div>
@@ -9273,7 +9328,10 @@ function lcBody(){
     try{ fetch("/api/counter",{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({tool:"label-cropper",n})}).catch(()=>{}); }catch(e){}
   };
-  const status=t=>{document.getElementById("lc-status").textContent=t;};
+  // Per-marketplace PDFs are built by a quiet extra run: it must not touch
+  // the status line the main run owns.
+  let lcQuiet=false;
+  const status=t=>{ if(!lcQuiet) document.getElementById("lc-status").textContent=t; };
   const $=id=>document.getElementById(id);
   const dl=$("lc-dl");
   const setDl=on=>{ if(on) dl.removeAttribute("aria-disabled"); else dl.setAttribute("aria-disabled","true"); };
@@ -9327,12 +9385,61 @@ function lcBody(){
   };
   // Files are kept across drops (a Flipkart file and a Meesho file can come
   // from two downloads); the same file twice is taken once.
+  const PNAME={amazon:"Amazon",flipkart:"Flipkart",meesho:"Meesho"};
+  // Which marketplace pile a page belongs to: Flipkart and Meesho by what
+  // the page says (an already-cropped 4×6 one is not boxed again), the rest
+  // with Amazon.
+  const lcPk=x=>x.plat==="flipkart"||x.plat==="meesho"?x.plat:"amazon";
   const fileRows=()=>{
-    $("lc-files").innerHTML=lcFiles.map((f,k)=>{
-      const fi=lcFileInfo[k];
-      const meta=[(f.size/1048576).toFixed(f.size<1048576?2:1)+" MB",fi&&fi.pages?fi.pages+" page"+(fi.pages===1?"":"s"):"",fi&&fi.mkts?fi.mkts:""].filter(Boolean).join(" · ");
-      return `<div class="lc-file"><span class="lc-fico" aria-hidden="true">PDF</span><span class="nm" title="${esc(f.name)}">${esc(f.name)}</span><span class="meta">${esc(meta)}</span><button type="button" class="x" data-k="${k}" aria-label="Remove ${esc(f.name)}">×</button></div>`;
-    }).join("");
+    const box=$("lc-files");
+    if(!lcFiles.length){ box.innerHTML=""; return; }
+    const pl=(n,w)=>n+" "+w+(n===1?"":"s");
+    box.innerHTML=`<div class="lc-ftab" role="table" aria-label="Loaded files">
+      <div class="lc-fhead" role="row"><span role="columnheader">File</span><span role="columnheader">Pages</span><span role="columnheader">Labels</span><span role="columnheader">Status</span><button type="button" class="lc-clear" id="lc-clear">Clear all</button></div>
+      ${lcFiles.map((f,k)=>{
+        const fi=lcFileInfo[k];
+        const st=!fi?["wait","Reading…"]:fi.err?["bad","Failed"]:!fi.labels?["warn","No labels"]:["ok","Ready"];
+        const ico=fi&&fi.plats&&fi.plats.length?fi.plats.map(p=>icon(p)).join(""):`<span class="lc-fico" aria-hidden="true">PDF</span>`;
+        const sk=fi&&fi.skip||{};
+        const sub=[(f.size/1048576).toFixed(f.size<1048576?2:1)+" MB",fi&&fi.mkts,
+          sk.man?pl(sk.man,"pickup manifest page")+" left out":"",sk.other?pl(sk.other,"blank / summary page")+" left out":""].filter(Boolean).join(" · ");
+        return `<div class="lc-frow ${st[0]}" role="row">
+          <div class="lc-fname" role="cell"><span class="lc-ficos">${ico}</span><div class="lc-fnm"><span class="nm" title="${esc(f.name)}">${esc(f.name)}</span><span class="meta">${esc(sub)}</span></div></div>
+          <span class="num" role="cell" data-h="Pages">${fi&&fi.pages||"–"}</span>
+          <span class="num" role="cell" data-h="Labels">${fi&&!fi.err?fi.labels:"–"}</span>
+          <span role="cell"><span class="lc-pill ${st[0]}">${st[1]}</span></span>
+          <button type="button" class="x" data-k="${k}" aria-label="Remove ${esc(f.name)}">×</button>
+          ${fi&&fi.err?`<div class="lc-ferr" role="cell">${esc(fi.err)}</div>`:""}
+        </div>`;}).join("")}
+    </div>`;
+  };
+  // One PDF per marketplace, built when its button is pressed (a quiet
+  // extra run over the same files), then kept until the next crop.
+  let lcByPlat={};
+  const lcPlatRows=list=>{
+    const box=$("lc-plats"),rows=$("lc-platrows");
+    const per={};
+    for(const x of list){ const p=lcPk(x); per[p]=(per[p]||0)+1; }
+    const ps=["amazon","flipkart","meesho"].filter(p=>per[p]);
+    box.hidden=ps.length<2;
+    rows.innerHTML=ps.map(p=>`<div class="lc-prow">${icon(p)}<div class="lc-pt"><b>${PNAME[p]}${p==="amazon"?" &amp; other":""}</b><span>${per[p]} label${per[p]===1?"":"s"}</span></div>
+      <div class="lc-pa"><button type="button" class="lc-mini" data-pp="${p}" data-act="dl">Download</button><button type="button" class="lc-mini dark" data-pp="${p}" data-act="print">Print</button></div></div>`).join("");
+  };
+  const lcPrintUrl=url=>{
+    // Print the PDF from a hidden frame; if the browser will not, open it.
+    const old=document.getElementById("lc-printframe"); if(old) old.remove();
+    const fr=document.createElement("iframe");
+    fr.id="lc-printframe"; fr.title="Print labels"; fr.style.cssText="position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0";
+    fr.onload=()=>{ setTimeout(()=>{ try{ fr.contentWindow.focus(); fr.contentWindow.print(); }catch(e){ window.open(url,"_blank","noopener"); } },250); };
+    fr.src=url; document.body.appendChild(fr);
+  };
+  const lcClearAll=()=>{
+    lcFiles=[]; lcFileInfo=[]; fileRows();
+    revokeUrls([dl.dataset.blob,$("lc-dl2").dataset.blob,...Object.values(lcByPlat).map(r=>r&&r.url)]); lcByPlat={};
+    dl.removeAttribute("href"); delete dl.dataset.blob; setDl(false); $("lc-dl2").hidden=true; $("lc-print").hidden=true;
+    $("lc-plats").hidden=true; $("lc-platrows").innerHTML="";
+    $("lc-skus").innerHTML=""; $("lc-prev").innerHTML="";
+    lcSeen=new Set(); syncUi(); status("Add label PDFs from any marketplace to begin.");
   };
   let runTimer=null;
   const schedule=(ms)=>{ clearTimeout(runTimer); if(lcFiles.length) runTimer=setTimeout(()=>lcProcess(false),ms==null?350:ms); };
@@ -9350,15 +9457,36 @@ function lcBody(){
   drop.addEventListener("drop",ev=>take(ev.dataTransfer.files));
   file.addEventListener("change",()=>{take(file.files);file.value="";});
   $("lc-files").addEventListener("click",e=>{
+    if(e.target.closest("#lc-clear")){ lcClearAll(); return; }
     const b=e.target.closest("button.x"); if(!b) return;
     lcFiles.splice(+b.dataset.k,1); lcFileInfo=[]; fileRows();
     if(lcFiles.length){ status("Cropping…"); schedule(0); }
-    else{
-      revokeUrls([dl.dataset.blob,$("lc-dl2").dataset.blob]);
-      dl.removeAttribute("href"); delete dl.dataset.blob; setDl(false); $("lc-dl2").hidden=true;
-      $("lc-skus").innerHTML=""; $("lc-prev").innerHTML="";
-      lcSeen=new Set(); syncUi(); status("Add label PDFs from any marketplace to begin.");
+    else lcClearAll();
+  });
+  $("lc-print").addEventListener("click",()=>{ if(dl.dataset.blob) lcPrintUrl(dl.dataset.blob); });
+  $("lc-platrows").addEventListener("click",async e=>{
+    const b=e.target.closest("button[data-pp]"); if(!b||b.disabled) return;
+    const p=b.dataset.pp;
+    if(!lcByPlat[p]){
+      if(lcBusy) return;
+      const btns=[...document.querySelectorAll(`#lc-platrows button[data-pp="${p}"]`)];
+      btns.forEach(x=>{x.disabled=true;}); const was=b.textContent; b.textContent="Building…";
+      lcBusy=true; lcQuiet=true;
+      const keep=lcPageInfo;
+      let r=null;
+      try{ r=await lcProcess(false,p); }finally{ lcQuiet=false; lcPageInfo=keep; lcBusy=false; b.textContent=was; btns.forEach(x=>{x.disabled=false;}); }
+      if(lcAgain){ schedule(0); return; }
+      if(!r){ status(`Could not build the ${PNAME[p]} PDF — try again.`); return; }
+      const url=ownUrl(URL.createObjectURL(new Blob([r.bytes],{type:"application/pdf"})));
+      const now=new Date(),pad=n=>String(n).padStart(2,"0");
+      const name=`${PNAME[p]}_Labels_${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}_${now.getHours()%12||12}_${pad(now.getMinutes())}${now.getHours()<12?"AM":"PM"}.pdf`;
+      lcByPlat[p]={url,name};
+      const row=b.closest(".lc-prow").querySelector(".lc-pt span");
+      if(row) row.textContent=`${r.labels} label${r.labels===1?"":"s"} · ${r.pages} page${r.pages===1?"":"s"} out`;
     }
+    const {url,name}=lcByPlat[p];
+    if(b.dataset.act==="print") lcPrintUrl(url);
+    else{ const a=document.createElement("a"); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); }
   });
   for(const b of document.querySelectorAll(".lc-tab")) b.addEventListener("click",()=>{
     if(curPlat===b.dataset.plat) return;
@@ -9373,11 +9501,17 @@ function lcBody(){
   // Any change in Print Settings is saved and re-crops the loaded files.
   $("lc-set").addEventListener("change",()=>{ syncUi(); saveSettings(readSettings()); schedule(); });
   syncUi();
-  const lcProcess=async(useStored)=>{
+  // only: "amazon" | "flipkart" | "meesho" builds that marketplace's labels
+  // alone and returns the PDF instead of showing it (Amazon stands for
+  // every label cropped by the position settings, as in lcSeen).
+  const lcProcess=async(useStored,only)=>{
     if(!lcFiles.length) return;
     // A change made while a batch is cropping runs again right after it.
-    if(lcBusy){ lcAgain=true; return; }
-    lcBusy=true; lcAgain=false; setDl(false);
+    if(!only){
+      if(lcBusy){ lcAgain=true; return; }
+      lcBusy=true; lcAgain=false; setDl(false);
+      revokeUrls(Object.values(lcByPlat).map(r=>r&&r.url)); lcByPlat={};
+    }
     try{
       status("Loading PDF engine…");
       await loadPdfLib();
@@ -9400,10 +9534,22 @@ function lcBody(){
       const A4W=595.28,A4H=841.89;
       const white=()=>PDFLib.rgb(1,1,1);
 
-      const filesBytes=[];
-      for(const f of lcFiles) filesBytes.push(await f.arrayBuffer());
-      const srcDocs=[];
-      for(const b of filesBytes) srcDocs.push(await PDFLib.PDFDocument.load(b,{ignoreEncryption:true}));
+      // A file that will not open is marked Failed in the file list; the
+      // rest of the batch still crops. fmap: srcDocs index → lcFiles index.
+      const filesBytes=[],srcDocs=[],fmap=[],badFiles={};
+      for(let k=0;k<lcFiles.length;k++){
+        try{
+          const b=await lcFiles[k].arrayBuffer();
+          const d=await PDFLib.PDFDocument.load(b,{ignoreEncryption:true});
+          // pdf-lib opens some broken files and only fails on first use.
+          if(!(d.getPageCount()>0)) throw new Error("no pages");
+          filesBytes.push(b); srcDocs.push(d); fmap.push(k);
+        }catch(e){ badFiles[k]=String(e&&e.message||e).includes("load failed")?"The PDF engine failed to load — check your connection.":"Could not open this PDF — it may be damaged or password-protected."; }
+      }
+      if(!srcDocs.length){
+        if(!only){ lcFileInfo=lcFiles.map((_,k)=>({err:badFiles[k]})); fileRows(); }
+        throw new Error(Object.values(badFiles)[0]||"no readable PDF");
+      }
 
       // Build the page list; detect SKU / order id / qty and classify
       // invoice-only pages (Amazon's alternating label+invoice format).
@@ -9469,6 +9615,10 @@ function lcBody(){
             // Another cropper's summary page ("for review only, not a
             // shipping label") is not a label either.
             if(/not a shipping label/i.test(text)){ info.skip=true; continue; }
+            // The courier pickup sheet (Flipkart's "Logistics Manifest" with
+            // FE / seller signature boxes) rides along in some label PDFs —
+            // it is signed at pickup, never stuck on a parcel.
+            if(/Logistics Manifest/i.test(text)&&/FE Signature|Seller Signature|Total items picked/i.test(text)){ info.skip=true; info.manifest=true; continue; }
             // Blank pages (Amazon sometimes pads the PDF): a page with no
             // text is only "blank" if it also draws no images or shapes —
             // the operator check keeps image-only labels safe.
@@ -9746,7 +9896,10 @@ function lcBody(){
       }
       // Drop an earlier run's Order List page, and detected blank pages,
       // before any pairing or sorting.
+      const skipPer={};
+      for(const x of lcPageInfo) if(x.skip||x.blank){ const e=skipPer[x.f]||(skipPer[x.f]={man:0,other:0}); if(x.manifest) e.man++; else e.other++; }
       lcPageInfo=lcPageInfo.filter(x=>!x.skip);
+      if(only) lcPageInfo=lcPageInfo.filter(x=>lcPk(x)===only);
       const blanksSkipped=lcPageInfo.filter(x=>x.blank).length;
       if(blanksSkipped) lcPageInfo=lcPageInfo.filter(x=>!x.blank);
       // If EVERY page carries invoice markers, this is the combined
@@ -10262,6 +10415,7 @@ function lcBody(){
       }
 
       const outBytes=await outDoc.save();
+      if(only) return {bytes:outBytes,inv:inv.sep&&invBytes?invBytes:null,labels,pages:outDoc.getPageCount()};
       const dl2=$("lc-dl2");
       // Extracting again replaces both links, so the previous run's PDFs are
       // unreachable — let go of them instead of holding every batch of the
@@ -10274,7 +10428,8 @@ function lcBody(){
       const mkNames=[...new Set(orderList.map(mktOf).filter(Boolean))];
       const stamp=`${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}_${now.getHours()%12||12}_${pad(now.getMinutes())}${now.getHours()<12?"AM":"PM"}`;
       const base=(mkNames.length===1?mkNames[0]+"_":"")+"%s_"+stamp+".pdf";
-      dl.href=url;dl.dataset.blob=url;dl.download=base.replace("%s","Labels");setDl(true);
+      revokeUrls(Object.values(lcByPlat).map(r=>r&&r.url)); lcByPlat={};
+      dl.href=url;dl.dataset.blob=url;dl.download=base.replace("%s","Labels");setDl(true); $("lc-print").hidden=false;
       const lcPromo=$("lc-promo"); if(lcPromo) lcPromo.hidden=false;
       if(inv.sep&&invBytes){
         const u2=ownUrl(URL.createObjectURL(new Blob([invBytes],{type:"application/pdf"})));
@@ -10304,14 +10459,21 @@ function lcBody(){
       lcCountAdd(labels);
       // Show each marketplace's own options, and what each file held.
       lcSeen=new Set(orderList.map(x=>x.box?x.plat:"amazon"));
-      lcFileInfo=srcDocs.map((d,fi)=>({pages:d.getPageCount(),
-        mkts:[...new Set(orderList.filter(x=>x.f===fi).map(mktOf).filter(Boolean))].join(", ")}));
+      lcFileInfo=lcFiles.map((_,k)=>({err:badFiles[k]}));
+      srcDocs.forEach((d,fi)=>{ lcFileInfo[fmap[fi]]={pages:d.getPageCount(),
+        labels:orderList.filter(x=>x.f===fi).length,
+        plats:[...new Set(orderList.filter(x=>x.f===fi).map(lcPk))],
+        mkts:[...new Set(orderList.filter(x=>x.f===fi).map(mktOf).filter(Boolean))].join(", "),
+        skip:skipPer[fi]||{man:0,other:0}}; });
       fileRows(); syncUi();
-      status(`Done — ${labels} label(s)${split===2?` (2 per page detected${autoLeft?", labels column auto-cropped":""})`:""}${skippedInv?`, ${inv.a.inc?"paired":"skipped"} ${skippedInv} invoice page(s)`:""}${blanksSkipped?`, ${blanksSkipped} blank page(s) removed`:""}, ${outDoc.getPageCount()} output page(s)${[srt.mkt&&"marketplace",srt.cour&&"courier",srt.sku&&"SKU",srt.q!=="none"&&(srt.q==="desc"?"bigger Qty first":"smaller Qty first")].filter(Boolean).join(", ").replace(/^./,ch=>", sorted by "+ch)||", in file order"}. Check the preview, then download.`);
+      lcPlatRows(orderList);
+      status(`Done — ${labels} label(s)${split===2?` (2 per page detected${autoLeft?", labels column auto-cropped":""})`:""}${skippedInv?`, ${inv.a.inc?"paired":"skipped"} ${skippedInv} invoice page(s)`:""}${blanksSkipped?`, ${blanksSkipped} blank page(s) removed`:""}${(()=>{const m=Object.values(skipPer).reduce((s,e)=>s+e.man,0);return m?`, ${m} pickup manifest page(s) left out`:"";})()}, ${outDoc.getPageCount()} output page(s)${[srt.mkt&&"marketplace",srt.cour&&"courier",srt.sku&&"SKU",srt.q!=="none"&&(srt.q==="desc"?"bigger Qty first":"smaller Qty first")].filter(Boolean).join(", ").replace(/^./,ch=>", sorted by "+ch)||", in file order"}. Check the preview, then download.${Object.keys(badFiles).length?` ${Object.keys(badFiles).length} file(s) could not be opened — see the file list.`:""}`);
     }catch(e){
       try{console.error("Label cropper:",e);}catch(_){}
+      if(only) return null;
       status("Could not process that PDF"+(String(e).includes("load failed")?" — the PDF engine failed to load (check your connection) and nothing was uploaded anywhere.":" — it may be corrupted or password-protected."));
     }
+    if(only) return null;
     lcBusy=false;
     if(lcAgain) schedule(0);
   };

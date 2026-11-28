@@ -28,7 +28,9 @@ if not os.path.exists(path) and os.path.exists(os.path.join("web", "index.html")
 src = open(path, encoding="utf-8").read()
 marker = src.index("SHARED FEE DATA")          # inside the application block
 start = src.rindex("<script>", 0, marker)      # the <script> that opens it
-end = src.rindex("</script>")
+# the application block's own closing tag: the first one at the start of a
+# line after the marker (smaller scripts may follow it, e.g. the back-to-top ring)
+end = src.index("\n</script>", marker) + 1
 body = src[start + len("<script>"):end]
 
 tmp = tempfile.mktemp(suffix=".js")
