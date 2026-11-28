@@ -1017,6 +1017,12 @@
     font-family:var(--fm);box-shadow:inset 0 -3px 0 var(--kraft3)}
   .logo::after{content:"";position:absolute;left:0;right:0;top:13px;height:6px;background:var(--tape);opacity:.75}
   .logo{isolation:isolate}.logo::after{z-index:-1}
+  /* final logo (2026-11-29): the ₹-stamped parcel replaces the kraft tile */
+  .brand .logo{background:none;box-shadow:none;border-radius:0;width:42px;height:42px;font-size:0}
+  .brand .logo::after{display:none}
+  .brand .logo svg{width:100%;height:100%;display:block}
+  .brand-in{color:var(--or)}
+  @media(max-width:599px){.brand .logo{width:38px;height:38px}}
   .back{color:#C9CBD1}
   .back:hover{color:#fff}
   .xnav{display:none;gap:22px;font-size:14.5px;color:#C9CBD1;margin-left:auto;margin-right:6px}
@@ -1356,7 +1362,7 @@
 <script>if(/access_token=|error_description=|type=recovery/.test(location.hash)||/[?&]code=/.test(location.search))document.documentElement.className+=" authing";</script>
 <header>
   <div class="wrap mast">
-    <a class="brand" href="/"><span class="logo" aria-hidden="true">₹</span><span class="txt"><span class="brand-full">Seller Tools India</span><span class="brand-short">Seller Tools</span></span></a>
+    <a class="brand" href="/"><span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="10,29 50,8 90,29 50,50" fill="#DDB57E"/><polygon points="10,29 50,50 50,92 10,71" fill="#C99A5C"/><polygon points="50,50 90,29 90,71 50,92" fill="#A9793D"/><polygon points="27.2,19.97 32.8,17.03 72.8,38.03 67.2,40.97" fill="#EBDDBF"/><g transform="matrix(0.4 0.21 0 0.42 10 29)"><g transform="translate(20 8) scale(.6 .84)"><g fill="none" stroke="#FF5B14" stroke-width="15" stroke-linejoin="round"><path d="M16 12H84M16 36H84"/><path d="M16 12H42a24 24 0 0 1 0 48H22"/><path d="M24 60 64 94" stroke-linecap="square"/></g></g></g><polygon points="57.2,61.34 83.6,47.48 83.6,68.48 57.2,82.34" fill="#FFFFFF"/><polygon points="60.4,63.02 76.4,54.62 76.4,56.72 60.4,65.12" fill="#C9CCD3"/><polygon points="60.4,66.8 71.6,60.92 71.6,62.6 60.4,68.48" fill="#C9CCD3"/><polygon points="60.4,71 61.36,70.5 61.36,77.64 60.4,78.14" fill="#16181D"/><polygon points="61.92,70.2 62.4,69.95 62.4,77.09 61.92,77.34" fill="#16181D"/><polygon points="62.96,69.66 64.4,68.9 64.4,76.04 62.96,76.8" fill="#16181D"/><polygon points="64.96,68.61 65.44,68.35 65.44,75.49 64.96,75.75" fill="#16181D"/><polygon points="66,68.06 66.96,67.56 66.96,74.7 66,75.2" fill="#16181D"/><polygon points="67.52,67.26 68,67.01 68,74.15 67.52,74.4" fill="#16181D"/><polygon points="68.56,66.72 69.04,66.46 69.04,73.6 68.56,73.86" fill="#16181D"/><polygon points="69.6,66.17 71.04,65.41 71.04,72.55 69.6,73.31" fill="#16181D"/><polygon points="71.6,65.12 72.08,64.87 72.08,72.01 71.6,72.26" fill="#16181D"/><polygon points="72.64,64.57 73.6,64.07 73.6,71.21 72.64,71.71" fill="#16181D"/><polygon points="74.16,63.78 74.64,63.52 74.64,70.66 74.16,70.92" fill="#16181D"/><polygon points="75.2,63.23 76.16,62.73 76.16,69.87 75.2,70.37" fill="#16181D"/><polygon points="76.72,62.43 78.16,61.68 78.16,68.82 76.72,69.57" fill="#16181D"/><line x1="50" y1="50" x2="50" y2="92" stroke="#8F6431" stroke-width="1.2"/></svg></span><span class="txt"><span class="brand-full">Seller Tools <span class="brand-in">India</span></span><span class="brand-short">Seller Tools</span></span></a>
     <nav class="xnav" aria-label="Main"><a href="/label-cropper">Label Cropper</a><a href="/profit">Profit Calculator</a><a href="/settlement-analyzer">Settlement Analyzer</a><a href="/pricing">Pricing</a></nav>
     <div class="mast-right">
       <a class="back" id="back" href="/" hidden title="All calculators" aria-label="All calculators">← <span class="backtxt">All calculators</span></a>
@@ -1395,6 +1401,7 @@
       <a href="/contact">Contact</a>
       <a href="https://www.instagram.com/sellertoolsindia/" target="_blank" rel="noopener">Instagram&nbsp;↗</a>
       <a href="https://play.google.com/store/apps/details?id=studio.gossii.stockbook&amp;referrer=utm_source%3Dsellertoolsindia%26utm_medium%3Dfooter%26utm_campaign%3Dsite_wide" target="_blank" rel="noopener">StockBook app&nbsp;↗</a>
+      <a href="https://play.google.com/store/apps/details?id=studio.gossii.packingproof&amp;referrer=utm_source%3Dsellertoolsindia%26utm_medium%3Dfooter%26utm_campaign%3Dsite_wide" target="_blank" rel="noopener">Packing Proof app&nbsp;↗</a>
     </nav>
   </div>
 </footer>
@@ -4447,10 +4454,12 @@ const XI={
  receipt:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
  chart:'<path d="M3 3v18h18"/><path d="M7 14v3m5-8v8m5-5v5"/>',
  rupee:'<path d="M6 3h12M6 8h12M9 8a4.5 4.5 0 1 1 0 9H6l8 5"/>',
+ video:`<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/><circle cx="7" cy="12" r="1.5"/>`,
  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M8 7h8M8 11h6"/>',
  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
 };
 const xsvg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${XI[k]}</svg>`;
+const PP_URL="https://play.google.com/store/apps/details?id=studio.gossii.packingproof&referrer=utm_source%3Dsellertoolsindia%26utm_medium%3Dhome_tile%26utm_campaign%3Dsite_wide";
 const SB_URL="https://play.google.com/store/apps/details?id=studio.gossii.stockbook&referrer=utm_source%3Dsellertoolsindia%26utm_medium%3Dhome_tile%26utm_campaign%3Dsite_wide";
 /* [route, icon, name, line, filter, size(1 dark wide · 2 wide), badge] */
 const HOME_FREE=[
@@ -4606,6 +4615,7 @@ function renderHome(){
     </div>
     <div class="xgrid" id="xFree">${HOME_FREE.map(xTile).join("")}</div>
     <a class="xtool" href="${SB_URL}" target="_blank" rel="noopener" style="margin-top:14px;flex-direction:row;align-items:center;gap:16px;min-height:0"><span class="ti" style="margin:0;flex:none">${xsvg("book")}</span><span style="display:flex;flex-direction:column"><b>StockBook — Stock &amp; Inventory App ↗</b><span class="d" style="padding-right:70px">Our free Android app for Amazon, Flipkart and Meesho sellers: purchases, sales, returns and vendor dues in one stock book. No ads.</span></span><span class="pz">FREE APP</span></a>
+    <a class="xtool" href="${PP_URL}" target="_blank" rel="noopener" style="margin-top:14px;flex-direction:row;align-items:center;gap:16px;min-height:0"><span class="ti" style="margin:0;flex:none">${xsvg("video")}</span><span style="display:flex;flex-direction:column"><b>Packing Proof — Order Video App ↗</b><span class="d" style="padding-right:70px">Record a video of each order as you pack it. The order number, date and time are written on the video, ready for return and damage claims. Works offline.</span></span><span class="pz">FREE APP</span></a>
   </div></section>
 
   <section class="xsec" id="reports"><div class="xw">
@@ -9305,6 +9315,11 @@ function lcBody(){
         <div class="lc-promo-t"><b>Shipped these orders? Keep your stock right.</b><span>StockBook is our free stock app for Amazon, Flipkart and Meesho sellers. Record purchases, sales and returns, and always know what is left. No ads.</span></div>
         <div class="lc-promo-a"><a class="bigbtn" id="lc-promo-play" href="https://play.google.com/store/apps/details?id=studio.gossii.stockbook&amp;referrer=utm_source%3Dsellertoolsindia%26utm_medium%3Dlabel_cropper%26utm_campaign%3Dcrop_done" target="_blank" rel="noopener">Get it on Google Play</a><a class="bigbtn sec" href="https://stockbook.sellertoolsindia.com/?utm_source=sellertoolsindia&amp;utm_medium=label_cropper&amp;utm_campaign=crop_done" target="_blank" rel="noopener">Use on the web</a></div>
       </div>
+      <div class="lc-promo lc-promo2" id="lc-promo2" hidden>
+        <div class="lc-promo-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></div>
+        <div class="lc-promo-t"><b>Packing these orders? Keep video proof.</b><span>Packing Proof records each parcel as you pack it, with the order number and time on the video, ready for return and damage claims. Free Android app.</span></div>
+        <div class="lc-promo-a"><a class="bigbtn" href="https://play.google.com/store/apps/details?id=studio.gossii.packingproof&amp;referrer=utm_source%3Dsellertoolsindia%26utm_medium%3Dlabel_cropper%26utm_campaign%3Dcrop_done" target="_blank" rel="noopener">Get it on Google Play</a></div>
+      </div>
       <div id="lc-skus"></div>
       <div id="lc-prev"></div>
       ${guideHtml("label-cropper")}
@@ -10446,6 +10461,7 @@ function lcBody(){
       revokeUrls(Object.values(lcByPlat).map(r=>r&&r.url)); lcByPlat={};
       dl.href=url;dl.dataset.blob=url;dl.download=base.replace("%s","Labels");setDl(true); $("lc-print").hidden=false;
       const lcPromo=$("lc-promo"); if(lcPromo) lcPromo.hidden=false;
+      const lcPromo2=$("lc-promo2"); if(lcPromo2) lcPromo2.hidden=false;
       if(inv.sep&&invBytes){
         const u2=ownUrl(URL.createObjectURL(new Blob([invBytes],{type:"application/pdf"})));
         dl2.href=u2;dl2.dataset.blob=u2;dl2.download=base.replace("%s","Invoices");dl2.hidden=false;
