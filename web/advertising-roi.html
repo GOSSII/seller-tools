@@ -870,7 +870,8 @@
 
   /* Pricing billing-period toggle + checkout states */
   .pr-period{display:flex;justify-content:center;margin:2px 0 6px}
-  .pr-period .seg{max-width:240px;width:100%}
+  .pr-period .seg{max-width:320px;width:100%;grid-auto-columns:auto}
+  .pr-period .seg button{white-space:nowrap;overflow:visible;text-overflow:clip;padding:0 16px}
   .pay-spin{width:34px;height:34px;border-radius:50%;margin:4px auto 2px;
     border:3px solid var(--blue-soft);border-top-color:var(--blue);animation:pay-rot .8s linear infinite}
   @keyframes pay-rot{to{transform:rotate(360deg)}}
@@ -1020,6 +1021,11 @@
   .back:hover{color:#fff}
   .xnav{display:none;gap:22px;font-size:14.5px;color:#C9CBD1;margin-left:auto;margin-right:6px}
   .xnav a:hover{color:#fff}
+  /* pricing: the yearly discount */
+  .pr-save{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#E2F5EA;color:#0E7A3D;font-size:11.5px;font-weight:800;vertical-align:1px}
+  .seg button.on .pr-save{background:#4ADE80;color:var(--ink)}
+  .pr-was{font-size:.5em;font-weight:600;color:var(--faint);text-decoration-thickness:2px;vertical-align:.35em;margin-right:2px}
+  .pr-alt b{color:#0E7A3D}
   @media(min-width:1000px){.xnav{display:flex}}
   .hdr-login{background:var(--or);color:var(--ink);border-radius:999px;min-height:42px;padding:0 18px}
   .hdr-user{border-radius:999px;background:#2A2D35;border-color:#2A2D35;color:#fff;min-height:42px}
@@ -4768,10 +4774,13 @@ function initHome(){
    A Monthly/Yearly toggle picks which plan key the paid buttons purchase. */
 let pricingPeriod="monthly";
 const PR_PRICES={
-  starter:{monthly:{key:"starter_monthly",big:"₹199",per:"/ month",alt:"or ₹2,149 / year (save 10%)"},
-           yearly:{key:"starter_yearly",big:"₹2,149",per:"/ year",alt:"₹199 / month billed monthly"}},
-  pro:{monthly:{key:"pro_monthly",big:"₹499",per:"/ month",alt:"or ₹5,389 / year (save 10%)"},
-       yearly:{key:"pro_yearly",big:"₹5,389",per:"/ year",alt:"₹499 / month billed monthly"}}
+  // Yearly = 12 months less 10% (server: web/api/_lib/prices.js).
+  starter:{monthly:{key:"starter_monthly",big:"₹199",per:"/ month",alt:"or ₹2,149 / year — <b>save 10%</b>"},
+           yearly:{key:"starter_yearly",big:"₹2,149",per:"/ year",was:"₹2,388",
+             alt:"<b>You save ₹239</b> vs monthly · just ₹179 / month"}},
+  pro:{monthly:{key:"pro_monthly",big:"₹499",per:"/ month",alt:"or ₹5,389 / year — <b>save 10%</b>"},
+       yearly:{key:"pro_yearly",big:"₹5,389",per:"/ year",was:"₹5,988",
+             alt:"<b>You save ₹599</b> vs monthly · just ₹449 / month"}}
 };
 function renderPricing(){
   setMeta("Pricing — Seller Tools India",
@@ -4796,7 +4805,7 @@ function renderPricing(){
       <div class="pr-period">
         <div class="seg" id="pr-seg" role="group" aria-label="Billing period">
           <button type="button" data-p="monthly" class="${per==="monthly"?"on":""}" aria-pressed="${per==="monthly"}">Monthly</button>
-          <button type="button" data-p="yearly" class="${per==="yearly"?"on":""}" aria-pressed="${per==="yearly"}">Yearly</button>
+          <button type="button" data-p="yearly" class="${per==="yearly"?"on":""}" aria-pressed="${per==="yearly"}">Yearly <span class="pr-save">Save 10%</span></button>
         </div>
       </div>
       <div class="pr-grid">
@@ -4820,7 +4829,7 @@ function renderPricing(){
           <span class="pr-badge">Most popular</span>
           <h3>Starter</h3>
           <div class="pr-alt" style="font-weight:600;color:var(--ink)">Know your numbers</div>
-          <div class="pr-price">${st.big} <small>${st.per}</small></div>
+          <div class="pr-price">${st.was?`<s class="pr-was">${st.was}</s> `:""}${st.big} <small>${st.per}</small></div>
           <div class="pr-alt">${st.alt}</div>
           <ul class="pr-feats">
             <li><span class="tick">✓</span> Everything in Free</li>
@@ -4837,7 +4846,7 @@ function renderPricing(){
           <span class="pr-badge" style="background:var(--green-soft);color:var(--green)">Launch price</span>
           <h3>Pro</h3>
           <div class="pr-alt" style="font-weight:600;color:var(--ink)">Find the money</div>
-          <div class="pr-price">${pr.big} <small>${pr.per}</small></div>
+          <div class="pr-price">${pr.was?`<s class="pr-was">${pr.was}</s> `:""}${pr.big} <small>${pr.per}</small></div>
           <div class="pr-alt">${pr.alt}</div>
           <ul class="pr-feats">
             <li><span class="tick">✓</span> Everything in Starter</li>
