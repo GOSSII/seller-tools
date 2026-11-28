@@ -22,7 +22,9 @@ function rzpHeaders(KEY, SEC) {
 // Find (in our cache) or create (via the Razorpay API) the Plan id for a
 // price key. Exported for unit tests.
 async function getOrCreatePlanId(planKey, price, KEY, SEC) {
-  const cacheKey = planKey + '|' + KEY;
+  // The amount is part of the key: a Razorpay Plan's price is fixed, so a
+  // price change must create a new Plan instead of reusing the old one.
+  const cacheKey = planKey + '|' + price.amount_paise + '|' + KEY;
   const cached = await rest('GET', '/rzp_plans?select=rzp_plan_id&key=eq.' + encodeURIComponent(cacheKey) + '&limit=1');
   if (cached.ok) {
     const rows = await cached.json();

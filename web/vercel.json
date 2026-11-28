@@ -39,6 +39,11 @@
       ],
       "destination": "https://sellertoolsindia.com/$1",
       "permanent": true
+    },
+    {
+      "source": "/changelog",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "headers": [
