@@ -2548,12 +2548,12 @@ const GUIDES={
       <h3>1. Referral fee — a % of your selling price</h3>
       <p>It depends on the category and the price. Since 10 June 2026 most categories pay <b>0% up to ₹1,000</b> and the full rate above it, so a price just over ₹1,000 can pay you less than one just under it.</p>
       ${gTable(["Category","Referral fee"],sampleCats.map(k=>[esc(CATMAP[k].name),refRuleText(CATMAP[k].referral)]),9)}
-      <p class="gnote">${CATS.length} categories are in the calculator above. Amazon publishes many more; check yours in Seller Central → Reports → Fee Preview.</p>
+      <p class="gnote">${CATS.length} categories are in the calculator above; all of them are on the <a href="/amazon-referral-fee">Amazon referral fee</a> page. Amazon publishes many more; check yours in Seller Central → Reports → Fee Preview.</p>
 
       <h3>2. Closing fee — a flat fee per item, by price</h3>
       ${gTable(["Item price","FBA","Easy Ship","Self Ship"],CLOSE_BAND_LABELS.map((l,i)=>
         [l,rs(CLOSING_FBA_GROUPS.std[i]),rs(CLOSING_BY_CHANNEL.easyship[i]),rs(CLOSING_BY_CHANNEL.self[i])]))}
-      <p class="gnote">From ${CLOSING_EFFECTIVE}, when Amazon added ₹1 (up to ₹500) or ₹3 (above ₹500) on Easy Ship and FBA. Some FBA categories pay less in the two lowest bands; the calculator uses your category's own rate.</p>
+      <p class="gnote">From ${CLOSING_EFFECTIVE}, when Amazon added ₹1 (up to ₹500) or ₹3 (above ₹500) on Easy Ship and FBA. Some FBA categories pay less in the two lowest bands; the calculator uses your category's own rate. Full tables: <a href="/amazon-closing-fee">Amazon closing fee</a>.</p>
 
       <h3>3. Weight handling — the shipping fee</h3>
       ${gTable(["Shipping weight","FBA Regional","FBA National","Easy Ship"],[
@@ -2626,11 +2626,11 @@ const GUIDES={
   "label-cropper":()=>`<h2>Free label cropper for Amazon, Flipkart and Meesho</h2>
       <p>Marketplaces give you shipping labels on full A4 pages, often with the tax invoice on the same page. A 4×6 inch (100 × 150 mm) thermal printer needs just the label. This tool cuts each label out of the PDF and puts it on its own 4×6 page — or 1 or 4 to an A4 sheet if you print on plain paper.</p>
       <h3>Amazon labels</h3>
-      <p>Use the PDF from <b>Print label &amp; invoice</b> on Manage Orders. Choose where the label sits on the page (full page, top-left quarter, top or left half, or your own %), and keep the invoice on the next page or leave it out.</p>
+      <p>Use the PDF from <b>Print label &amp; invoice</b> on Manage Orders. Each label page is resized to 4×6; keep the invoice on the next page or leave it out. Step by step: <a href="/amazon-label-cropper">Amazon label cropper</a>.</p>
       <h3>Flipkart and Shopsy labels</h3>
-      <p>Flipkart prints the label and the invoice on one A4 page. The cropper finds the dashed line between them and cuts the label out. Keep the invoice on the same page, on a new page, or drop it.</p>
+      <p>Flipkart prints the label and the invoice on one A4 page. The cropper finds the dashed line between them and cuts the label out. Keep the invoice on the same page, on a new page, or drop it. Step by step: <a href="/flipkart-label-cropper">Flipkart label cropper</a>.</p>
       <h3>Meesho labels</h3>
-      <p>Drop Meesho's <b>Sub_Order_Labels</b> PDF. Each label is cut along its border, and the SKU and quantity from the Product Details table are printed under it, so the packer knows what goes in each parcel.</p>
+      <p>Drop Meesho's <b>Sub_Order_Labels</b> PDF. Each label is cut along its border, and the SKU and quantity from the Product Details table are printed under it, so the packer knows what goes in each parcel. Step by step: <a href="/meesho-label-cropper">Meesho label cropper</a>.</p>
       ${gFaq([
         ["Is it free?","Yes. No account or login is needed."],
         ["Are my customers' names and addresses uploaded?","No. The PDF is read and cropped inside your own browser and is never sent to a server. Only the number of labels cropped is counted, for the counter on this page."],
@@ -2639,6 +2639,231 @@ const GUIDES={
         ["Which printer do I need?","Any thermal label printer that prints 4×6 inch labels, or a normal printer with A4 paper."],
       ])}`,
 };
+
+/* ============================================================
+   MORE GUIDES + SEO LANDING PAGES (2026-11-29, board t64)
+   - Guides under six more calculators. The worked example is the
+     calculator's own output for its starting values, so the text can
+     never disagree with the tool.
+   - /meesho-label-cropper, /flipkart-label-cropper, /amazon-label-cropper:
+     the same Label Cropper, opened on that marketplace's tab, with its own
+     title, H1 and guide.
+   - /amazon-referral-fee and /amazon-closing-fee: the fee cards as pages,
+     read from CATS and the closing tables the calculators use.
+   ============================================================ */
+function calcDefaults(id){
+  const c=CALCMAP[id], v={};
+  for(const f of c.fields) v[f.k]=f.d;
+  return v;
+}
+/* "Example: with the calculator's starting numbers …" + its own result tiles. */
+function calcExample(id,intro){
+  const c=CALCMAP[id];
+  if(!c) return "";
+  const v=calcDefaults(id);
+  let stats=[];
+  try{ stats=(c.compute(v).stats||[]).filter(s=>s&&s.k&&s.v!==undefined); }catch(e){ return ""; }
+  const ins=c.fields.filter(f=>f.t==="num").map(f=>[esc(f.label),
+    /₹/.test(f.label)?rs(v[f.k]):/%/.test(f.label)?v[f.k]+"%":String(v[f.k])]);
+  return `<h3>Worked example</h3><p>${intro}</p>
+    ${gTable(["You enter",""],ins)}
+    ${gTable(["The calculator shows",""],stats.map(s=>[esc(s.k),"<b>"+esc(String(s.v).replace(/<[^>]+>/g,""))+"</b>"]))}
+    <p class="gnote">These are the calculator's starting values. Type your own numbers above to see yours.</p>`;
+}
+Object.assign(GUIDES,{
+  "acos":()=>`<h2>ACOS and TACoS on Amazon India, explained</h2>
+    <p><b>ACOS</b> (advertising cost of sales) is your ad spend divided by the sales those ads brought: ACOS = ad spend ÷ ad sales × 100. <b>ROAS</b> is the same thing upside down: ad sales ÷ ad spend. <b>TACoS</b> divides ad spend by <i>all</i> your sales, ads and organic together, so it shows how much of the whole business goes to ads.</p>
+    ${calcExample("acos","₹5,000 of ads brought ₹20,000 of ad sales, out of ₹50,000 total sales:")}
+    <h3>What is a good ACOS?</h3>
+    <p>There is no single good number. An ACOS is fine as long as it is below your <b>break-even ACOS</b> — your profit per unit before ads as a % of the price. A product with a 30% margin before ads can afford up to 30% ACOS; one with 12% cannot. Work yours out with the <a href="/break-even-acos">Break-Even ACOS Calculator</a>.</p>
+    ${gFaq([
+      ["ACOS kaise nikalte hain?","Ad spend ko ad sales se divide karke 100 se multiply karein. ₹5,000 kharch, ₹20,000 ad sales = 25% ACOS."],
+      ["ACOS aur TACoS mein kya farak hai?","ACOS sirf ads se aayi sale par dekhta hai. TACoS poori sale (ads + organic) par. Ads se organic sale badh rahi ho to TACoS girta hai, chahe ACOS same rahe."],
+      ["Where do I find ad spend and ad sales?","Seller Central → Advertising → Campaign Manager, for the date range you want. Total sales is in Reports → Business Reports."],
+    ])}`,
+  "break-even-acos":()=>`<h2>Break-even ACOS: how much can you spend on ads?</h2>
+    <p>Break-even ACOS is the ACOS at which an ad sale earns you exactly ₹0. It equals your profit per unit <i>before ads</i> as a % of the selling price. Spend less than that per sale and ads make money; spend more and every ad sale loses money.</p>
+    <p>The <b>target ACOS</b> leaves room for the profit margin you want to keep, and the <b>max CPC</b> is what you can bid per click at your conversion rate.</p>
+    ${calcExample("break-even-acos","A ₹999 product that costs ₹400, with ₹169 of Amazon fees, a 10% conversion rate and a 15% profit target:")}
+    <p>Get the exact Amazon fees for your product from the <a href="/profit">Profit Calculator</a> and type them in.</p>
+    ${gFaq([
+      ["Break-even ACOS kya hota hai?","Wo ACOS jahan ad se hui sale par na profit na loss. Isse upar ACOS gaya to har ad sale ghaate mein."],
+      ["Max CPC kaise decide karein?","Profit per unit × conversion rate. ₹100 profit aur 10% conversion par ek click ki keemat ₹10 se zyada nahi honi chahiye, warna ghaata."],
+      ["Should I run ads at break-even ACOS?","Only for a short launch, when you are paying for sales history and rank rather than profit. After that, aim for the target ACOS."],
+    ])}`,
+  "advertising-roi":()=>`<h2>Plan your Amazon ad budget: clicks, orders and ROAS</h2>
+    <p>Ads work as a chain: <b>budget ÷ cost per click = clicks</b>, <b>clicks × conversion rate = orders</b>, <b>orders × order value = ad sales</b>. ROAS is ad sales ÷ budget, and ACOS is the reverse.</p>
+    ${calcExample("advertising-roi","₹10,000 budget at ₹12 a click, 8% of clicks buying, ₹999 average order:")}
+    <h3>Is the ROAS good enough?</h3>
+    <p>A ROAS only means profit if it is above <b>1 ÷ your margin before ads</b>. At a 25% margin you need more than 4x; at 50%, more than 2x. The <a href="/break-even-acos">Break-Even ACOS Calculator</a> works this out for your product.</p>
+    ${gFaq([
+      ["ROAS kitna hona chahiye?","1 ko apne margin se divide karein. 25% margin = kam se kam 4x ROAS, tabhi ads mein faayda."],
+      ["CPC aur conversion rate kahan milega?","Campaign Manager mein har campaign ka average CPC aur orders/clicks dikhta hai. Naye product ke liye category ka average lekar shuru karein."],
+    ])}`,
+  "coupon-roi":()=>`<h2>Does an Amazon coupon pay for itself?</h2>
+    <p>A coupon costs you twice: the <b>discount</b> on every order that uses it (including orders you would have got anyway) and Amazon's <b>coupon fee</b> per redemption. It pays only if the <b>extra orders</b> bring in more contribution than that.</p>
+    ${calcExample("coupon-roi","A ₹999 product, 15% off, ₹6 coupon fee, 100 orders normally and 40% more with the coupon, ₹400 cost and ₹169 Amazon fees:")}
+    ${gFaq([
+      ["Coupon lagana faayde ka hai ya nahi?","Agar coupon se aaye extra orders ka profit, discount aur coupon fee se zyada hai to haan. Calculator mein apna uplift daal kar dekhein."],
+      ["What sales uplift should I assume?","Use your own history if you ran a coupon before (Business Reports, same weeks). Without it, test a small budget for a week instead of guessing a big number."],
+      ["Does the discount reduce the GST I pay?","Yes. GST is due on what the buyer actually pays, so the calculator works it out on the discounted price."],
+    ])}`,
+  "launch-budget":()=>`<h2>How much does it cost to launch a product on Amazon India?</h2>
+    <p>A launch budget has four parts: <b>ads</b> for the first weeks (daily PPC × days), <b>coupons or promotions</b>, <b>creative</b> (photos, A+ content, video) and <b>samples</b>. Plan it as one number before you send stock, so you know how many sales it needs to earn back.</p>
+    ${calcExample("launch-budget","A 30-day launch with ₹1,000 a day of ads, ₹15,000 of coupons, ₹8,000 of creative and ₹5,000 of samples:")}
+    <p>Do not give free products, discounts or money in exchange for reviews. Amazon prohibits it and it puts the account at risk.</p>
+    ${gFaq([
+      ["Naye product ke launch mein kitna kharcha hota hai?","Ads, coupon, photos aur samples jod kar. Upar ka example 30 din ka hai; apne din aur daily ad budget daal kar apna total dekhein."],
+      ["How long should the launch ads run?","Until the product has steady organic orders and some reviews, often 3–6 weeks. Then move to your target ACOS with the Break-Even ACOS Calculator."],
+    ])}`,
+  "target-price":()=>`<h2>What price should I sell at on Amazon?</h2>
+    <p>Pick the profit you want (a margin % or rupees per unit). The calculator tries every price, works out Amazon's referral fee, closing fee, shipping, GST and your costs at that price, and finds the <b>lowest price that reaches your target</b>. Because fees step up at price bands, the answer is sometimes a price just below a band edge.</p>
+    ${calcExample("target-price","Product cost ₹400, Kitchen category, 0.5 kg, Self Ship, ₹15 packaging, 10% ACOS, aiming for a 20% margin:")}
+    ${gFaq([
+      ["Amazon par kis price par bechein ki munafa ho?","Apna cost aur chahiye utna margin daaliye. Calculator Amazon ki saari fees ke baad sabse kam sahi price batata hai."],
+      ["Why does a slightly higher price sometimes earn less?","The referral and closing fees jump at fixed prices (for example just above ₹1,000). The <a href=\"/price-bands\">Price Band Optimizer</a> shows these steps for your product."],
+    ])}`,
+});
+
+/* ---------- Marketplace label cropper pages ---------- */
+const LC_PAGES={
+  "meesho-label-cropper":{plat:"meesho",h1:"Meesho Label Cropper",
+    lede:"Crop Meesho's Sub_Order_Labels PDF to 4×6 labels, with the SKU and quantity printed under each label so your packer knows what goes in the parcel. Free, and the PDF never leaves your browser.",
+    title:"Meesho Label Cropper (4×6) with SKU, Free — Seller Tools India",
+    desc:"Free Meesho label cropper: crop the Sub_Order_Labels PDF to 4×6 thermal labels, SKU and quantity printed under each label, sorted by courier. No login, files stay in your browser."},
+  "flipkart-label-cropper":{plat:"flipkart",h1:"Flipkart Label Cropper",
+    lede:"Cut the shipping label out of Flipkart's A4 label-and-invoice page and print it on a 4×6 thermal printer, with the invoice kept or left out. Free, and the PDF never leaves your browser.",
+    title:"Flipkart Label Cropper & Label Cutter (4×6), Free — Seller Tools India",
+    desc:"Free Flipkart and Shopsy label cutter: crop the A4 label + invoice PDF to a 4×6 thermal label, keep or drop the invoice, sorted by courier. No login, files stay in your browser."},
+  "amazon-label-cropper":{plat:"amazon",h1:"Amazon Label Cropper",
+    lede:"Turn Amazon's Print label & invoice PDF into 4×6 thermal labels, invoice on the next page or left out, sorted by courier and SKU. Free, and the PDF never leaves your browser.",
+    title:"Amazon Label Cropper (4×6 Easy Ship labels), Free — Seller Tools India",
+    desc:"Free Amazon.in label cropper: turn the Print label & invoice PDF into 4×6 thermal labels for Easy Ship and self-ship orders, sorted by courier and SKU. No login, files stay in your browser."},
+};
+for(const [k,p] of Object.entries(LC_PAGES)) SEO[k]={title:p.title,desc:p.desc};
+const LC_OTHER=k=>Object.keys(LC_PAGES).filter(x=>x!==k).map(x=>`<a href="/${x}">${LC_PAGES[x].h1}</a>`).join(" · ");
+const LCP_COURIERS="Ekart, Delhivery, XpressBees, Shadowfax, Valmo, Ecom Express, Blue Dart, DTDC, Amazon Shipping and India Post";
+Object.assign(GUIDES,{
+  "meesho-label-cropper":()=>`<h2>How to crop Meesho labels to 4×6</h2>
+    <ol>
+      <li>In the Meesho Supplier Panel open <b>Orders → Ready to Ship</b>, select the orders and download the <b>Label</b> PDF (it is called <i>Sub_Order_Labels</i>).</li>
+      <li>Drop it above. Each label is cut along its border onto its own 4×6 page.</li>
+      <li>The SKU and quantity from Meesho's Product Details table are printed under each label.</li>
+      <li>Labels come out grouped by courier (${LCP_COURIERS} are recognised), SKU-wise inside each courier. A summary page lists every SKU and courier.</li>
+      <li>Print on a 4×6 thermal printer, or 1 or 4 labels to an A4 sheet.</li>
+    </ol>
+    ${gFaq([
+      ["Meesho label 4×6 mein kaise crop karein?","Supplier Panel se Sub_Order_Labels PDF download karein, yahan drop karein aur Download dabayein. Har label alag 4×6 page par aa jaata hai, SKU ke saath."],
+      ["Kya customer ka address kahin upload hota hai?","Nahi. PDF aapke browser ke andar hi crop hoti hai, kisi server par nahi jaati."],
+      ["Can I keep Meesho's invoice?","Yes. In Print Settings choose to keep the invoice on the label page or put it on a page of its own."],
+      ["Does it cost anything?","No. It is free and needs no login."],
+    ])}
+    <p class="gnote">Also: ${LC_OTHER("meesho-label-cropper")}. Packing many orders? <a href="/order-printer">Order Printer</a> makes picklists.</p>`,
+  "flipkart-label-cropper":()=>`<h2>How to crop Flipkart labels to 4×6</h2>
+    <ol>
+      <li>In Flipkart Seller Hub open <b>Orders</b>, select the orders and download the <b>label</b> PDF. Flipkart puts the label and the tax invoice on one A4 page.</li>
+      <li>Drop it above. The cropper finds the dashed line between label and invoice and cuts the label out.</li>
+      <li>Choose what happens to the invoice: on the same page, on a page of its own, or left out.</li>
+      <li>Print on a 4×6 thermal printer, or on A4.</li>
+    </ol>
+    <p>Shopsy labels come in the same layout and work the same way.</p>
+    ${gFaq([
+      ["Flipkart label ko 4×6 mein kaise kaatein?","Seller Hub se label PDF download karke yahan drop karein. Label invoice se alag hokar 4×6 page par aata hai."],
+      ["Invoice ka kya hoga?","Aap chun sakte hain: label ke saath, alag page par, ya bilkul nahi."],
+      ["Can I mix Flipkart, Amazon and Meesho files?","Yes. Use the All platforms tab and drop them together; each page is detected on its own."],
+    ])}
+    <p class="gnote">Also: ${LC_OTHER("flipkart-label-cropper")}.</p>`,
+  "amazon-label-cropper":()=>`<h2>How to crop Amazon labels to 4×6</h2>
+    <ol>
+      <li>In Seller Central open <b>Orders → Manage Orders</b>, tick your unshipped Easy Ship or self-ship orders and click <b>Print label &amp; invoice</b>. Save the PDF.</li>
+      <li>Drop it above. Each label page is resized to a 4×6 page.</li>
+      <li>Keep the invoice on the next page, or leave it out.</li>
+      <li>Labels are sorted by courier and SKU, with a summary page at the end.</li>
+    </ol>
+    ${gFaq([
+      ["Amazon Easy Ship label 4×6 printer par kaise print karein?","Manage Orders se Print label & invoice wali PDF yahan drop karein. 4×6 PDF ban jaati hai, seedha thermal printer par print karein."],
+      ["Is this for FBA?","No. FBA orders are shipped by Amazon. For FBA barcode stickers use the <a href=\"/fnsku-labels\">FBA Barcode Stickers</a> tool."],
+      ["How much does Amazon charge per order?","See the <a href=\"/amazon-closing-fee\">Amazon closing fee</a> and <a href=\"/amazon-referral-fee\">referral fee</a> pages, or enter your product in the <a href=\"/profit\">Profit Calculator</a>."],
+    ])}
+    <p class="gnote">Also: ${LC_OTHER("amazon-label-cropper")}.</p>`,
+});
+
+/* ---------- Amazon referral fee page ---------- */
+SEO["amazon-referral-fee"]={title:"Amazon Referral Fee India 2026: All Categories — Seller Tools India",
+  desc:`Amazon.in referral fee for ${CATS.length} categories, with the price bands where the rate changes, and a checker: pick a category and price to see the fee in rupees with GST.`};
+function renderReferralFee(){
+  setPageMeta("amazon-referral-fee","Amazon Referral Fee India — Seller Tools India","");
+  backBtn.hidden=false;
+  const cats=CATS.filter(c=>c.key!=="other");
+  app.innerHTML=`
+    <div class="wrap page">
+      <h1>Amazon referral fee in India</h1>
+      <p class="lede">The referral fee is the % of your selling price Amazon keeps on every order. It depends on the category and the price. Check one product below, or see the full table.</p>
+      <div class="cols">
+        <div class="card"><div class="fields">
+          <div class="f-full"><label for="rf-cat">Category</label><select id="rf-cat">${cats.map(c=>`<option value="${c.key}"${c.key==="home-kitchen"?" selected":""}>${esc(c.name)}</option>`).join("")}</select></div>
+          <div class="f-full"><label for="rf-price">Selling price (₹)</label><input id="rf-price" inputmode="decimal" value="999"></div>
+        </div></div>
+        <div id="rf-out"></div>
+      </div>
+      <section class="guide" aria-label="Guide">
+        <h2>Referral fee by category</h2>
+        ${gTable(["Category","Referral fee","Amazon's fee category"],cats.map(c=>[esc(c.name),refRuleText(c.referral),esc(c.amzCat)]),9)}
+        <p class="gnote">Rates are for the price the buyer pays, GST included. Amazon adds ${GST*100}% GST on the fee. Amazon has more categories than this; check yours in Seller Central → Reports → Fee Preview.</p>
+        ${gFaq([
+          ["Amazon referral fee kitni hai?","Category aur price par depend karti hai. Zyada tar categories mein ₹1,000 tak 0% hai, uske upar poora rate. Upar apni category chun kar dekhein."],
+          ["Why does ₹1,001 earn less than ₹999?","In most categories the rate jumps from 0% to the full rate above ₹1,000. The <a href=\"/price-bands\">Price Band Optimizer</a> finds the price steps for your product."],
+          ["Is GST charged on the referral fee?",`Yes, ${GST*100}%. If you are GST-registered you can claim it back as input tax credit.`],
+          ["What other fees does Amazon charge?","A closing fee per item (see <a href=\"/amazon-closing-fee\">Amazon closing fee</a>), shipping (Easy Ship or FBA weight handling) and, on FBA, pick &amp; pack and storage. The <a href=\"/fba-fee\">FBA Fee Calculator</a> adds them all up."],
+        ])}
+      </section>
+    </div>`;
+  const $=id=>document.getElementById(id);
+  const out=()=>{
+    const cat=$("rf-cat").value, p=parseFloat(String($("rf-price").value).replace(/[^\d.]/g,""))||0;
+    const r=refRate(cat,p), fee=p*r;
+    $("rf-out").innerHTML=`<div class="stats">
+      <div class="stat"><div class="k">Referral rate</div><div class="v">${(r*100).toLocaleString("en-IN")}%</div></div>
+      <div class="stat blue"><div class="k">Referral fee</div><div class="v">${inr(fee)}</div></div>
+      <div class="stat"><div class="k">With ${GST*100}% GST</div><div class="v">${inr(fee*(1+GST))}</div></div></div>
+      <p class="gnote">${esc(CATMAP[cat].name)}: ${refRuleText(CATMAP[cat].referral)}. Add closing and shipping fees in the <a href="/profit">Profit Calculator</a>.</p>`;
+  };
+  $("rf-cat").addEventListener("change",out); $("rf-price").addEventListener("input",out); out();
+}
+
+/* ---------- Amazon closing fee page ---------- */
+SEO["amazon-closing-fee"]={title:`Amazon Closing Fee India 2026 (from ${CLOSING_EFFECTIVE}) — Seller Tools India`,
+  desc:`Amazon.in closing fee per item for Easy Ship, Self Ship and FBA, by price band, including the ${CLOSING_EFFECTIVE} change and the lower FBA rates for select categories.`};
+function renderClosingFee(){
+  setPageMeta("amazon-closing-fee","Amazon Closing Fee India — Seller Tools India","");
+  backBtn.hidden=false;
+  const GN={std:"Most categories",ac:"Lower-fee categories, list 1",bd:"Lower-fee categories, list 2",
+    b:"Silver & fine jewellery",d:"Health & Nutrition",big:"Large appliances"};
+  const inGroup=g=>CATS.filter(c=>c.key!=="other"&&c.closeGroup===g).map(c=>esc(c.name)).join(", ");
+  app.innerHTML=`
+    <div class="wrap page">
+      <h1>Amazon closing fee in India</h1>
+      <p class="lede">The closing fee is a flat amount Amazon charges on every item sold, on top of the referral fee. It depends on the price and how you ship. Rates below are from ${CLOSING_EFFECTIVE}.</p>
+      <section class="guide" aria-label="Guide" style="margin-top:6px">
+        <h2>Closing fee per item</h2>
+        ${gTable(["Item price","Easy Ship","Self Ship","FBA (most categories)"],CLOSE_BAND_LABELS.map((l,i)=>
+          [l,rs(CLOSING_BY_CHANNEL.easyship[i]),rs(CLOSING_BY_CHANNEL.self[i]),rs(CLOSING_FBA_GROUPS.std[i])]))}
+        <p class="gnote">The price band is on the item price including any shipping charge. Amazon adds ${GST*100}% GST on the fee.</p>
+        <h3>FBA closing fee by category group</h3>
+        ${gTable(["Group",...CLOSE_BAND_LABELS],Object.keys(CLOSING_FBA_GROUPS).map(g=>
+          [`<b>${esc(GN[g]||g)}</b>${inGroup(g)?`<br><span class="gnote">${inGroup(g)}</span>`:""}`,...CLOSING_FBA_GROUPS[g].map(rs)]))}
+        <h3>What changed on ${CLOSING_EFFECTIVE}</h3>
+        <p>Amazon added ₹1 per item up to ₹500 and ₹3 above ₹500 on Easy Ship, Seller Flex and FBA, for fuel and logistics costs. Self Ship did not change.</p>
+        ${gTable(["Easy Ship, item price","Before","From "+CLOSING_EFFECTIVE],CLOSE_BAND_LABELS.map((l,i)=>
+          [l,rs(CLOSING_PREV.easyship[i]),"<b>"+rs(CLOSING_BY_CHANNEL.easyship[i])+"</b>"]))}
+        ${gFaq([
+          ["Amazon closing fee kitni hai?",`Easy Ship par ${rs(CLOSING_BY_CHANNEL.easyship[0])} se ${rs(CLOSING_BY_CHANNEL.easyship[3])} per item, price ke hisaab se. Upar poori table hai.`],
+          ["How do I see all fees for my product?","Enter it in the <a href=\"/profit\">Profit Calculator</a> or the <a href=\"/fba-fee\">FBA Fee Calculator</a>. The <a href=\"/amazon-referral-fee\">referral fee</a> page lists the % for every category."],
+        ])}
+      </section>
+    </div>`;
+}
+
 function guideHtml(id){
   const g=GUIDES[id];
   return g?`<section class="guide" aria-label="Guide">${g()}</section>`:"";
@@ -4522,6 +4747,8 @@ const HOME_FREE=[
  ["keyword-combiner","key","Keyword Combiner","Mix word lists into keywords","list"],
  ["listing-checker","check","Listing Quality Checker","Check title and bullets","list"]
 ];
+const HOME_GUIDES=[["meesho-label-cropper","Meesho label 4×6"],["flipkart-label-cropper","Flipkart label cutter"],["amazon-label-cropper","Amazon label 4×6"],
+ ["amazon-referral-fee","Amazon referral fee by category"],["amazon-closing-fee","Amazon closing fee"],["break-even-acos","What ACOS can I afford?"],["target-price","What price should I sell at?"]];
 const HOME_PAID=[
  ["settlement-analyzer","receipt","Settlement Analyzer","Every rupee of your payout, matched to your bank deposit","",1,"STARTER"],
  ["reconcile","rupee","Reconciliation & SAFE-T Finder","What to review and what you can actually claim","",1,"PRO"],
@@ -4654,6 +4881,7 @@ function renderHome(){
     <div class="xgrid" id="xFree">${HOME_FREE.map(xTile).join("")}</div>
     <a class="xtool" href="${SB_URL}" target="_blank" rel="noopener" style="margin-top:14px;flex-direction:row;align-items:center;gap:16px;min-height:0"><span class="ti" style="margin:0;flex:none">${xsvg("book")}</span><span style="display:flex;flex-direction:column"><b>StockBook — Stock &amp; Inventory App ↗</b><span class="d" style="padding-right:70px">Our free Android app for Amazon, Flipkart and Meesho sellers: purchases, sales, returns and vendor dues in one stock book. No ads.</span></span><span class="pz">FREE APP</span></a>
     <a class="xtool" href="${PP_URL}" target="_blank" rel="noopener" style="margin-top:14px;flex-direction:row;align-items:center;gap:16px;min-height:0"><span class="ti" style="margin:0;flex:none">${xsvg("video")}</span><span style="display:flex;flex-direction:column"><b>Packing Proof — Order Video App ↗</b><span class="d" style="padding-right:70px">Record a video of each order as you pack it. The order number, date and time are written on the video, ready for return and damage claims. Works offline.</span></span><span class="pz">FREE APP</span></a>
+    <div class="xguides" style="margin-top:22px"><b style="display:block;margin-bottom:8px">Free guides</b>${HOME_GUIDES.map(([h,t])=>`<a href="/${h}" style="display:inline-block;margin:0 8px 8px 0;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:inherit;text-decoration:none;font-size:14px">${esc(t)}</a>`).join("")}</div>
   </div></section>
 
   <section class="xsec" id="reports"><div class="xw">
@@ -9201,9 +9429,10 @@ const LC_MKT_SVG={
   flipkart:`<svg viewBox="0 0 24 24" fill="#2874F0"><path d="M3.833 1.333a.993.993 0 0 0-.333.061V1c0-.551.449-1 1-1h14.667c.551 0 1 .449 1 1v.333H3.833zm17.334 2.334H2.833c-.551 0-1 .449-1 1V23c0 .551.449 1 1 1h7.3l1.098-5.645h-2.24c-.051 0-5.158-.241-5.158-.241l4.639-.327-.078-.366-1.978-.285 1.882-.158-.124-.449-3.075-.467s3.341-.373 3.392-.373h3.232l.247-1.331c.289-1.616.945-2.807 1.973-3.693 1.033-.892 2.344-1.332 3.937-1.332.643 0 1.053.151 1.231.463.118.186.201.516.279.859.074.352.14.671.095.903-.057.345-.461.465-1.197.465h-.253c-1.327 0-2.134.763-2.405 2.31l-.243 1.355h1.54c.574 0 .781.402.622 1.306-.17.941-.539 1.36-1.111 1.36H14.9L13.804 24h7.362c.551 0 1-.449 1-1V4.667a1 1 0 0 0-.999-1zM20.5 2.333A.334.334 0 0 0 20.167 2H3.833a.334.334 0 0 0-.333.333V3h17v-.667z"/></svg>`,
   meesho:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V9.5M5.5 11.6a3 3 0 0 1 6.2 0V17M11.7 11.6a3 3 0 0 1 6.2 0V17"/></svg>`,
 };
-function renderLabelCropper(){ lcBody(); }
-function lcBody(){
-  setPageMeta("label-cropper","Label Cropper for Amazon, Flipkart & Meesho — Seller Tools India",
+function renderLabelCropper(page){ lcBody(page); }
+function lcBody(page){
+  const LP=LC_PAGES[page];
+  setPageMeta(LP?page:"label-cropper","Label Cropper for Amazon, Flipkart & Meesho — Seller Tools India",
     "Crop Amazon, Flipkart and Meesho shipping label PDFs to clean 4×6 thermal labels — marketplace detected automatically, sorted by SKU or courier, free and fully in your browser.");
   backBtn.hidden=false;
   let saved={};
@@ -9239,7 +9468,8 @@ function lcBody(){
   const invSaved=saved.inv3||{none:invAll(false,false,false),same:invAll(true,false,false),
     interleave:invAll(true,true,false),separate:invAll(true,false,true)}[invOld]
     ||{m:{inc:true,newp:false},f:{inc:false,newp:false},a:{inc:false},sep:false};
-  let curPlat=saved.plat||"auto";
+  // A marketplace page (/meesho-label-cropper …) opens on its own tab.
+  let curPlat=LP?LP.plat:(saved.plat||"auto");
   lcFiles=[];
   const PLATS=[["auto",`All<span class="lc-long"> platforms</span>`],["amazon","Amazon"],["flipkart","Flipkart"],["meesho","Meesho"]];
   const icon=p=>p==="auto"
@@ -9251,12 +9481,12 @@ function lcBody(){
     opts.map(([v,t])=>`<option value="${v}"${v===val?" selected":""}>${t}</option>`).join("")}</select></div>`;
   app.innerHTML=`
     <div class="wrap page">
-      <div class="lc-h2row"><h1>Label Cropper</h1>
+      <div class="lc-h2row"><h1>${LP?LP.h1:"Label Cropper"}</h1>
         <div class="lc-odo" id="lc-odo" hidden aria-label="Labels cropped so far">
           <div class="lc-odo-digits" id="lc-odo-digits"></div>
           <div class="lc-odo-cap">Labels cropped</div>
         </div></div>
-      <p class="lede">Crop Amazon, Flipkart and Meesho label PDFs down to the label, sort the batch by courier and SKU, and print on 4×6 or A4 — free, with your files never leaving your browser.</p>
+      <p class="lede">${LP?LP.lede:"Crop Amazon, Flipkart and Meesho label PDFs down to the label, sort the batch by courier and SKU, and print on 4×6 or A4 — free, with your files never leaving your browser."}</p>
       ${helpHtml("label-cropper")}
       <div class="lc-shell">
         <div class="lc-tabs" role="tablist" aria-label="Marketplace">${PLATS.map(([p,t])=>
@@ -9363,7 +9593,7 @@ function lcBody(){
       </div>
       <div id="lc-skus"></div>
       <div id="lc-prev"></div>
-      ${guideHtml("label-cropper")}
+      ${guideHtml(LP?page:"label-cropper")}
     </div>`;
   const drop=document.getElementById("lc-drop"),file=document.getElementById("lc-file");
   /* Flip-tile counter beside the title, always visible once the first
@@ -13944,7 +14174,9 @@ function route(){
   if(h==="ad-profit"){renderAdProfit();window.scrollTo(0,0);return;}
   if(h==="link-builder"){renderLinkBuilder();window.scrollTo(0,0);return;}
   if(h==="keyword-combiner"){renderKeywordCombiner();window.scrollTo(0,0);return;}
-  if(h==="label-cropper"){renderLabelCropper();window.scrollTo(0,0);return;}
+  if(h==="label-cropper"||LC_PAGES[h]){renderLabelCropper(h);window.scrollTo(0,0);return;}
+  if(h==="amazon-referral-fee"){renderReferralFee();window.scrollTo(0,0);return;}
+  if(h==="amazon-closing-fee"){renderClosingFee();window.scrollTo(0,0);return;}
   if(h==="order-printer"){renderOrderPrinter();window.scrollTo(0,0);return;}
   if(h==="payout-forecast"){renderPayoutForecast();window.scrollTo(0,0);return;}
   if(h==="listing-checker"){renderListingChecker();window.scrollTo(0,0);return;}
