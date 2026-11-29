@@ -1064,7 +1064,24 @@
   input:focus,select:focus,textarea:focus{border-color:var(--or);box-shadow:0 0 0 4px rgba(255,91,20,.18)}
   input[type="checkbox"],input[type="radio"]{accent-color:var(--or)}
   input[type="checkbox"]:focus{box-shadow:0 0 0 3px rgba(255,91,20,.25)}
-  input[type="range"]{accent-color:var(--or);border:0;box-shadow:none;background:none}
+  /* range sliders: the base rule gives every input appearance:none, which
+     hides the native track, so draw our own. --p (0-100%) is the filled part. */
+  input[type="range"],input[type="range"]:hover,input[type="range"]:focus{
+    -webkit-appearance:none;appearance:none;height:28px;min-height:28px;padding:0;margin:8px 0 0;
+    border:0;border-radius:0;box-shadow:none;cursor:pointer;
+    background:linear-gradient(var(--or),var(--or)) 0 50%/var(--p,0%) 8px no-repeat,
+               linear-gradient(#E3DDD2,#E3DDD2) 0 50%/100% 8px no-repeat;
+    background-color:transparent}
+  input[type="range"]::-webkit-slider-runnable-track{height:8px;background:transparent;border:0}
+  input[type="range"]::-moz-range-track{height:8px;background:#E3DDD2;border:0;border-radius:99px}
+  input[type="range"]::-moz-range-progress{height:8px;background:var(--or);border-radius:99px}
+  input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;
+    border-radius:50%;background:var(--or);border:4px solid #fff;box-shadow:0 0 0 1.5px var(--ink),0 4px 10px -2px rgba(0,0,0,.35)}
+  input[type="range"]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--or);
+    border:4px solid #fff;box-shadow:0 0 0 1.5px var(--ink),0 4px 10px -2px rgba(0,0,0,.35)}
+  input[type="range"]:focus,input[type="range"]:focus-visible{outline:none}
+  input[type="range"]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 1.5px var(--ink),0 0 0 6px rgba(255,91,20,.25)}
+  input[type="range"]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 1.5px var(--ink),0 0 0 6px rgba(255,91,20,.25)}
   input[type="number"],input[inputmode="decimal"],input[inputmode="numeric"]{font-family:var(--fm);font-weight:600}
   label{font-size:13.5px;font-weight:700;color:#3A3D45}
   .seg{background:#fff;border:1.5px solid #CFC9BE;border-radius:14px}
@@ -1293,7 +1310,7 @@
   .xcalc>div{background:#fff;border-radius:var(--r);padding:24px}
   .xcalc label{font:700 12px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0}
   .xcalc .n{font:800 56px/1 var(--fs);font-variation-settings:"wdth" 78;letter-spacing:-.04em;margin:14px 0 6px}
-  .xcalc input{min-height:44px}
+  .xcalc input:not([type="range"]){min-height:44px}
   .xcalc .v{font:800 clamp(40px,4.6vw,60px)/1 var(--fs);font-variation-settings:"wdth" 78;letter-spacing:-.04em;margin-top:16px}
   .xcalc .hot{background:var(--or)}.xcalc .hot label{color:var(--ink)}
   .xcalc small{display:block;color:var(--muted);font-size:13px;margin-top:10px}
@@ -4778,6 +4795,7 @@ function initHome(){
   const svo=document.getElementById("sv-orders");
   const svCalc=()=>{const n=Math.max(0,parseInt(svo.value,10)||0), h=n*1.5*26/60;
     document.getElementById("xOrdV").textContent=n;
+    svo.style.setProperty("--p",((n-svo.min)/(svo.max-svo.min)*100)+"%");
     document.getElementById("sv-hours").textContent=h.toFixed(1).replace(/\.0$/,"")+" hrs";
     document.getElementById("sv-value").textContent="₹"+Math.round(h*12*150).toLocaleString("en-IN");};
   on(svo,"input",svCalc); svCalc();
