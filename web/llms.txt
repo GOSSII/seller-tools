@@ -34,6 +34,14 @@ Pricing: free tools need no account. Starter ₹199/month (or ₹2,149/year), Pr
 - [Amazon Keyword Combiner](https://sellertoolsindia.com/keyword-combiner): Combine word lists into every long-tail keyword permutation for Amazon PPC campaigns — broad, phrase and exact match, free in your browser.
 - [Amazon Listing Quality Checker](https://sellertoolsindia.com/listing-checker): Score your Amazon.in listing against title, bullet and description style rules — banned phrases, length limits and keyword coverage, live in your browser.
 - [Payout Date Forecaster](https://sellertoolsindia.com/payout-forecast): Forecast your next 6 Amazon.in settlement closes, bank-credit dates and estimated deposit amounts — free, entirely in your browser.
+- [Meesho Label Cropper (4×6) with SKU, Free](https://sellertoolsindia.com/meesho-label-cropper): Free Meesho label cropper: crop the Sub_Order_Labels PDF to 4×6 thermal labels, SKU and quantity printed under each label, sorted by courier. No login, files stay in your browser.
+- [Flipkart Label Cropper & Label Cutter (4×6), Free](https://sellertoolsindia.com/flipkart-label-cropper): Free Flipkart and Shopsy label cutter: crop the A4 label + invoice PDF to a 4×6 thermal label, keep or drop the invoice, sorted by courier. No login, files stay in your browser.
+- [Amazon Label Cropper (4×6 Easy Ship labels), Free](https://sellertoolsindia.com/amazon-label-cropper): Free Amazon.in label cropper: turn the Print label & invoice PDF into 4×6 thermal labels for Easy Ship and self-ship orders, sorted by courier and SKU. No login, files stay in your browser.
+
+## Amazon fee guides
+
+- [Amazon Referral Fee India 2026: All Categories](https://sellertoolsindia.com/amazon-referral-fee): Amazon.in referral fee for 32 categories, with the price bands where the rate changes, and a checker: pick a category and price to see the fee in rupees with GST.
+- [Amazon Closing Fee India 2026 (from 7 Sep 2026)](https://sellertoolsindia.com/amazon-closing-fee): Amazon.in closing fee per item for Easy Ship, Self Ship and FBA, by price band, including the 7 Sep 2026 change and the lower FBA rates for select categories.
 
 ## Paid reports (Starter ₹199/month, Pro ₹499/month)
 
