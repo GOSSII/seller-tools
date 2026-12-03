@@ -1039,6 +1039,16 @@
   .pr-was{font-size:.5em;font-weight:600;color:var(--faint);text-decoration-thickness:2px;vertical-align:.35em;margin-right:2px}
   .pr-alt b{color:#0E7A3D}
   @media(min-width:1000px){.xnav{display:flex}}
+  /* header: a pill per marketplace (label cropper), like the cropper's tabs */
+  .xnav{align-items:center}
+  .xpt{display:flex;gap:6px}
+  .xpt a{display:inline-flex;align-items:center;gap:7px;padding:4px 12px 4px 4px;border-radius:999px;background:#2A2D35;color:#E4E5E8;font-size:13.5px;font-weight:600;white-space:nowrap;transition:background .2s}
+  .xpt a .lc-ico{width:24px;height:24px}
+  .xpt a .lc-ico.amazon,.xpt a .lc-ico.all{box-shadow:0 0 0 1px #50545E}
+  .xpt a:hover{background:#3A3D46;color:#fff}
+  .xpt a[aria-current="page"]{background:#fff;color:var(--ink)}
+  @media(max-width:1239px){.xnav .xtl2{display:none}}
+  @media(min-width:1000px){.crumbs .ptabs{display:none}}
   .hdr-login{background:var(--or);color:var(--ink);border-radius:999px;min-height:42px;padding:0 18px}
   .hdr-user{border-radius:999px;background:#2A2D35;border-color:#2A2D35;color:#fff;min-height:42px}
   .hdr-user .av{background:var(--or);color:var(--ink)}
@@ -1160,6 +1170,34 @@
   .xtrust{display:flex;gap:10px 18px;flex-wrap:wrap;margin-top:24px;font-size:14px;color:#3A3D45}
   .xtrust span{display:inline-flex;align-items:center;gap:7px}
   .xtrust i,.xck{width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:700 12px/1 var(--fs);font-style:normal;flex:none}
+  /* Home hero: big Label Cropper card per marketplace (we lead with the cropper). */
+  .xpm{margin-top:28px}
+  .xpm-h{display:flex;align-items:center;gap:10px;font:800 13px/1.2 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:12px}
+  .xpm-h b{background:var(--or);color:var(--ink);border-radius:6px;padding:4px 8px;letter-spacing:.08em}
+  .xpm-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .xpm-row a{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 16px 14px;border:1.5px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 10px 24px -18px rgba(0,0,0,.4);transition:border-color .2s,transform .2s,box-shadow .2s}
+  .xpm-row a .lc-ico{width:46px;height:46px;margin-bottom:6px}
+  .xpm-row a .n{font:850 21px/1.05 var(--fs);letter-spacing:-.02em;font-variation-settings:"wdth" 90}
+  .xpm-row a .n small{display:block;font:600 13.5px/1.2 var(--fs);letter-spacing:0;color:var(--muted);margin-top:4px;font-variation-settings:normal}
+  .xpm-row a .go{margin-top:auto;padding-top:8px;font:800 14px/1 var(--fs);color:#C2410C;display:flex;align-items:center;gap:6px}
+  .xpm-row a .go i{font-style:normal;transition:transform .2s}
+  @media(hover:hover){.xpm-row a:hover{border-color:var(--ink);transform:translateY(-3px);box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}.xpm-row a:hover .go i{transform:translateX(4px)}}
+  @media(max-width:600px){.xpm-row{grid-template-columns:1fr;gap:10px}.xpm-row a{flex-direction:row;align-items:center;gap:14px;padding:14px}
+    .xpm-row a .lc-ico{margin:0;width:44px;height:44px}.xpm-row a .go{margin:0 0 0 auto;padding:0}.xpm-row a .go span{display:none}.xpm-row a .go i{font-size:20px}}
+  /* Label Cropper: breadcrumb with a tab per marketplace. */
+  .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .crumbs ol{display:flex;flex-wrap:wrap;align-items:center;list-style:none;margin:0;padding:0;font-size:13.5px;color:var(--muted)}
+  .crumbs li+li::before{content:"›";margin:0 8px;color:var(--faint)}
+  .crumbs li a{color:var(--muted)}
+  .crumbs li a:hover{color:var(--ink);text-decoration:underline}
+  .crumbs li[aria-current]{color:var(--ink);font-weight:600}
+  .ptabs{display:flex;gap:6px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+  .ptabs::-webkit-scrollbar{display:none}
+  .ptabs a{display:inline-flex;align-items:center;gap:7px;padding:4px 12px 4px 4px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:13.5px;font-weight:600;white-space:nowrap}
+  .ptabs a .lc-ico{width:24px;height:24px}
+  .ptabs a:hover{border-color:var(--ink)}
+  .ptabs a[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  @media(max-width:700px){.ptabs{margin-left:0;width:100%}.ptabs a{min-height:42px;padding-right:14px}}
 
   .xstage{position:relative;height:360px;perspective:1300px}
   @media(min-width:600px){.xstage{height:440px}}
@@ -1198,6 +1236,14 @@
   .xslip{position:absolute;right:14px;bottom:14px;width:86px;height:62px;background:#fff;border-radius:3px;padding:7px}
   @media(min-width:600px){.xslip{right:18px;bottom:18px;width:104px;height:76px;padding:8px}}
   .xslip i{display:block;height:4px;background:#D6D3CC;margin:4px 0;border-radius:2px}
+  /* marketplace stickers on the box front: we crop labels for all three */
+  .xmks{position:absolute;left:16px;bottom:16px;display:flex}
+  .xmks .lc-ico{width:36px;height:36px;box-shadow:0 0 0 3px #fff,0 3px 6px rgba(59,42,22,.35)}
+  .xmks .lc-ico+.lc-ico{margin-left:-6px}
+  .xmks .lc-ico:nth-child(1){transform:rotate(-8deg)}
+  .xmks .lc-ico:nth-child(2){transform:translateY(-6px) rotate(5deg)}
+  .xmks .lc-ico:nth-child(3){transform:rotate(-3deg)}
+  @media(min-width:600px){.xmks{left:20px;bottom:20px}.xmks .lc-ico{width:46px;height:46px}.xmks .lc-ico+.lc-ico{margin-left:-4px}}
   .xbc{height:18px;margin-top:6px;background:repeating-linear-gradient(90deg,#16181D 0 2px,#fff 2px 3px,#16181D 3px 5px,#fff 5px 7px)}
   .xf.rt span{position:absolute;left:18px;bottom:18px;font:400 15px/1 var(--fh);color:#3B2A16;opacity:.7}
   .xit{position:absolute;left:50%;top:50%;color:var(--ink);opacity:0}
@@ -1386,7 +1432,7 @@
 <header>
   <div class="wrap mast">
     <a class="brand" href="/" aria-label="Seller Tools India — home"><span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="10,29 50,8 90,29 50,50" fill="#DDB57E"/><polygon points="10,29 50,50 50,92 10,71" fill="#C99A5C"/><polygon points="50,50 90,29 90,71 50,92" fill="#A9793D"/><polygon points="27.2,19.97 32.8,17.03 72.8,38.03 67.2,40.97" fill="#EBDDBF"/><g transform="matrix(0.4 0.21 0 0.42 10 29)"><g transform="translate(20 8) scale(.6 .84)"><g fill="none" stroke="#FF5B14" stroke-width="15" stroke-linejoin="round"><path d="M16 12H84M16 36H84"/><path d="M16 12H42a24 24 0 0 1 0 48H22"/><path d="M24 60 64 94" stroke-linecap="square"/></g></g></g><polygon points="57.2,61.34 83.6,47.48 83.6,68.48 57.2,82.34" fill="#FFFFFF"/><polygon points="60.4,63.02 76.4,54.62 76.4,56.72 60.4,65.12" fill="#C9CCD3"/><polygon points="60.4,66.8 71.6,60.92 71.6,62.6 60.4,68.48" fill="#C9CCD3"/><polygon points="60.4,71 61.36,70.5 61.36,77.64 60.4,78.14" fill="#16181D"/><polygon points="61.92,70.2 62.4,69.95 62.4,77.09 61.92,77.34" fill="#16181D"/><polygon points="62.96,69.66 64.4,68.9 64.4,76.04 62.96,76.8" fill="#16181D"/><polygon points="64.96,68.61 65.44,68.35 65.44,75.49 64.96,75.75" fill="#16181D"/><polygon points="66,68.06 66.96,67.56 66.96,74.7 66,75.2" fill="#16181D"/><polygon points="67.52,67.26 68,67.01 68,74.15 67.52,74.4" fill="#16181D"/><polygon points="68.56,66.72 69.04,66.46 69.04,73.6 68.56,73.86" fill="#16181D"/><polygon points="69.6,66.17 71.04,65.41 71.04,72.55 69.6,73.31" fill="#16181D"/><polygon points="71.6,65.12 72.08,64.87 72.08,72.01 71.6,72.26" fill="#16181D"/><polygon points="72.64,64.57 73.6,64.07 73.6,71.21 72.64,71.71" fill="#16181D"/><polygon points="74.16,63.78 74.64,63.52 74.64,70.66 74.16,70.92" fill="#16181D"/><polygon points="75.2,63.23 76.16,62.73 76.16,69.87 75.2,70.37" fill="#16181D"/><polygon points="76.72,62.43 78.16,61.68 78.16,68.82 76.72,69.57" fill="#16181D"/><line x1="50" y1="50" x2="50" y2="92" stroke="#8F6431" stroke-width="1.2"/></svg></span><span class="txt bst2"><span class="b1">Seller <span class="brand-in">Tools</span></span><span class="b2">INDIA</span></span></a>
-    <nav class="xnav" aria-label="Main"><a href="/label-cropper">Label Cropper</a><a href="/profit">Profit Calculator</a><a href="/settlement-analyzer">Settlement Analyzer</a><a href="/pricing">Pricing</a></nav>
+    <nav class="xnav" aria-label="Main"><span class="xpt" aria-label="Label cropper by marketplace"><a href="/meesho-label-cropper" data-plat="meesho" title="Meesho label cropper"><span class="lc-ico meesho" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V9.5M5.5 11.6a3 3 0 0 1 6.2 0V17M11.7 11.6a3 3 0 0 1 6.2 0V17"/></svg></span>Meesho</a><a href="/flipkart-label-cropper" data-plat="flipkart" title="Flipkart label cropper"><span class="lc-ico flipkart" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#2874F0"><path d="M3.833 1.333a.993.993 0 0 0-.333.061V1c0-.551.449-1 1-1h14.667c.551 0 1 .449 1 1v.333H3.833zm17.334 2.334H2.833c-.551 0-1 .449-1 1V23c0 .551.449 1 1 1h7.3l1.098-5.645h-2.24c-.051 0-5.158-.241-5.158-.241l4.639-.327-.078-.366-1.978-.285 1.882-.158-.124-.449-3.075-.467s3.341-.373 3.392-.373h3.232l.247-1.331c.289-1.616.945-2.807 1.973-3.693 1.033-.892 2.344-1.332 3.937-1.332.643 0 1.053.151 1.231.463.118.186.201.516.279.859.074.352.14.671.095.903-.057.345-.461.465-1.197.465h-.253c-1.327 0-2.134.763-2.405 2.31l-.243 1.355h1.54c.574 0 .781.402.622 1.306-.17.941-.539 1.36-1.111 1.36H14.9L13.804 24h7.362c.551 0 1-.449 1-1V4.667a1 1 0 0 0-.999-1zM20.5 2.333A.334.334 0 0 0 20.167 2H3.833a.334.334 0 0 0-.333.333V3h17v-.667z"/></svg></span>Flipkart</a><a href="/amazon-label-cropper" data-plat="amazon" title="Amazon label cropper"><span class="lc-ico amazon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.12.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.617 17.617 0 01-10.951-.577 17.88 17.88 0 01-5.43-3.35c-.1-.074-.151-.15-.151-.22 0-.047.021-.09.051-.13zm6.565-6.218c0-1.005.247-1.863.743-2.577.495-.71 1.17-1.25 2.04-1.615.796-.335 1.756-.575 2.912-.72.39-.046 1.033-.103 1.92-.174v-.37c0-.93-.105-1.558-.3-1.875-.302-.43-.78-.65-1.44-.65h-.182c-.48.046-.896.196-1.246.46-.35.27-.575.63-.675 1.096-.06.3-.206.465-.435.51l-2.52-.315c-.248-.06-.372-.18-.372-.39 0-.046.007-.09.022-.15.247-1.29.855-2.25 1.82-2.88.976-.616 2.1-.975 3.39-1.05h.54c1.65 0 2.957.434 3.888 1.29.135.15.27.3.405.48.12.165.224.314.283.45.075.134.15.33.195.57.06.254.105.42.135.51.03.104.062.3.076.615.01.313.02.493.02.553v5.28c0 .376.06.72.165 1.036.105.313.21.54.315.674l.51.674c.09.136.136.256.136.36 0 .12-.06.226-.18.314-1.2 1.05-1.86 1.62-1.963 1.71-.165.135-.375.15-.63.045a6.062 6.062 0 01-.526-.496l-.31-.347a9.391 9.391 0 01-.317-.42l-.3-.435c-.81.886-1.603 1.44-2.4 1.665-.494.15-1.093.227-1.83.227-1.11 0-2.04-.343-2.76-1.034-.72-.69-1.08-1.665-1.08-2.94l-.05-.076zm3.753-.438c0 .566.14 1.02.425 1.364.285.34.675.512 1.155.512.045 0 .106-.007.195-.02.09-.016.134-.023.166-.023.614-.16 1.08-.553 1.424-1.178.165-.28.285-.58.36-.91.09-.32.12-.59.135-.8.015-.195.015-.54.015-1.005v-.54c-.84 0-1.484.06-1.92.18-1.275.36-1.92 1.17-1.92 2.43l-.035-.02zm9.162 7.027c.03-.06.075-.11.132-.17.362-.243.714-.41 1.05-.5a8.094 8.094 0 011.612-.24c.14-.012.28 0 .41.03.65.06 1.05.168 1.172.33.063.09.099.228.099.39v.15c0 .51-.149 1.11-.424 1.8-.278.69-.664 1.248-1.156 1.68-.073.06-.14.09-.197.09-.03 0-.06 0-.09-.012-.09-.044-.107-.12-.064-.24.54-1.26.806-2.143.806-2.64 0-.15-.03-.27-.087-.344-.145-.166-.55-.257-1.224-.257-.243 0-.533.016-.87.046-.363.045-.7.09-1 .135-.09 0-.148-.014-.18-.044-.03-.03-.036-.047-.02-.077 0-.017.006-.03.02-.063v-.06z"/></svg></span>Amazon</a><a href="/label-cropper" data-plat="auto" title="Label cropper for all platforms"><span class="lc-ico all" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>All</a></span><a class="xtl2" href="/profit">Profit Calculator</a><a class="xtl2" href="/settlement-analyzer">Settlement Analyzer</a><a href="/pricing">Pricing</a></nav>
     <div class="mast-right">
       <a class="back" id="back" href="/" hidden title="All calculators" aria-label="All calculators">← <span class="backtxt">All calculators</span></a>
       <span id="authslot" class="authslot"></span>
@@ -1396,6 +1442,7 @@
 
 <main id="app"><!--prerender:start-->
     <div class="wrap page">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/label-cropper">Label Cropper</a></li><li aria-current="page">Flipkart</li></ol><div class="ptabs"><a href="/meesho-label-cropper" data-plat="meesho"><span class="lc-ico meesho" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V9.5M5.5 11.6a3 3 0 0 1 6.2 0V17M11.7 11.6a3 3 0 0 1 6.2 0V17"></path></svg></span>Meesho</a><a href="/flipkart-label-cropper" data-plat="flipkart" aria-current="page"><span class="lc-ico flipkart" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#2874F0"><path d="M3.833 1.333a.993.993 0 0 0-.333.061V1c0-.551.449-1 1-1h14.667c.551 0 1 .449 1 1v.333H3.833zm17.334 2.334H2.833c-.551 0-1 .449-1 1V23c0 .551.449 1 1 1h7.3l1.098-5.645h-2.24c-.051 0-5.158-.241-5.158-.241l4.639-.327-.078-.366-1.978-.285 1.882-.158-.124-.449-3.075-.467s3.341-.373 3.392-.373h3.232l.247-1.331c.289-1.616.945-2.807 1.973-3.693 1.033-.892 2.344-1.332 3.937-1.332.643 0 1.053.151 1.231.463.118.186.201.516.279.859.074.352.14.671.095.903-.057.345-.461.465-1.197.465h-.253c-1.327 0-2.134.763-2.405 2.31l-.243 1.355h1.54c.574 0 .781.402.622 1.306-.17.941-.539 1.36-1.111 1.36H14.9L13.804 24h7.362c.551 0 1-.449 1-1V4.667a1 1 0 0 0-.999-1zM20.5 2.333A.334.334 0 0 0 20.167 2H3.833a.334.334 0 0 0-.333.333V3h17v-.667z"></path></svg></span>Flipkart</a><a href="/amazon-label-cropper" data-plat="amazon"><span class="lc-ico amazon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.12.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.617 17.617 0 01-10.951-.577 17.88 17.88 0 01-5.43-3.35c-.1-.074-.151-.15-.151-.22 0-.047.021-.09.051-.13zm6.565-6.218c0-1.005.247-1.863.743-2.577.495-.71 1.17-1.25 2.04-1.615.796-.335 1.756-.575 2.912-.72.39-.046 1.033-.103 1.92-.174v-.37c0-.93-.105-1.558-.3-1.875-.302-.43-.78-.65-1.44-.65h-.182c-.48.046-.896.196-1.246.46-.35.27-.575.63-.675 1.096-.06.3-.206.465-.435.51l-2.52-.315c-.248-.06-.372-.18-.372-.39 0-.046.007-.09.022-.15.247-1.29.855-2.25 1.82-2.88.976-.616 2.1-.975 3.39-1.05h.54c1.65 0 2.957.434 3.888 1.29.135.15.27.3.405.48.12.165.224.314.283.45.075.134.15.33.195.57.06.254.105.42.135.51.03.104.062.3.076.615.01.313.02.493.02.553v5.28c0 .376.06.72.165 1.036.105.313.21.54.315.674l.51.674c.09.136.136.256.136.36 0 .12-.06.226-.18.314-1.2 1.05-1.86 1.62-1.963 1.71-.165.135-.375.15-.63.045a6.062 6.062 0 01-.526-.496l-.31-.347a9.391 9.391 0 01-.317-.42l-.3-.435c-.81.886-1.603 1.44-2.4 1.665-.494.15-1.093.227-1.83.227-1.11 0-2.04-.343-2.76-1.034-.72-.69-1.08-1.665-1.08-2.94l-.05-.076zm3.753-.438c0 .566.14 1.02.425 1.364.285.34.675.512 1.155.512.045 0 .106-.007.195-.02.09-.016.134-.023.166-.023.614-.16 1.08-.553 1.424-1.178.165-.28.285-.58.36-.91.09-.32.12-.59.135-.8.015-.195.015-.54.015-1.005v-.54c-.84 0-1.484.06-1.92.18-1.275.36-1.92 1.17-1.92 2.43l-.035-.02zm9.162 7.027c.03-.06.075-.11.132-.17.362-.243.714-.41 1.05-.5a8.094 8.094 0 011.612-.24c.14-.012.28 0 .41.03.65.06 1.05.168 1.172.33.063.09.099.228.099.39v.15c0 .51-.149 1.11-.424 1.8-.278.69-.664 1.248-1.156 1.68-.073.06-.14.09-.197.09-.03 0-.06 0-.09-.012-.09-.044-.107-.12-.064-.24.54-1.26.806-2.143.806-2.64 0-.15-.03-.27-.087-.344-.145-.166-.55-.257-1.224-.257-.243 0-.533.016-.87.046-.363.045-.7.09-1 .135-.09 0-.148-.014-.18-.044-.03-.03-.036-.047-.02-.077 0-.017.006-.03.02-.063v-.06z"></path></svg></span>Amazon</a><a href="/label-cropper" data-plat="auto"><span class="lc-ico all" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"></path><path d="M3 13l9 5 9-5"></path></svg></span>All</a></div></nav>
       <div class="lc-h2row"><h1>Flipkart Label Cropper</h1>
         <div class="lc-odo" id="lc-odo" hidden="" aria-label="Labels cropped so far">
           <div class="lc-odo-digits" id="lc-odo-digits"></div>
@@ -4863,8 +4910,19 @@ function xTile(t){
 function xBox(items){
   return `<div class="xf bk"></div><div class="xf lf"></div><div class="xf bt"></div><div class="xf in"></div>${items||""}
   <div class="xf rt"><span>handle with care</span></div>
-  <div class="xf fr"><div class="xstamp">FRAGILE<em>profits inside</em></div><div class="xarr">↑↑</div><div class="xslip"><i style="width:70%"></i><i></i><i style="width:50%"></i><div class="xbc"></div></div></div>
+  <div class="xf fr"><div class="xstamp">FRAGILE<em>profits inside</em></div><div class="xarr">↑↑</div><div class="xmks">${["meesho","flipkart","amazon"].map(p=>`<span class="lc-ico ${p}">${LC_MKT_SVG[p]}</span>`).join("")}</div><div class="xslip"><i style="width:70%"></i><i></i><i style="width:50%"></i><div class="xbc"></div></div></div>
   <div class="xfl ff"></div><div class="xfl fb"></div>`;
+}
+// Hero: a big Label Cropper card per marketplace — the cropper is what we
+// lead with to bring in traffic.
+function homeMarkets(){
+  const row=[
+    ["meesho","Meesho","4×6 labels + SKU, Qty"],
+    ["flipkart","Flipkart","Label & invoice cutter"],
+    ["amazon","Amazon","Easy Ship & self-ship"],
+  ];
+  return `<div class="xpm"><div class="xpm-h"><b>Free</b>Label Cropper — pick your marketplace</div><div class="xpm-row">${row.map(([p,n,sub])=>
+    `<a href="/${p}-label-cropper"><span class="lc-ico ${p}" aria-hidden="true">${LC_MKT_SVG[p]}</span><span class="n">${n}<small>${sub}</small></span><span class="go"><span>Crop labels</span><i aria-hidden="true">→</i></span></a>`).join("")}</div></div>`;
 }
 function renderHome(){
   setMeta("Free Amazon India seller tools — profit, fees & settlement analyzer",
@@ -4883,6 +4941,7 @@ function renderHome(){
           <a class="xbtn or" href="/label-cropper">Crop my labels free <span class="xi">→</span></a>
           <a class="xbtn gh" href="#tools">See all tools</a>
         </div>
+        ${homeMarkets()}
         <div class="xtrust"><span><i>✓</i>No login for free tools</span><span><i>✓</i>Files stay on your device</span><span><i>✓</i>2026 rate cards</span></div>
       </div>
       <div class="xstage" id="xHeroStage" aria-hidden="true">
@@ -9522,7 +9581,27 @@ const LC_MKT_SVG={
   flipkart:`<svg viewBox="0 0 24 24" fill="#2874F0"><path d="M3.833 1.333a.993.993 0 0 0-.333.061V1c0-.551.449-1 1-1h14.667c.551 0 1 .449 1 1v.333H3.833zm17.334 2.334H2.833c-.551 0-1 .449-1 1V23c0 .551.449 1 1 1h7.3l1.098-5.645h-2.24c-.051 0-5.158-.241-5.158-.241l4.639-.327-.078-.366-1.978-.285 1.882-.158-.124-.449-3.075-.467s3.341-.373 3.392-.373h3.232l.247-1.331c.289-1.616.945-2.807 1.973-3.693 1.033-.892 2.344-1.332 3.937-1.332.643 0 1.053.151 1.231.463.118.186.201.516.279.859.074.352.14.671.095.903-.057.345-.461.465-1.197.465h-.253c-1.327 0-2.134.763-2.405 2.31l-.243 1.355h1.54c.574 0 .781.402.622 1.306-.17.941-.539 1.36-1.111 1.36H14.9L13.804 24h7.362c.551 0 1-.449 1-1V4.667a1 1 0 0 0-.999-1zM20.5 2.333A.334.334 0 0 0 20.167 2H3.833a.334.334 0 0 0-.333.333V3h17v-.667z"/></svg>`,
   meesho:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17V9.5M5.5 11.6a3 3 0 0 1 6.2 0V17M11.7 11.6a3 3 0 0 1 6.2 0V17"/></svg>`,
 };
+// Breadcrumb for the Label Cropper pages, with a tab per marketplace.
+const LC_PLAT_URL={auto:"label-cropper",amazon:"amazon-label-cropper",flipkart:"flipkart-label-cropper",meesho:"meesho-label-cropper"};
+const LC_PLAT_NAME={auto:"All",amazon:"Amazon",flipkart:"Flipkart",meesho:"Meesho"};
+const lcTrail=plat=>`<li><a href="/">Home</a></li>`+(plat==="auto"?`<li aria-current="page">Label Cropper</li>`
+  :`<li><a href="/label-cropper">Label Cropper</a></li><li aria-current="page">${LC_PLAT_NAME[plat]}</li>`);
+function lcCrumbs(plat){
+  const all=`<span class="lc-ico all" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>`;
+  const tab=p=>`<a href="/${LC_PLAT_URL[p]}" data-plat="${p}"${p===plat?' aria-current="page"':""}>${p==="auto"?all:`<span class="lc-ico ${p}" aria-hidden="true">${LC_MKT_SVG[p]}</span>`}${LC_PLAT_NAME[p]}</a>`;
+  return `<nav class="crumbs" aria-label="Breadcrumb"><ol>${lcTrail(plat)}</ol><div class="ptabs">${["meesho","flipkart","amazon","auto"].map(tab).join("")}</div></nav>`;
+}
 function renderLabelCropper(page){ lcBody(page); }
+// A marketplace tab (header or breadcrumb) clicked with label files already
+// dropped switches the cropper's tab in place, so the batch is not thrown
+// away by a page change. With no files it is an ordinary link.
+document.addEventListener("click",e=>{
+  const a=e.target.closest?e.target.closest(".xpt a,.ptabs a"):null;
+  if(!a||!lcFiles.length||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0) return;
+  const t=document.querySelector(`.lc-tab[data-plat="${a.dataset.plat}"]`); if(!t) return;
+  e.preventDefault(); e.stopPropagation(); t.click();
+},true);
+
 function lcBody(page){
   const LP=LC_PAGES[page];
   setPageMeta(LP?page:"label-cropper","Label Cropper for Amazon, Flipkart & Meesho — Seller Tools India",
@@ -9574,6 +9653,7 @@ function lcBody(page){
     opts.map(([v,t])=>`<option value="${v}"${v===val?" selected":""}>${t}</option>`).join("")}</select></div>`;
   app.innerHTML=`
     <div class="wrap page">
+      ${lcCrumbs(curPlat)}
       <div class="lc-h2row"><h1>${LP?LP.h1:"Label Cropper"}</h1>
         <div class="lc-odo" id="lc-odo" hidden aria-label="Labels cropped so far">
           <div class="lc-odo-digits" id="lc-odo-digits"></div>
@@ -9732,6 +9812,8 @@ function lcBody(page){
   let lcSeen=new Set(), lcFileInfo=[];
   const syncUi=()=>{
     for(const b of document.querySelectorAll(".lc-tab")) b.setAttribute("aria-selected",String(b.dataset.plat===curPlat));
+    const crOl=document.querySelector(".crumbs ol"); if(crOl) crOl.innerHTML=lcTrail(curPlat);
+    for(const a of document.querySelectorAll(".ptabs a,.xpt a")){ if(a.dataset.plat===curPlat) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); }
     const name={auto:"All platforms",amazon:"Amazon",flipkart:"Flipkart",meesho:"Meesho"}[curPlat];
     $("lc-uptitle").textContent=curPlat==="auto"?"Upload Amazon, Flipkart and Meesho label PDFs":`Upload ${name} label PDFs`;
     $("lc-scope").textContent=name;
@@ -14216,6 +14298,7 @@ function currentRoute(){
 }
 function route(){
   releaseRoute();
+  for(const a of document.querySelectorAll(".xpt a[aria-current]")) a.removeAttribute("aria-current");
   const h=currentRoute();
   if(location.hash.startsWith("#/")){
     try{ history.replaceState(null,"","/"+h+location.search); }catch(e){}
