@@ -9300,8 +9300,7 @@ function renderMeeshoShipping(){
       <p class="lede">Puts each product photo on a clean white square, compresses it and removes hidden photo data (camera, location). Good for fast catalog uploads and fewer image rejections. <b>It does not change your shipping charge</b>: that comes only from the packed weight and size above.</p>
       <div class="card">
         <div class="fields">
-          <div><label for="mi-q">Fine-tune compression: <span id="mi-qv">80</span>%</label><input id="mi-q" type="range" min="45" max="95" value="80"><p class="note" style="margin:4px 0 0">Lower = smaller file. All 4 versions below update.</p></div>
-          <div><label for="mi-fill">Product fills <span id="mi-fillv">94</span>% of the square</label><input id="mi-fill" type="range" min="60" max="100" value="94"></div>
+          <div><label for="mi-q">Fine-tune compression: <span id="mi-qv">80</span>%</label><input id="mi-q" type="range" min="45" max="95" value="80"><p class="note" style="margin:4px 0 0">We make the 4 best versions for you. Move the slider to recompute, then download the one you like.</p></div>
         </div>
         <label class="sa-drop" id="mi-drop" style="margin-top:14px">
           <div class="ico">🖼️</div>
@@ -9375,7 +9374,7 @@ function renderMeeshoShipping(){
   ];
   const imgs=[]; // {name, img, url, bytes, outs:{k:{url,size}}, sel, best}
   const kb=b=>b<1048576?Math.round(b/1024)+" KB":(b/1048576).toFixed(1)+" MB";
-  const vset=v=>{const q=+$("mi-q").value/100,f=+$("mi-fill").value/100;return {size:v.size,fill:Math.min(1,f+v.fd),q:Math.max(0.35,Math.min(0.95,q+v.qd))};};
+  const vset=v=>{const q=+$("mi-q").value/100,f=0.94;return {size:v.size,fill:Math.min(1,f+v.fd),q:Math.max(0.35,Math.min(0.95,q+v.qd))};};
   const make=(img,s)=>new Promise(res=>{
     const cv=document.createElement("canvas");cv.width=cv.height=s.size;
     const c=cv.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,s.size,s.size);
@@ -9440,8 +9439,8 @@ function renderMeeshoShipping(){
   drop.addEventListener("dragleave",()=>drop.classList.remove("over"));
   drop.addEventListener("drop",e=>{e.preventDefault();drop.classList.remove("over");add(e.dataTransfer.files);});
   let tm;
-  const re=()=>{$("mi-fillv").textContent=$("mi-fill").value;$("mi-qv").textContent=$("mi-q").value;clearTimeout(tm);tm=setTimeout(renderImgs,300);};
-  ["mi-fill","mi-q"].forEach(id=>$(id).addEventListener("input",re));
+  const re=()=>{$("mi-qv").textContent=$("mi-q").value;clearTimeout(tm);tm=setTimeout(renderImgs,300);};
+  $("mi-q").addEventListener("input",re);
 }
 
 /* ============================================================
