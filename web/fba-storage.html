@@ -1184,6 +1184,11 @@
   @media(hover:hover){.xpm-row a:hover{border-color:var(--ink);transform:translateY(-3px);box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}.xpm-row a:hover .go i{transform:translateX(4px)}}
   @media(max-width:600px){.xpm-row{grid-template-columns:1fr;gap:10px}.xpm-row a{flex-direction:row;align-items:center;gap:14px;padding:14px}
     .xpm-row a .lc-ico{margin:0;width:44px;height:44px}.xpm-row a .go{margin:0 0 0 auto;padding:0}.xpm-row a .go span{display:none}.xpm-row a .go i{font-size:20px}}
+  /* in-app browser notice (Label Cropper) */
+  .iab{display:flex;flex-direction:column;gap:6px;background:#FFF4E5;border:1.5px solid #F5B66A;border-radius:14px;padding:14px 16px;margin:0 0 16px;color:#5C3300}
+  .iab b{font-size:16px;color:var(--ink)}.iab span{font-size:14px}
+  .iab-b{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.iab-b .lp-btn{min-height:44px}
+  .iab-b .lp-btn:not(.sec){background:var(--or);color:var(--ink)}
   /* Label Cropper: breadcrumb with a tab per marketplace. */
   .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
   .crumbs ol{display:flex;flex-wrap:wrap;align-items:center;list-style:none;margin:0;padding:0;font-size:13.5px;color:var(--muted)}
@@ -2962,7 +2967,7 @@ function loadSupabaseJs(){
   if(window.supabase) return Promise.resolve();
   if(!supabaseJsPromise) supabaseJsPromise=new Promise((res,rej)=>{
     const s=document.createElement("script");
-    s.src=SUPABASE_JS_URL; s.onload=()=>res();
+    s.crossOrigin="anonymous"; s.src=SUPABASE_JS_URL; s.onload=()=>res();
     s.onerror=()=>{supabaseJsPromise=null;rej(new Error("load failed"));};
     document.head.appendChild(s);
   });
@@ -6104,7 +6109,7 @@ function loadHtml2Canvas(){
   if(window.html2canvas) return Promise.resolve();
   if(!h2cPromise) h2cPromise=new Promise((res,rej)=>{
     const s=document.createElement("script");
-    s.src=HTML2CANVAS_URL; s.onload=()=>res(); s.onerror=()=>{h2cPromise=null;rej(new Error("load failed"));};
+    s.crossOrigin="anonymous"; s.src=HTML2CANVAS_URL; s.onload=()=>res(); s.onerror=()=>{h2cPromise=null;rej(new Error("load failed"));};
     document.head.appendChild(s);
   });
   return h2cPromise;
@@ -9162,7 +9167,7 @@ function loadPdfLib(){
   if(window.PDFLib) return Promise.resolve();
   if(!pdfLibPromise) pdfLibPromise=new Promise((res,rej)=>{
     const s=document.createElement("script");
-    s.src=PDFLIB_URL; s.onload=()=>res(); s.onerror=()=>{pdfLibPromise=null;rej(new Error("load failed"));};
+    s.crossOrigin="anonymous"; s.src=PDFLIB_URL; s.onload=()=>res(); s.onerror=()=>{pdfLibPromise=null;rej(new Error("load failed"));};
     document.head.appendChild(s);
   });
   return pdfLibPromise;
@@ -9208,7 +9213,7 @@ function loadFontkit(){
   if(window.fontkit) return Promise.resolve();
   if(!fontkitPromise) fontkitPromise=new Promise((res,rej)=>{
     const s=document.createElement("script");
-    s.src=FONTKIT_URL; s.onload=()=>res(); s.onerror=()=>{fontkitPromise=null;rej(new Error("load failed"));};
+    s.crossOrigin="anonymous"; s.src=FONTKIT_URL; s.onload=()=>res(); s.onerror=()=>{fontkitPromise=null;rej(new Error("load failed"));};
     document.head.appendChild(s);
   });
   return fontkitPromise;
@@ -9246,7 +9251,7 @@ function loadPdfJs(){
   if(window.pdfjsLib) return Promise.resolve();
   if(!pdfJsPromise) pdfJsPromise=new Promise((res,rej)=>{
     const s=document.createElement("script");
-    s.src=PDFJS_URL;
+    s.crossOrigin="anonymous"; s.src=PDFJS_URL;
     s.onload=()=>{try{pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_WORKER_URL;}catch(e){}res();};
     s.onerror=()=>{pdfJsPromise=null;rej(new Error("load failed"));};
     document.head.appendChild(s);
@@ -9509,7 +9514,31 @@ function lcCrumbs(plat){
   const tab=p=>`<a href="/${LC_PLAT_URL[p]}" data-plat="${p}"${p===plat?' aria-current="page"':""}>${p==="auto"?all:`<span class="lc-ico ${p}" aria-hidden="true">${LC_MKT_SVG[p]}</span>`}${LC_PLAT_NAME[p]}</a>`;
   return `<nav class="crumbs" aria-label="Breadcrumb"><ol>${lcTrail(plat)}</ol><div class="ptabs">${["meesho","flipkart","amazon","auto"].map(tab).join("")}</div></nav>`;
 }
-function renderLabelCropper(page){ lcBody(page); }
+/* In-app browsers (Instagram, Facebook, other apps' built-in browsers)
+   often cannot save a PDF made on the page: the Download button does
+   nothing. Visitors from our Instagram posts land in one, so the cropper
+   tells them to open the page in Chrome / Safari first. */
+const IAB_NAME=(()=>{ const u=navigator.userAgent||"";
+  if(/Instagram/i.test(u)) return "Instagram";
+  if(/FBAN|FBAV|FB_IAB|FBIOS/i.test(u)) return "Facebook";
+  if(/Snapchat|Line\/|LinkedInApp|Twitter|WhatsApp/i.test(u)) return "this app";
+  if(/Android/.test(u)&&/; wv\)/.test(u)) return "this app";
+  return ""; })();
+function iabNotice(){
+  if(!IAB_NAME) return "";
+  const android=/Android/i.test(navigator.userAgent||"");
+  const url=location.href.split("#")[0];
+  const intent=`intent://${location.host}${location.pathname}${location.search}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(url)};end`;
+  return `<div class="iab" role="alert"><b>Open this page in ${android?"Chrome":"Safari"} to download your labels.</b>
+    <span>${esc(IAB_NAME==="this app"?"This app's":IAB_NAME+"'s")} built-in browser often can't save PDFs.${android?"":" Tap ••• at the top, then Open in browser."}</span>
+    <span class="iab-b">${android?`<a class="lp-btn" href="${intent}">Open in Chrome</a>`:""}<button type="button" class="lp-btn sec" id="iab-copy">Copy link</button></span></div>`;
+}
+function iabWire(){
+  const b=document.getElementById("iab-copy"); if(!b) return;
+  b.addEventListener("click",async()=>{ const url=location.href.split("#")[0];
+    try{ await navigator.clipboard.writeText(url); b.textContent="Link copied ✓"; }catch(e){ try{ window.prompt("Copy this link:",url); }catch(e2){} } });
+}
+function renderLabelCropper(page){ lcBody(page); iabWire(); }
 // A marketplace tab (header or breadcrumb) clicked with label files already
 // dropped switches the cropper's tab in place, so the batch is not thrown
 // away by a page change. With no files it is an ordinary link.
@@ -9572,6 +9601,7 @@ function lcBody(page){
   app.innerHTML=`
     <div class="wrap page">
       ${lcCrumbs(curPlat)}
+      ${iabNotice()}
       <div class="lc-h2row"><h1>${LP?LP.h1:"Label Cropper"}</h1>
         <div class="lc-odo" id="lc-odo" hidden aria-label="Labels cropped so far">
           <div class="lc-odo-digits" id="lc-odo-digits"></div>
@@ -14412,6 +14442,12 @@ const _errSeen=new Set(); let _errBudget=5;
 function reportClientError(message,source,line,col){
   try{
     message=String(message||"").slice(0,300); if(!message) return;
+    /* Not our code, nothing to fix: "Script error." is a browser hiding an
+       error from a script on another site (extension, in-app browser); "Java
+       object is gone" is thrown by Android in-app browsers (Instagram,
+       Facebook) when their own bridge closes. We never call postMessage. */
+    if(/^Script error\.?$/i.test(message.trim())&&!line) return;
+    if(/Java object is gone|Error invoking postMessage/i.test(message)) return;
     const key=message+"|"+(line||0);
     if(_errSeen.has(key)||_errBudget<=0) return;
     _errSeen.add(key); _errBudget--;
