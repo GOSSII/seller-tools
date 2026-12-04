@@ -52,7 +52,7 @@ const ROUTES = [
   'restock-planner',
   // free utilities
   'label-cropper', 'order-printer', 'fnsku-labels', 'gst-invoice', 'link-builder',
-  'keyword-combiner', 'listing-checker', 'payout-forecast',
+  'keyword-combiner', 'listing-checker', 'payout-forecast', 'meesho-shipping-calculator',
   // marketplace landing pages and fee guides (2026-11-29)
   'meesho-label-cropper', 'flipkart-label-cropper', 'amazon-label-cropper',
   'amazon-referral-fee', 'amazon-closing-fee',
@@ -200,7 +200,7 @@ const LLMS_GROUPS = [
     'target-price', 'restock-planner']],
   ['Free tools (no login, files never leave the browser)', ['label-cropper', 'order-printer',
     'fnsku-labels', 'gst-invoice', 'link-builder', 'keyword-combiner', 'listing-checker',
-    'payout-forecast', 'meesho-label-cropper', 'flipkart-label-cropper', 'amazon-label-cropper']],
+    'payout-forecast', 'meesho-shipping-calculator', 'meesho-label-cropper', 'flipkart-label-cropper', 'amazon-label-cropper']],
   ['Amazon fee guides', ['amazon-referral-fee', 'amazon-closing-fee']],
   ['Paid reports (Starter ₹199/month, Pro ₹499/month)', ['settlement-analyzer', 'gst-report',
     'sku-report', 'reconcile', 'trends', 'fee-bands', 'ads-optimizer', 'returns', 'storage',
