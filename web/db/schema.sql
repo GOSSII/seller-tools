@@ -352,3 +352,39 @@ create table if not exists public.amazon_connections (
 );
 alter table public.amazon_connections enable row level security;
 revoke all on public.amazon_connections from anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- cropper_daily (owner request 2026-12-04): how many sellers use the Label
+-- Cropper, for the admin panel only. Counts, never sellers: like visits_daily
+-- the browser remembers only the last day it was counted (localStorage) and
+-- sends 0/1 flags plus label numbers, never an id or anything from the PDF.
+--   sellers     browsers that cropped labels that day (each counted once a day)
+--   month_new   …first crop of the calendar month (sum = unique this month)
+--   first_ever  …first crop ever (sum = all-time sellers)
+--   pdfs        cropped PDFs made (a new set of files, not each settings change)
+--   labels      labels in those PDFs; amazon/flipkart/meesho/other split them
+-- RLS on, no policies; /api/counter writes and /api/admin reads with the
+-- service role. (idempotent — re-run this whole file)
+create table if not exists public.cropper_daily (
+  day         date primary key,
+  sellers     integer not null default 0,
+  month_new   integer not null default 0,
+  first_ever  integer not null default 0,
+  pdfs        integer not null default 0,
+  labels      bigint  not null default 0,
+  amazon      bigint  not null default 0,
+  flipkart    bigint  not null default 0,
+  meesho      bigint  not null default 0,
+  other       bigint  not null default 0
+);
+alter table public.cropper_daily enable row level security;
+create or replace function public.cropper_add(d date, s integer, m integer, f integer, p integer,
+  l bigint, a bigint, fk bigint, ms bigint, o bigint) returns void
+language sql security definer set search_path = public as
+$$ insert into cropper_daily as t (day, sellers, month_new, first_ever, pdfs, labels, amazon, flipkart, meesho, other)
+   values (d, s, m, f, p, l, a, fk, ms, o)
+   on conflict (day) do update set sellers = t.sellers + excluded.sellers, month_new = t.month_new + excluded.month_new,
+     first_ever = t.first_ever + excluded.first_ever, pdfs = t.pdfs + excluded.pdfs, labels = t.labels + excluded.labels,
+     amazon = t.amazon + excluded.amazon, flipkart = t.flipkart + excluded.flipkart,
+     meesho = t.meesho + excluded.meesho, other = t.other + excluded.other; $$;
+revoke all on function public.cropper_add(date, integer, integer, integer, integer, bigint, bigint, bigint, bigint, bigint) from public, anon, authenticated;
