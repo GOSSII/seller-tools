@@ -333,3 +333,22 @@ $$ insert into visits_daily as t (day, visitors, month_new, first_ever, sessions
      month_new = t.month_new + excluded.month_new, first_ever = t.first_ever + excluded.first_ever,
      sessions = t.sessions + excluded.sessions; $$;
 revoke all on function public.visit_add(date, integer, integer, integer, integer) from public, anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- amazon_connections: "Connect Amazon" (SP-API Phase 1, settlement reports).
+-- One row per user who approved us in Seller Central. Only the LWA refresh
+-- token is kept, AES-256-GCM encrypted by /api/amazon with SPAPI_TOKEN_KEY
+-- (never in the database). Reports themselves are never stored.
+-- RLS on with NO policies: browsers cannot read even their own row; only the
+-- service role inside /api/amazon can. Deleting the user deletes the row.
+-- (idempotent — re-run this whole file)
+-- ---------------------------------------------------------------------------
+create table if not exists public.amazon_connections (
+  user_id             uuid primary key references auth.users(id) on delete cascade,
+  selling_partner_id  text        not null default '',
+  refresh_token_enc   text        not null,
+  connected_at        timestamptz not null default now(),
+  last_used_at        timestamptz
+);
+alter table public.amazon_connections enable row level security;
+revoke all on public.amazon_connections from anon, authenticated;

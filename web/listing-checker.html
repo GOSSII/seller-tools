@@ -1184,6 +1184,22 @@
   @media(hover:hover){.xpm-row a:hover{border-color:var(--ink);transform:translateY(-3px);box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}.xpm-row a:hover .go i{transform:translateX(4px)}}
   @media(max-width:600px){.xpm-row{grid-template-columns:1fr;gap:10px}.xpm-row a{flex-direction:row;align-items:center;gap:14px;padding:14px}
     .xpm-row a .lc-ico{margin:0;width:44px;height:44px}.xpm-row a .go{margin:0 0 0 auto;padding:0}.xpm-row a .go span{display:none}.xpm-row a .go i{font-size:20px}}
+  /* Connect Amazon card (SP-API) above the settlement upload box */
+  .amz{border:1.5px solid var(--line);border-radius:16px;background:#fff;padding:14px 16px;margin:0 0 14px}
+  .amz-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .amz-row .lc-ico{width:40px;height:40px;flex:none}
+  .amz-t{flex:1;min-width:220px;display:flex;flex-direction:column;gap:3px}
+  .amz-t b{font-size:16px}.amz-t b small{font:600 12px/1 var(--fm);color:var(--muted);margin-left:6px}
+  .amz-t span{font-size:13.5px;color:var(--muted)}
+  .amz .amz-go{background:var(--or);color:var(--ink);border:0;border-radius:999px;font-weight:800;min-height:44px;padding:0 20px}
+  .amz-off,.amz-more{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px}
+  .amz-list{display:flex;flex-direction:column;margin-top:10px}
+  .amz-list:empty{display:none}
+  .amz-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-weight:600;font-size:14.5px}
+  .amz-item .amz-b{min-height:38px;padding:0 16px;font-size:14px}
+  .amz-all{align-self:flex-start;margin-top:10px}
+  .amz-note{font-size:13.5px;border-radius:10px;padding:8px 12px;margin-bottom:10px}
+  .amz-note.ok{background:var(--green-soft);color:#14794a}.amz-note.warn{background:#FFF4E5;color:#8A4B00}
   /* in-app browser notice (Label Cropper) */
   .iab{display:flex;flex-direction:column;gap:6px;background:#FFF4E5;border:1.5px solid #F5B66A;border-radius:14px;padding:14px 16px;margin:0 0 16px;color:#5C3300}
   .iab b{font-size:16px;color:var(--ink)}.iab span{font-size:14px}
@@ -5713,6 +5729,7 @@ function saAnalyzerBody(){
       <h1>Amazon Settlement Analyzer</h1>
       <p class="lede">Drop the settlement report you exported from Seller Central (Payments → All Statements → download the flat-file V2). It's parsed right here in your browser and broken down into every fee, tax and deduction.</p>
       ${helpHtml("settlement-analyzer")}
+      ${amzSlot("sa")}
       <label class="sa-drop" id="sa-drop">
         <div class="ico">🧾</div>
         <h3>Drop your settlement file here</h3>
@@ -5732,6 +5749,97 @@ function saAnalyzerBody(){
 
 /* The old "private preview" password screen and the "2023" owner bypass are
    both gone — a paid plan from /api/entitlement is the only unlock. */
+
+/* ---- Connect Amazon (SP-API Phase 1) -------------------------------------
+   A card above the upload box of the tools that read settlement reports.
+   It shows only when the server has SP-API keys (/api/amazon?a=status says
+   enabled) and the visitor is signed in. Connected sellers pick a settlement
+   period and it is handed to the tool's own file reader, exactly as if they
+   had dropped the downloaded file. Reports pass through our server from
+   Amazon and are never stored. */
+const AMZ_TOOLS={
+  sa:{fn:f=>saRead(f[0])},gst:{fn:f=>gstRead(f[0])},sku:{fn:f=>skuRead(f[0])},
+  rec:{fn:f=>recAddFiles(f),multi:1},fb:{fn:f=>fbAddFiles(f),multi:1},tr:{fn:f=>trAddFiles(f),multi:1},
+};
+const AMZ_MSG={connected:["ok","Amazon is connected. Pick a settlement period below."],
+  denied:["warn","You cancelled on Amazon, so nothing was connected."],
+  expired:["warn","That link expired or was opened in another browser. Please press Connect Amazon again."],
+  failed:["warn","Amazon did not finish the connection. Please try again."]};
+let amzNote=null;
+try{ const q=new URLSearchParams(location.search).get("amazon");
+  if(q&&AMZ_MSG[q]){ amzNote=AMZ_MSG[q]; history.replaceState(null,"",location.pathname); } }catch(e){}
+async function amzApi(a,opt={}){
+  const t=await accessToken(); if(!t) return {status:401};
+  const r=await fetch("/api/amazon?a="+a+(opt.q||""),{method:opt.method||"GET",headers:{Authorization:"Bearer "+t}});
+  if(opt.text) return {status:r.status,text:r.ok?await r.text():""};
+  let j={}; try{ j=await r.json(); }catch(e){}
+  return {status:r.status,j};
+}
+function amzSlot(key){ setTimeout(()=>amzMount(key),0); return `<div class="amz" id="amz-${key}" hidden></div>`; }
+const amzDay=s=>{ try{ return new Date(s).toLocaleDateString("en-IN",{day:"numeric",month:"short",timeZone:"Asia/Kolkata"}); }catch(e){ return ""; } };
+const amzYear=s=>{ try{ return new Date(s).toLocaleDateString("en-IN",{year:"numeric",timeZone:"Asia/Kolkata"}); }catch(e){ return ""; } };
+const amzPeriod=r=>r.start&&r.end?`${amzDay(r.start)} – ${amzDay(r.end)} ${amzYear(r.end)}`:(r.end?amzDay(r.end)+" "+amzYear(r.end):"Settlement");
+async function amzMount(key){
+  const el=document.getElementById("amz-"+key); if(!el||!sessionUser()) return;
+  const st=await amzApi("status");
+  if(!document.body.contains(el)||st.status!==200||!st.j.enabled) return;
+  el.hidden=false;
+  const tool=AMZ_TOOLS[key];
+  const ico=`<span class="lc-ico amazon" aria-hidden="true">${LC_MKT_SVG.amazon}</span>`;
+  const note=amzNote?`<div class="amz-note ${amzNote[0]}">${esc(amzNote[1])}</div>`:""; amzNote=null;
+  if(!st.j.connected){
+    el.innerHTML=`${note}<div class="amz-row">${ico}<div class="amz-t"><b>Skip the download: connect Amazon</b>
+      <span>Your settlement reports load here by themselves. Finance data only, no customer names or addresses. Fetched from Amazon, never stored.</span></div>
+      <button type="button" class="lp-btn amz-go" id="amz-go-${key}">Connect Amazon</button></div>`;
+    document.getElementById("amz-go-"+key).addEventListener("click",async e=>{
+      const b=e.currentTarget; b.disabled=true; b.textContent="Opening Amazon…";
+      const r=await amzApi("connect",{method:"POST"});
+      if(r.status===200&&r.j.url){ location.href=r.j.url; return; }
+      b.disabled=false; b.textContent="Connect Amazon";
+      el.querySelector(".amz-t span").textContent=r.status===402?"Connect Amazon is part of the Starter and Pro plans.":"Could not reach Amazon just now. Please try again.";
+    });
+    return;
+  }
+  el.innerHTML=`${note}<div class="amz-row">${ico}<div class="amz-t"><b>Amazon connected <small>${esc(st.j.seller||"")}</small></b>
+      <span id="amz-s-${key}">Loading your settlement reports…</span></div>
+      <button type="button" class="amz-off" id="amz-off-${key}">Disconnect</button></div><div class="amz-list" id="amz-l-${key}"></div>`;
+  document.getElementById("amz-off-"+key).addEventListener("click",async()=>{
+    await amzApi("disconnect",{method:"POST"});
+    const l=document.getElementById("amz-l-"+key); if(l) l.innerHTML="";
+    const s=document.getElementById("amz-s-"+key);
+    if(s) s.innerHTML="Disconnected. To remove us on Amazon's side too: Seller Central → Apps &amp; Services → Manage Your Apps.";
+    setTimeout(()=>amzMount(key),2500);
+  });
+  const L=await amzApi("settlements"); if(!document.body.contains(el)) return;
+  const s=document.getElementById("amz-s-"+key), list=document.getElementById("amz-l-"+key);
+  if(L.status===409){ amzNote=["warn","Amazon's approval has ended (it lasts a year, or it was removed in Seller Central). Please connect again."]; return amzMount(key); }
+  if(L.status!==200){ s.textContent=L.status===429?"Amazon is busy. Please try again in a minute.":"Could not load reports from Amazon just now. You can still drop the file below."; return; }
+  const reps=L.j.reports||[];
+  if(!reps.length){ s.textContent="No settlement reports from the last 90 days yet. Older ones: download from Payments → All Statements and drop them below."; return; }
+  s.textContent=tool.multi?`${reps.length} settlement report${reps.length>1?"s":""} from the last 90 days. Add one, or all of them.`:"Settlement reports from the last 90 days. Pick one to analyse.";
+  let more=false;
+  const load=async(rs,btn)=>{
+    const old=btn.textContent; btn.disabled=true; btn.textContent="Loading…";
+    const files=[];
+    for(const r of rs){
+      const d=await amzApi("report",{q:"&id="+encodeURIComponent(r.id),text:1});
+      if(d.status!==200||!d.text){ btn.disabled=false; btn.textContent=old; s.textContent="Amazon did not send that report. Please try again."; return; }
+      files.push(new File([d.text],`Amazon settlement ${amzPeriod(r)}.txt`,{type:"text/plain"}));
+    }
+    btn.textContent=tool.multi?"Added ✓":"Loaded ✓"; setTimeout(()=>{btn.disabled=false;btn.textContent=old;},1800);
+    tool.fn(files);
+  };
+  const draw=()=>{
+    const shown=more?reps:reps.slice(0,6);
+    list.innerHTML=shown.map((r,i)=>`<div class="amz-item"><span>${esc(amzPeriod(r))}</span><button type="button" class="lp-btn sec amz-b" data-i="${i}">${tool.multi?"Add":"Analyse"}</button></div>`).join("")
+      +(reps.length>6&&!more?`<button type="button" class="amz-more">Show all ${reps.length}</button>`:"")
+      +(tool.multi&&reps.length>1?`<button type="button" class="lp-btn amz-all">Add all ${reps.length}</button>`:"");
+    list.querySelectorAll(".amz-item button").forEach(b=>b.addEventListener("click",()=>load([reps[+b.dataset.i]],b)));
+    const m=list.querySelector(".amz-more"); if(m) m.addEventListener("click",()=>{more=true;draw();});
+    const all=list.querySelector(".amz-all"); if(all) all.addEventListener("click",()=>load(reps,all));
+  };
+  draw();
+}
 
 function saRead(file){
   const rd=new FileReader();
@@ -6479,6 +6587,7 @@ function gstReportBody(){
       <h1>GST &amp; TCS Report</h1>
       <p class="lede">Drop a settlement report and get the tax numbers you need at filing time: TCS withheld by Amazon (to claim in GSTR-2A/8A), TDS under Section 194-O (visible in Form 26AS), GST charged on Amazon's fees (claimable as input tax credit), and the output GST Amazon collected on your sales.</p>
       ${helpHtml("gst-report")}
+      ${amzSlot("gst")}
       <label class="sa-drop" id="gst-drop">
         <div class="ico">🧾</div>
         <h3>Drop your settlement file here</h3>
@@ -6655,6 +6764,7 @@ function skuReportBody(){
       <h1>SKU Profitability Report</h1>
       <p class="lede">Drop a settlement report and see your business per product: each SKU's sales, refunds, the Amazon fees attributable to it, and its settlement contribution — before product cost.</p>
       ${helpHtml("sku-report")}
+      ${amzSlot("sku")}
       <label class="sa-drop" id="sku-drop">
         <div class="ico">📊</div>
         <h3>Drop your settlement file here</h3>
@@ -7705,6 +7815,7 @@ function recBody(){
       <h1>Reconciliation &amp; SAFE-T Finder</h1>
       <p class="lede">Upload your settlement reports — and the matching MTR if you have it — to check for fee discrepancies, seller-fulfilled refunds that may need SAFE-T review, and payments that may need reconciliation. Confirmed discrepancies are kept separate from cases that need more evidence.</p>
       ${helpHtml("reconcile")}
+      ${amzSlot("rec")}
       <label class="sa-drop" id="rec-drop">
         <div class="ico">🕵️</div>
         <h3>Drop settlement + MTR files here</h3>
@@ -8239,6 +8350,7 @@ function fbBody(){
       <h1>Fee Band Optimizer</h1>
       <p class="lede">Amazon's referral fee steps at fixed prices and its weight handling steps at fixed weights. Drop your settlement files and this finds the SKUs sitting just the wrong side of a step — what the step costs you, what moving under it gives up, and whether the trade is worth making.</p>
       ${helpHtml("fee-bands")}
+      ${amzSlot("fb")}
       <label class="sa-drop" id="fb-drop">
         <div class="ico">🪜</div>
         <h3>Drop your settlement file(s) here</h3>
@@ -8747,6 +8859,7 @@ function trendsBody(){
       <h1>Multi-Month Trends</h1>
       <p class="lede">Drop every settlement file you have — they're combined into month-by-month charts of sales, fees, refund rate and net payout, overall and per SKU. The more statements, the better the picture.</p>
       ${helpHtml("trends")}
+      ${amzSlot("tr")}
       <label class="sa-drop" id="tr-drop">
         <div class="ico">📈</div>
         <h3>Drop your settlement files here</h3>
