@@ -17,13 +17,22 @@ Source of the form steps: developer-docs.amazon/sp-api/docs/register-as-a-public
 ## 2. Data access
 - Choose: **Public Developer** ("I build and offer publicly available applications that are used by other sellers").
 
-## 3. Roles
-- Tick **Finance and Accounting** only.
-- Do not tick any restricted role (Tax Remittance, Direct-to-Consumer Shipping, etc.). They need buyer data and a much longer review. They can be added later (Phase 2+).
+## 3. Roles (tick these 7; none of them is restricted)
+- **Finance and Accounting**: settlement reports (Phase 1, built)
+- **Amazon Fulfillment**: FBA returns, inventory ledger, reimbursements, stranded stock, storage fees
+- **Inventory and Order Tracking**: orders and the All Orders report, without buyer name or address (RTO Radar, StockBook sync)
+- **Pricing**: exact Amazon fee per ASIN (Product Fees API) and competitor prices, for the free calculators
+- **Product Listing**: the seller's own listings (Listing Checker)
+- **Brand Analytics**: sales and traffic stats, search terms (only for sellers with Brand Registry)
+- **Selling Partner Insights**: account and performance information
 
-## 4. Use case (paste, 460 characters)
+Do NOT tick for now: **Tax Remittance** (GST MTR reports) and **Direct-to-Consumer Shipping** (buyer addresses, labels straight from Amazon). Both are restricted and bring a 3-stage review with a security audit. Add them later, once the first approval is in.
 
-Seller Tools India (sellertoolsindia.com) gives Indian Amazon sellers reports on their own payouts: fees per order, refunds, SKU profit, reconciliation and trends. Today sellers download the settlement flat file and drop it in the browser. With SP-API we list the seller's settlement reports (getReports) and fetch the one they pick (getReportDocument), passing it straight to their browser. We store only an encrypted refresh token: no report data and no PII.
+Amazon **Ads** data is not in SP-API. It needs a separate sign-up for the Amazon Ads API (advertising.amazon.com). That's a later step.
+
+## 4. Use case (paste, 447 characters)
+
+Seller Tools India (sellertoolsindia.com) gives Indian Amazon sellers reports on their own business. For a seller who connects, we read: settlement and FBA reports (fees, refunds, returns, storage, reimbursements), orders and inventory without buyer details, fee and price estimates, listings, and sales and traffic stats. Reports go straight to the seller's browser and are not stored. We keep only an encrypted token and never request buyer PII.
 
 ## 5. Security controls (short answers; each under 500 characters)
 
@@ -39,7 +48,7 @@ The portal's exact questions are not published, so match each question to the ne
 
 **Data retention and deletion.** We store only the seller's Selling Partner ID and the encrypted refresh token. Report contents are never stored: they are passed from Amazon straight to the seller's browser. Pressing Disconnect, or deleting the account, deletes the token at once. Tokens Amazon revokes are deleted on the next use.
 
-**PII.** We do not request or store buyer PII. The settlement report holds order IDs, SKUs and amounts, not buyer names or addresses.
+**PII.** We do not request or store buyer PII, and we ask for no restricted role. The reports we read hold order IDs, SKUs, quantities and amounts, not buyer names or addresses.
 
 **Logging and monitoring.** Vercel keeps request logs for the API functions. Our own code reports errors to an internal log, kept for 30 days. Tokens and report contents are never written to logs.
 
