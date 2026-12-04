@@ -353,6 +353,22 @@
   textarea.kwta:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,90,240,.12)}
   textarea.kwout{background:#f7f9fc;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;min-height:160px}
   .kwgrid{display:grid;grid-template-columns:1fr;gap:12px}
+  .ms-rates{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+  .ms-rates summary{cursor:pointer;font-weight:700;font-size:14px}
+  .ms-rt{width:100%;border-collapse:collapse;margin:10px 0}
+  .ms-rt th{font-size:12px;text-align:left;color:var(--muted);padding:4px 6px}
+  .ms-rt td{padding:3px 6px}
+  .ms-rtb{display:flex;gap:8px;flex-wrap:wrap}
+  .ms-tip ul{margin:8px 0 0 18px}.ms-tip li{margin:4px 0}
+  .ms-h2{margin:34px 0 6px}
+  #ms-out,#mi-out{margin-top:16px}
+  #ms-out .gnote{font-size:12.5px;color:var(--muted);line-height:1.55}
+  #mi-drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .mi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+  .mi-item{border:1px solid var(--line);border-radius:12px;padding:8px;background:#fff;display:flex;flex-direction:column;gap:6px}
+  .mi-item img{width:100%;aspect-ratio:1;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .mi-meta{font-size:12px;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+  .mi-item .fbtn{text-align:center;text-decoration:none}
   @media(min-width:800px){.kwgrid{grid-template-columns:1fr 1fr 1fr}}
   .optrow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 
@@ -2478,6 +2494,8 @@ const HELP={
     steps:["Enter current stock, daily sales, supplier lead time and a safety buffer (FBA: add Amazon inbound/check-in time to lead time).","Read days of cover, projected stockout date, the order-by date and suggested order quantity."]},
   "link-builder":{input:`Your ASIN is in <b>Inventory → Manage Inventory</b>, or in any product URL right after <code>/dp/</code>.`,
     steps:["Enter the ASIN, target keyword and cart quantity.","Copy the link you need: search, 2-step, canonical, or add-to-cart.","Open a link in your browser to test it before putting ad spend behind it."]},
+  "meesho-shipping-calculator":{tag:"Input — your packed parcel and your Meesho rates",input:`Weigh one <b>packed</b> order (product + bag or box + label) and measure the outside of the parcel in cm. Your shipping charge per slab is in the <b>Meesho Supplier Panel</b>: it is shown when you add or edit a catalog.`,
+    steps:["Enter the packed weight in grams and the parcel's length, breadth and height in cm.","Open \"Your slab rates\" and type your own forward and RTO charges per slab (saved in this browser).","Read the tip: the exact grams or centimetres to cut to reach the next cheaper slab, and the money saved per month.","Optional: drop your product photos in the resizer to get clean white-background squares for the catalog."]},
   "keyword-combiner":{input:`Best source words: <b>Advertising console → Sponsored ads reports → Search term report</b> — the words customers actually type.`,
     steps:["Paste word lists into A, B and (optionally) C — one term per line.","Pick broad / \"phrase\" / [exact] wrapping; enable reversed A↔B if word order matters.","Copy all combinations into your PPC campaign."]},
   "label-cropper":{tag:"Input — the label PDF from your seller panel",input:`<b>Amazon:</b> <b>Orders → Manage Orders</b> → tick your unshipped Easy Ship orders → <b>Print label &amp; invoice</b>.<br><b>Flipkart / Shopsy:</b> Seller Hub → <b>Orders</b> → select the orders → download the <b>label</b> PDF (label and invoice on one A4 page).<br><b>Meesho:</b> Supplier Panel → <b>Orders → Ready to Ship</b> → select the orders → <b>Label</b> (the <i>Sub_Order_Labels</i> PDF).<br>Drop the files here — several at once, from different marketplaces, is fine.`,
@@ -4795,7 +4813,8 @@ const HOME_FREE=[
  ["coupon-roi","tag","Coupon ROI Calculator","Does a coupon pay off?","ads"],
  ["link-builder","link","Amazon Link Builder","Review, cart and search links","list"],
  ["keyword-combiner","key","Keyword Combiner","Mix word lists into keywords","list"],
- ["listing-checker","check","Listing Quality Checker","Check title and bullets","list"]
+ ["listing-checker","check","Listing Quality Checker","Check title and bullets","list"],
+ ["meesho-shipping-calculator","box","Meesho Shipping Charge Calculator","Drop to a cheaper weight slab + photo resizer","ship"]
 ];
 const HOME_GUIDES=[["meesho-label-cropper","Meesho label 4×6"],["flipkart-label-cropper","Flipkart label cutter"],["amazon-label-cropper","Amazon label 4×6"],
  ["amazon-referral-fee","Amazon referral fee by category"],["amazon-closing-fee","Amazon closing fee"],["break-even-acos","What ACOS can I afford?"],["target-price","What price should I sell at?"]];
@@ -9237,6 +9256,176 @@ flask</textarea></div>
   document.getElementById("kw-rev").addEventListener("click",e=>{rev=!rev;e.target.classList.toggle("on",rev);update();});
   wireCopyButtons(app);
   update();
+}
+
+/* ============================================================
+   MEESHO SHIPPING CHARGE CALCULATOR
+   1) Chargeable weight = the higher of dead weight and L×B×H ÷ divisor;
+      shows the slab, and the exact weight / box size for the next
+      cheaper slab. Slab rates are editable (saved in this browser).
+   2) Catalog photo resizer: product centred on a white square, JPEG,
+      metadata dropped by the canvas re-encode. Many photos at once.
+   Nothing leaves the browser.
+   ============================================================ */
+const MSC_SLABS_DEF=[[0.5,70,85],[1,85,100],[1.5,100,120],[2,115,135],[3,145,170],[5,200,235]];
+function mscSlabs(){
+  try{const s=JSON.parse(localStorage.getItem("msc_slabs")||"null");
+    if(Array.isArray(s)&&s.length&&s.every(r=>r.length===3&&r.every(n=>typeof n==="number"&&n>=0))) return s.slice().sort((a,b)=>a[0]-b[0]);}catch(e){}
+  return MSC_SLABS_DEF.map(r=>r.slice());
+}
+function renderMeeshoShipping(){
+  document.title="Meesho Shipping Charge Calculator (Weight Slab + Photo Resizer) — Seller Tools India";
+  const md=document.querySelector('meta[name="description"]');
+  if(md) md.setAttribute("content","Free Meesho shipping charge calculator: chargeable weight (dead vs volumetric), your slab, and the exact weight or box size that drops you to a cheaper slab. Plus a catalog photo resizer, in your browser.");
+  backBtn.hidden=false;
+  let slabs=mscSlabs();
+  app.innerHTML=`
+    <div class="wrap page">
+      <h1>Meesho Shipping Charge Calculator</h1>
+      <p class="lede">Meesho charges shipping on the <b>higher</b> of the real weight and the box-size weight. Enter your packed parcel and see your slab, what you pay per order, and exactly how much lighter or smaller it must be to drop to a cheaper slab.</p>
+      ${helpHtml("meesho-shipping-calculator")}
+      <div class="card">
+        <div class="fields">
+          <div><label for="ms-w">Packed weight (grams)</label><input id="ms-w" inputmode="decimal" value="450"></div>
+          <div><label for="ms-div">Volumetric divisor</label><select id="ms-div"><option value="5000" selected>5000 (most common)</option><option value="4000">4000</option></select></div>
+          <div><label for="ms-l">Length (cm)</label><input id="ms-l" inputmode="decimal" value="30"></div>
+          <div><label for="ms-b">Breadth (cm)</label><input id="ms-b" inputmode="decimal" value="25"></div>
+          <div><label for="ms-h">Height (cm)</label><input id="ms-h" inputmode="decimal" value="8"></div>
+          <div><label for="ms-n">Orders per month</label><input id="ms-n" inputmode="numeric" value="300"></div>
+        </div>
+        <details class="ms-rates"><summary>Your slab rates (₹ per order) — edit to match your Supplier Panel</summary>
+          <table class="ms-rt"><thead><tr><th>Up to (kg)</th><th>Forward ₹</th><th>RTO ₹</th></tr></thead><tbody id="ms-rt"></tbody></table>
+          <div class="ms-rtb"><button class="fbtn" id="ms-add" type="button">+ Add slab</button><button class="fbtn" id="ms-reset" type="button">Reset to sample rates</button></div>
+          <p class="note">The rates filled in are <b>samples</b>, not Meesho's official card. Meesho's fee changes with zone and pincode; copy yours from the Supplier Panel (the shipping charge shown when you add a catalog). Your rates are saved in this browser only.</p>
+        </details>
+      </div>
+      <div id="ms-out"></div>
+
+      <h2 class="ms-h2">Catalog photo resizer</h2>
+      <p class="lede">Puts each product photo on a clean white square, compresses it and removes hidden photo data (camera, location). Good for fast catalog uploads and fewer image rejections. <b>It does not change your shipping charge</b>: that comes only from the packed weight and size above.</p>
+      <div class="card">
+        <div class="fields">
+          <div><label for="mi-size">Size</label><select id="mi-size"><option value="1024" selected>1024 × 1024 px</option><option value="1000">1000 × 1000 px</option><option value="800">800 × 800 px</option><option value="1500">1500 × 1500 px</option></select></div>
+          <div><label for="mi-fill">Product fills <span id="mi-fillv">94</span>% of the square</label><input id="mi-fill" type="range" min="60" max="100" value="94"></div>
+          <div><label for="mi-q">JPEG quality <span id="mi-qv">82</span>%</label><input id="mi-q" type="range" min="40" max="95" value="82"></div>
+          <div><label>Quick presets</label><div class="optrow" style="margin:0">
+            <button class="fbtn" type="button" data-p="1024,94,82">Standard</button><button class="fbtn" type="button" data-p="1024,94,62">Lite</button><button class="fbtn" type="button" data-p="800,95,58">Smallest</button><button class="fbtn" type="button" data-p="1000,98,75">Tight</button></div></div>
+        </div>
+        <label class="sa-drop" id="mi-drop" style="margin-top:14px">
+          <div class="ico">🖼️</div>
+          <h3>Drop product photos here</h3>
+          <p>or click to choose — JPG, PNG or WEBP, many at once</p>
+          <input type="file" id="mi-file" accept="image/jpeg,image/png,image/webp" multiple>
+        </label>
+        <div class="sa-priv">🔒 Your photos never leave your device. Everything happens on this page.</div>
+      </div>
+      <div id="mi-out"></div>
+    </div>`;
+  const $=id=>document.getElementById(id);
+  const num=id=>Math.max(0,parseFloat(String($(id).value).replace(/[^\d.]/g,""))||0);
+  const kg=x=>(Math.round(x*1000)/1000).toLocaleString("en-IN",{maximumFractionDigits:3})+" kg";
+  const cm=x=>(Math.floor(x*10)/10).toLocaleString("en-IN",{maximumFractionDigits:1})+" cm";
+  const drawRates=()=>{
+    $("ms-rt").innerHTML=slabs.map((r,i)=>`<tr><td><input data-i="${i}" data-k="0" inputmode="decimal" value="${r[0]}"></td><td><input data-i="${i}" data-k="1" inputmode="decimal" value="${r[1]}"></td><td><input data-i="${i}" data-k="2" inputmode="decimal" value="${r[2]}"></td></tr>`).join("");
+  };
+  const save=()=>{try{localStorage.setItem("msc_slabs",JSON.stringify(slabs));}catch(e){}};
+  const update=()=>{
+    const w=num("ms-w")/1000,L=num("ms-l"),B=num("ms-b"),H=num("ms-h"),div=+$("ms-div").value,n=num("ms-n");
+    const vol=L*B*H/div, ch=Math.max(w,vol);
+    const ss=slabs.filter(r=>r[0]>0).slice().sort((a,b)=>a[0]-b[0]);
+    const out=$("ms-out");
+    if(!ss.length){out.innerHTML=`<div class="banner info" style="margin-top:16px">Add at least one slab rate.</div>`;return;}
+    if(!w&&!vol){out.innerHTML=`<div class="banner info" style="margin-top:16px">Enter the packed weight and box size.</div>`;return;}
+    const idx=ss.findIndex(r=>ch<=r[0]+1e-9);
+    const cur=idx<0?null:ss[idx];
+    const which=vol>w?"box-size weight":"real weight";
+    let html=`<div class="stats">
+      <div class="stat"><div class="k">Real weight</div><div class="v">${kg(w)}</div></div>
+      <div class="stat"><div class="k">Box-size weight</div><div class="v">${kg(vol)}</div><div class="sk">${L}×${B}×${H} ÷ ${div}</div></div>
+      <div class="stat blue"><div class="k">Charged on</div><div class="v">${kg(ch)}</div><div class="sk">the ${which} is higher</div></div>
+      <div class="stat"><div class="k">Your slab</div><div class="v">${cur?"≤ "+kg(cur[0]):"above "+kg(ss[ss.length-1][0])}</div><div class="sk">${cur?"Forward "+inr0(cur[1])+" · RTO "+inr0(cur[2]):"add a higher slab in your rates"}</div></div></div>`;
+    if(cur&&idx>0){
+      const t=ss[idx-1], lim=t[0], save1=cur[1]-t[1], saveR=cur[2]-t[2];
+      const steps=[];
+      if(w>lim) steps.push(`Cut the packed weight to <b>${Math.floor(lim*1000).toLocaleString("en-IN")} g or less</b> (now ${Math.round(w*1000).toLocaleString("en-IN")} g, so ${Math.ceil((w-lim)*1000).toLocaleString("en-IN")} g lighter): a lighter mailer, less tape and filler.`);
+      if(vol>lim){
+        const maxV=lim*div;
+        const opts=[];
+        if(L*B>0) opts.push(`keep ${L}×${B} cm and bring the height down to <b>${cm(maxV/(L*B))}</b>`);
+        if(B*H>0) opts.push(`or keep ${B}×${H} cm and shorten the length to <b>${cm(maxV/(B*H))}</b>`);
+        steps.push(`Make the box <b>${Math.floor(maxV).toLocaleString("en-IN")} cm³ or less</b> (now ${Math.round(L*B*H).toLocaleString("en-IN")} cm³): ${opts.join(", ")}. Fold flat and use a tighter poly bag instead of a box.`);
+      }
+      html+=`<div class="banner good ms-tip"><b>Drop to the ≤ ${kg(lim)} slab and save ${inr0(save1)} per order${saveR>0?` (${inr0(saveR)} per RTO)`:""}${n?`, about ${inr0(save1*n)} a month at ${n.toLocaleString("en-IN")} orders`:""}.</b><ul>${steps.map(s=>`<li>${s}</li>`).join("")}</ul></div>`;
+    } else if(cur){
+      html+=`<div class="banner good ms-tip"><b>You are already in the lowest slab.</b> Shipping can't go lower by packing; keep the parcel at or under ${kg(cur[0])} and ${Math.floor(cur[0]*div).toLocaleString("en-IN")} cm³.</div>`;
+    }
+    if(cur&&ch<cur[0]){
+      const head=cur[0]-ch;
+      if(head<0.05) html+=`<div class="banner warn" style="margin-top:10px">Careful: you are only ${Math.round(head*1000)} g under the ${kg(cur[0])} limit. A heavier mailer or a slightly bigger box would push you into the next slab.</div>`;
+    }
+    html+=`<p class="gnote">Rates are the ones in "Your slab rates" above. Meesho's own fee for your pincode zone is final; check it in the Supplier Panel. Crop your Meesho labels free with the <a href="/meesho-label-cropper">Meesho label cropper</a>.</p>`;
+    out.innerHTML=html;
+  };
+  drawRates();
+  ["ms-w","ms-l","ms-b","ms-h","ms-n"].forEach(id=>$(id).addEventListener("input",update));
+  $("ms-div").addEventListener("change",update);
+  $("ms-rt").addEventListener("input",e=>{const t=e.target;if(!t.dataset.i) return;slabs[+t.dataset.i][+t.dataset.k]=Math.max(0,parseFloat(t.value)||0);save();update();});
+  $("ms-add").addEventListener("click",()=>{const l=slabs[slabs.length-1]||[0,0,0];slabs.push([+(l[0]+1).toFixed(2),l[1]+30,l[2]+35]);save();drawRates();update();});
+  $("ms-reset").addEventListener("click",()=>{slabs=MSC_SLABS_DEF.map(r=>r.slice());try{localStorage.removeItem("msc_slabs");}catch(e){}drawRates();update();});
+  update();
+
+  /* ---- photo resizer ---- */
+  const imgs=[]; // {name, img, url}
+  const kb=b=>b<1048576?Math.round(b/1024)+" KB":(b/1048576).toFixed(1)+" MB";
+  const setting=()=>({size:+$("mi-size").value,fill:+$("mi-fill").value/100,q:+$("mi-q").value/100});
+  const make=(img,s)=>new Promise(res=>{
+    const cv=document.createElement("canvas");cv.width=cv.height=s.size;
+    const c=cv.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,s.size,s.size);
+    const r=Math.min(s.size/img.naturalWidth,s.size/img.naturalHeight)*s.fill;
+    const w=img.naturalWidth*r,h=img.naturalHeight*r;
+    c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";
+    c.drawImage(img,(s.size-w)/2,(s.size-h)/2,w,h);
+    cv.toBlob(b=>res(b),"image/jpeg",s.q);
+  });
+  let gen=0;
+  const renderImgs=async()=>{
+    const out=$("mi-out");
+    if(!imgs.length){out.innerHTML="";return;}
+    const my=++gen, s=setting();
+    out.innerHTML=`<div class="panel"><div class="uh" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap"><h4 style="margin:0">${imgs.length} photo${imgs.length>1?"s":""} · ${s.size}×${s.size} · quality ${Math.round(s.q*100)}%</h4><span><button class="copybtn" id="mi-all" type="button">Download all</button> <button class="fbtn" id="mi-clear" type="button">Clear</button></span></div><div class="mi-grid" id="mi-grid"></div></div>`;
+    $("mi-clear").addEventListener("click",()=>{imgs.forEach(x=>{URL.revokeObjectURL(x.url);x.out&&URL.revokeObjectURL(x.out);});imgs.length=0;renderImgs();});
+    $("mi-all").addEventListener("click",()=>{imgs.forEach((x,i)=>{if(!x.out) return;setTimeout(()=>{const a=document.createElement("a");a.href=x.out;a.download=x.name+"-"+s.size+".jpg";document.body.appendChild(a);a.click();a.remove();},i*350);});});
+    const grid=$("mi-grid");
+    for(const x of imgs){
+      const b=await make(x.img,s); if(my!==gen) return;
+      if(x.out) URL.revokeObjectURL(x.out);
+      x.out=URL.createObjectURL(b);
+      const d=document.createElement("div");d.className="mi-item";
+      d.innerHTML=`<img alt="" src="${x.out}"><div class="mi-meta"><b>${esc(x.name)}</b><span>${kb(x.bytes)} → <b>${kb(b.size)}</b></span></div><a class="fbtn on" download="${esc(x.name)}-${s.size}.jpg" href="${x.out}">Download</a>`;
+      grid.appendChild(d);
+    }
+  };
+  const add=files=>{
+    const list=[...files].filter(f=>/^image\/(jpeg|png|webp)$/.test(f.type)&&f.size<=30*1048576);
+    if(!list.length){$("mi-out").innerHTML=`<div class="banner warn" style="margin-top:16px">Choose JPG, PNG or WEBP photos (up to 30 MB each).</div>`;return;}
+    let left=list.length;
+    list.forEach(f=>{
+      const url=URL.createObjectURL(f), img=new Image();
+      img.onload=()=>{imgs.push({name:(f.name||"product").replace(/\.[a-z0-9]+$/i,"").replace(/[^a-z0-9_-]+/gi,"-").slice(0,60)||"product",img,url,bytes:f.size});if(--left===0) renderImgs();};
+      img.onerror=()=>{URL.revokeObjectURL(url);if(--left===0) renderImgs();};
+      img.src=url;
+    });
+  };
+  const drop=$("mi-drop");
+  $("mi-file").addEventListener("change",e=>{add(e.target.files);e.target.value="";});
+  drop.addEventListener("dragover",e=>{e.preventDefault();drop.classList.add("over");});
+  drop.addEventListener("dragleave",()=>drop.classList.remove("over"));
+  drop.addEventListener("drop",e=>{e.preventDefault();drop.classList.remove("over");add(e.dataTransfer.files);});
+  let tm;
+  const re=()=>{$("mi-fillv").textContent=$("mi-fill").value;$("mi-qv").textContent=$("mi-q").value;clearTimeout(tm);tm=setTimeout(renderImgs,250);};
+  ["mi-fill","mi-q"].forEach(id=>$(id).addEventListener("input",re));
+  $("mi-size").addEventListener("change",re);
+  app.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{const [sz,f,q]=b.dataset.p.split(",");$("mi-size").value=sz;$("mi-fill").value=f;$("mi-q").value=q;app.querySelectorAll("[data-p]").forEach(x=>x.classList.toggle("on",x===b));re();}));
 }
 
 /* ============================================================
@@ -14382,6 +14571,7 @@ function route(){
   if(h==="ad-profit"){renderAdProfit();window.scrollTo(0,0);return;}
   if(h==="link-builder"){renderLinkBuilder();window.scrollTo(0,0);return;}
   if(h==="keyword-combiner"){renderKeywordCombiner();window.scrollTo(0,0);return;}
+  if(h==="meesho-shipping-calculator"){renderMeeshoShipping();window.scrollTo(0,0);return;}
   if(h==="label-cropper"||LC_PAGES[h]){renderLabelCropper(h);window.scrollTo(0,0);return;}
   if(h==="amazon-referral-fee"){renderReferralFee();window.scrollTo(0,0);return;}
   if(h==="amazon-closing-fee"){renderClosingFee();window.scrollTo(0,0);return;}
