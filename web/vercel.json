@@ -77,5 +77,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/health",
+      "destination": "/api/amazon?a=health"
+    }
   ]
 }

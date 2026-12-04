@@ -8,6 +8,7 @@
 //   POST ?a=disconnect    → forget the stored token
 //   GET  ?a=settlements   → {reports:[{id,start,end}]}   (paid plan)
 //   GET  ?a=report&id=…   → the settlement flat file, gzip  (paid plan)
+//   GET  ?a=health        → {ok:true}  (/api/health is rewritten to this)
 //
 // Nothing from a report is stored: it is fetched from Amazon and passed
 // straight to the seller's browser, where the tools parse it as before.
@@ -100,6 +101,9 @@ async function callback(req, res) {
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const a = String((req.query && req.query.a) || '');
+  // /api/health is rewritten here (vercel.json) so it does not take a function
+  // slot of its own: the free plan allows 12. Same answer as the old file.
+  if (a === 'health') return res.status(200).json({ ok: true });
   try {
     if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) return res.status(500).json({ error: 'server_misconfigured' });
     if (!sp.enabled()) {
