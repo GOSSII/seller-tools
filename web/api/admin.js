@@ -126,6 +126,33 @@ function visitorStats(rows, nowMs, nDays) {
   };
 }
 
+// cropper_daily rows → Label Cropper usage for the panel (IST days, like
+// visitorStats). sellers = unique browsers that cropped (first_ever summed).
+function cropperStats(rows, nowMs, nDays) {
+  const dayOf = ms => new Date(ms + IST_OFFSET_MS).toISOString().slice(0, 10);
+  const today = dayOf(nowMs), month = today.slice(0, 7);
+  const by = {};
+  const t = { sellers: 0, month: 0, pdfs: 0, labels: 0, amazon: 0, flipkart: 0, meesho: 0, other: 0 };
+  let since = null;
+  (rows || []).forEach(r => {
+    const d = String(r.day || '').slice(0, 10);
+    if (!d) return;
+    by[d] = r;
+    if (!since || d < since) since = d;
+    t.sellers += r.first_ever || 0;
+    if (d.slice(0, 7) === month) t.month += r.month_new || 0;
+    ['pdfs', 'labels', 'amazon', 'flipkart', 'meesho', 'other'].forEach(k => { t[k] += Number(r[k]) || 0; });
+  });
+  const days = [];
+  for (let i = (nDays || 30) - 1; i >= 0; i--) {
+    const d = dayOf(nowMs - i * 86400000);
+    days.push({ d, count: by[d] ? (by[d].sellers || 0) : 0 });
+  }
+  const td = by[today] || {};
+  return Object.assign(t, { today: td.sellers || 0, today_new: td.first_ever || 0, today_pdfs: td.pdfs || 0,
+    today_labels: Number(td.labels) || 0, since, days });
+}
+
 // Subscription statuses that mean "will charge again on its own".
 const SUB_RENEWING = ['authenticated', 'active', 'pending'];
 function subStatusOf(subs, userId) {
@@ -173,7 +200,7 @@ module.exports = async (req, res) => {
     }).catch(() => {});
 
     if (action === 'stats') {
-      const [pRes, eRes, payRes, prRes, ceRes, subRes, visRes] = await Promise.all([
+      const [pRes, eRes, payRes, prRes, ceRes, subRes, visRes, crRes, ctrRes] = await Promise.all([
         rest('GET', '/profiles?select=id,created_at&order=created_at.desc&limit=2000'),
         rest('GET', '/entitlements?select=user_id,plan,expires_at&limit=5000'),
         rest('GET', '/payments?select=user_id,plan,period,amount_paise,status,created_at&status=eq.paid&order=created_at.desc&limit=5000'),
@@ -182,7 +209,10 @@ module.exports = async (req, res) => {
         rest('GET', '/client_errors?select=at,route,message,source,line&order=at.desc&limit=50').catch(() => null),
         rest('GET', '/subscriptions?select=user_id,status&limit=5000').catch(() => null),
         // visits_daily too — missing until schema.sql is re-run
-        rest('GET', '/visits_daily?select=day,visitors,month_new,first_ever,sessions&order=day.desc&limit=1000').catch(() => null)
+        rest('GET', '/visits_daily?select=day,visitors,month_new,first_ever,sessions&order=day.desc&limit=1000').catch(() => null),
+        // cropper_daily — missing until schema.sql is re-run
+        rest('GET', '/cropper_daily?select=*&order=day.desc&limit=1000').catch(() => null),
+        rest('GET', '/counters?select=value&key=eq.label_cropper&limit=1').catch(() => null)
       ]);
       const profiles = (await jsonOf(pRes)) || [], ents = (await jsonOf(eRes)) || [], pays = (await jsonOf(payRes)) || [];
       const presence = (await jsonOf(prRes)) || [];
@@ -296,6 +326,12 @@ module.exports = async (req, res) => {
         visitors = visitorStats(visRows, now, 30);
       }
 
+      // Label Cropper usage (one row per day, ~2.7 years per page).
+      let cropper = null;
+      if (crRes && crRes.ok) cropper = cropperStats((await jsonOf(crRes)) || [], now, 30);
+      const ctr = ctrRes && ctrRes.ok ? ((await jsonOf(ctrRes)) || [])[0] : null;
+      const labelCounter = ctr ? Number(ctr.value) || 0 : null;
+
       // Top routes in the last 24h (by session count).
       const routeCounts = {};
       day.forEach(r => { const rt = r.route || '—'; routeCounts[rt] = (routeCounts[rt] || 0) + 1; });
@@ -327,6 +363,9 @@ module.exports = async (req, res) => {
         online_list: onlineList,
         visits_available: visitsAvailable,
         visitors,
+        cropper_available: !!cropper,
+        cropper,
+        label_counter: labelCounter,
         errors_available: errorsAvailable,
         errors_24h: errors24h,
         recent_errors: recentErrors
@@ -533,3 +572,4 @@ module.exports.revenuePrevMonthPaise = revenuePrevMonthPaise;
 module.exports.subStatusOf = subStatusOf;
 module.exports.userSearchFilter = userSearchFilter;
 module.exports.visitorStats = visitorStats;
+module.exports.cropperStats = cropperStats;

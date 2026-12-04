@@ -919,6 +919,16 @@
   .adm-row-inline{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .adm-row-inline .lp-btn{min-height:40px;padding:0 14px;font-size:13.5px}
   .adm-confirm{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--ink);flex-wrap:wrap}
+  .adm-lc{display:flex;align-items:center;gap:22px;flex-wrap:wrap;border:1px solid var(--line);border-radius:16px;padding:14px 18px;background:linear-gradient(90deg,#fff,#fff7ef);margin:0 0 16px}
+  .adm-lc .live{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.08em;color:#1f7a4a;border:1px solid #cfe6d8;border-radius:999px;padding:4px 10px}
+  .adm-lc .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#22a35a}
+  .adm-lc .n{display:flex;align-items:baseline;gap:8px}
+  .adm-lc .n b{font-size:26px;letter-spacing:-.02em}
+  .adm-lc .n span{font-size:11.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+  .adm-lc .pf{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .adm-lc .pf span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff;font-size:12.5px;color:var(--muted)}
+  .adm-lc .pf b{color:var(--ink);margin-left:6px}
+  .adm-lc .sub{flex-basis:100%;font-size:12.5px;color:var(--faint);margin-top:-8px}
   .adm-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
   @media(min-width:700px){.adm-kpis{grid-template-columns:repeat(4,1fr)}}
   .adm-kpi{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:#fff;min-width:0}
@@ -1255,9 +1265,18 @@
   .xchip b{font:700 14px/1 var(--fm)}
   .xchip.c1{left:0;top:6%}.xchip.c2{right:0;bottom:6%;animation-delay:-2s}
   .xchip.c3,.xchip.c4{display:none}
-  @media(min-width:600px){.xchip.c1{left:-2%;top:12%}.xchip.c2{right:0;top:4%;bottom:auto}.xchip.c3{display:flex;left:4%;bottom:12%;animation-delay:-4s}.xchip.c4{display:flex;right:2%;bottom:20%;animation-delay:-1s}}
+  @media(min-width:600px){.xchip.c1{left:-2%;top:12%}.xchip.c2{right:0;top:4%;bottom:auto}.xchip.c3{display:flex;left:2%;bottom:17%;animation-delay:-4s}.xchip.c4{display:flex;right:2%;bottom:20%;animation-delay:-1s}}
   .xchip.dk{background:var(--ink);color:#fff}.xchip.dk small{color:#9A9DA5}.xchip.dk .xci{background:#2A2D35}
   @keyframes xfloat{50%{transform:translateY(-12px)}}
+  .xbig{position:absolute;z-index:6;left:0;right:0;bottom:-4%;margin:0 auto;width:max-content;display:grid;grid-template-columns:auto auto;align-items:center;column-gap:14px;row-gap:3px;background:var(--or);color:#fff;text-decoration:none;border-radius:22px;padding:14px 20px 14px 18px;box-shadow:0 24px 50px -18px rgba(232,93,26,.65),0 0 0 4px rgba(255,255,255,.55);animation:xfloat 6s ease-in-out infinite;animation-delay:-3s}
+  .xbig-t{grid-row:1/3;font:800 12px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;background:#fff;color:var(--or);border-radius:10px;padding:8px 9px}
+  .xbig-n{font:800 24px/1.05 var(--fh,inherit);letter-spacing:-.01em}
+  .xbig-s{font:600 12px/1.2 var(--fm);opacity:.9}
+  .xbig i{position:absolute;right:-14px;top:-14px;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;font-size:18px;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+  .xbig:hover{filter:brightness(1.06)}.xbig:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+  @media(max-width:599px){.xchip.c2{display:none}}
+  @media(min-width:600px){.xbig{bottom:-3%;left:auto;right:-1%;margin:0;padding:16px 26px 16px 20px}.xbig-n{font-size:30px}.xbig-s{font-size:13px}}
+  @media(prefers-reduced-motion:reduce){.xbig{animation:none}}
   .xshadow{position:absolute;left:50%;top:79%;width:280px;height:44px;margin-left:-140px;background:radial-gradient(closest-side,rgba(22,24,29,.28),transparent);filter:blur(4px)}
 
   /* the parcel box (CSS 3D) */
@@ -2717,7 +2736,7 @@ const GUIDES={
       <p>Drop Meesho's <b>Sub_Order_Labels</b> PDF. Each label is cut along its border, and the SKU and quantity from the Product Details table are printed under it, so the packer knows what goes in each parcel. Step by step: <a href="/meesho-label-cropper">Meesho label cropper</a>.</p>
       ${gFaq([
         ["Is it free?","Yes. No account or login is needed."],
-        ["Are my customers' names and addresses uploaded?","No. The PDF is read and cropped inside your own browser and is never sent to a server. Only the number of labels cropped is counted, for the counter on this page."],
+        ["Are my customers' names and addresses uploaded?","No. The PDF is read and cropped inside your own browser and is never sent to a server. Only counts are sent: how many labels were cropped and from which marketplace, for the counter on this page and our usage numbers. No ID and nothing from the PDF."],
         ["Can I crop labels from different marketplaces together?","Yes. On the <b>All platforms</b> tab, drop Amazon, Flipkart and Meesho files together — each page is detected on its own. You can group the output by marketplace or courier."],
         ["How are the labels sorted?","By default each courier's labels come out together, SKU-wise inside each courier, so you can pack product by product and hand each courier one stack. A summary page lists every SKU and courier. Change the order in Print Settings."],
         ["Which printer do I need?","Any thermal label printer that prints 4×6 inch labels, or a normal printer with A4 paper."],
@@ -4467,6 +4486,17 @@ async function renderAdmin(){
       <div class="adm-kpi"><div class="k">Visitors · today</div><div class="v">—</div><div class="d">re-run schema.sql</div></div>
       <div class="adm-kpi"><div class="k">Visitors · this month</div><div class="v">—</div><div class="d">re-run schema.sql</div></div>
       <div class="adm-kpi"><div class="k">Visitors · all time</div><div class="v">—</div><div class="d">re-run schema.sql</div></div>`;
+  const lc=stats.cropper_available?stats.cropper:null;
+  const lcHtml=lc?`<div class="adm-lc" aria-label="Label Cropper usage">
+      <span class="live">LIVE</span><span style="font-weight:700">Label Cropper</span>
+      <div class="n"><b>${num(lc.sellers)}</b><span>Sellers</span></div>
+      <div class="n"><b>${num(lc.pdfs)}</b><span>PDFs generated</span></div>
+      <div class="n"><b>${num(lc.labels)}</b><span>Labels cropped</span></div>
+      <div class="pf"><span>Amazon<b>${num(lc.amazon)}</b></span><span>Flipkart<b>${num(lc.flipkart)}</b></span><span>Meesho<b>${num(lc.meesho)}</b></span>${lc.other?`<span>Other<b>${num(lc.other)}</b></span>`:""}</div>
+      <div class="sub">Today ${num(lc.today)} seller${lc.today===1?"":"s"} (${num(lc.today_new)} new) · ${num(lc.today_pdfs)} PDFs · ${num(lc.today_labels)} labels · this month ${num(lc.month)} sellers · ${lc.since?"counting since "+esc(saFmtDay(lc.since)):"counting starts with the next crop"}${stats.label_counter!=null?` · public counter on the site: ${num(stats.label_counter)}`:""}</div>
+    </div>`
+    :`<div class="adm-lc"><span style="font-weight:700">Label Cropper</span><span class="sub" style="margin:0">The <code>cropper_daily</code> table does not exist yet — re-run <code>web/db/schema.sql</code> in Supabase and seller counts start.</span></div>`;
+  const lcChart=lc&&lc.days.some(x=>x.count)?saBarChart("Label Cropper sellers · last 30 days",lc.days,"count","var(--orange)",n=>num(n)):"";
   const signups7=(stats.signups||[]).slice(-7).reduce((s,x)=>s+(x.count||0),0);
   const conv=stats.users_total?Math.round((stats.paid_count||0)/stats.users_total*100):0;
   const cur=stats.revenue_month_paise||0, prev=stats.revenue_prev_month_paise||0;
@@ -4488,6 +4518,8 @@ async function renderAdmin(){
     :'<p class="lede" style="margin:4px 0 2px">✅ Every paying user logged in within the last 14 days.</p>';
   app.innerHTML=`<div class="wrap page">
     <h2>Admin</h2>
+    ${lcHtml}
+    ${lcChart?`<div style="margin:0 0 16px">${lcChart}</div>`:""}
     <div class="adm-kpis">
       <div class="adm-kpi blue"><div class="k">Users</div><div class="v">${num(stats.users_total)}</div><div class="d ${signups7>0?"up":""}">${signups7>0?"+"+num(signups7)+" this week":"none this week"}</div></div>
       <div class="adm-kpi green"><div class="k">Paid · active</div><div class="v">${num(stats.paid_count)}</div><div class="d">${conv}% of users</div></div>
@@ -4873,7 +4905,7 @@ function renderHome(){
   setMeta("Free Amazon India seller tools — profit, fees & settlement analyzer",
     "Free calculators and tools for Amazon India sellers: true profit per SKU, FBA fees, settlement analyzer, GST report and a 4×6 label cropper for Amazon, Flipkart and Meesho. Files never leave your browser.");
   backBtn.hidden=true;
-  const chip=(cls,ic,k,v,style)=>`<div class="xchip ${cls}"><span class="xci">${xsvg(ic)}</span><span><small>${k}</small><b${style?` style="${style}"`:""}>${v}</b></span></div>`;
+  const chip=(cls,ic,k,v,style)=>`<div class="xchip ${cls}" aria-hidden="true"><span class="xci">${xsvg(ic)}</span><span><small>${k}</small><b${style?` style="${style}"`:""}>${v}</b></span></div>`;
   app.innerHTML=`<div class="xh" data-strip-class="xjs">
   <section class="xhero">
     <div class="xbgw" aria-hidden="true">munafa</div>
@@ -4889,9 +4921,10 @@ function renderHome(){
         ${homeMarkets()}
         <div class="xtrust"><span><i>✓</i>No login for free tools</span><span><i>✓</i>Files stay on your device</span><span><i>✓</i>2026 rate cards</span></div>
       </div>
-      <div class="xstage" id="xHeroStage" aria-hidden="true">
-        <div class="xshadow"></div>
-        <div class="xscene"><div class="xcube" id="xHeroCube" data-live>${xBox()}</div></div>
+      <div class="xstage" id="xHeroStage">
+        <div class="xshadow" aria-hidden="true"></div>
+        <div class="xscene" aria-hidden="true"><div class="xcube" id="xHeroCube" data-live>${xBox()}</div></div>
+        <a class="xbig" href="/label-cropper"><span class="xbig-t">Free</span><span class="xbig-n">Label Cropper</span><span class="xbig-s">Amazon · Flipkart · Meesho → 4×6</span><i aria-hidden="true">→</i></a>
         ${chip("c1","crop","A4 → 4×6","Labels ready")}
         ${chip("c2 dk","lock","Files uploaded","0, ever")}
         ${chip("c3","trend","To your bank · sample","₹29,582.35","color:var(--green)")}
@@ -10052,11 +10085,26 @@ function lcBody(page){
   const lcCountShow=(fromZero)=>{ if(lcCountTotal!==null) lcOdoSet(lcCountTotal,fromZero); };
   fetch("/api/counter?tool=label-cropper").then(r=>r.ok?r.json():null)
     .then(j=>{ if(j&&typeof j.value==="number"){ lcCountTotal=j.value; lcCountShow(true); } }).catch(()=>{});
-  const lcCountAdd=n=>{
+  // u (optional): admin-only usage tally — 0/1 flags (first crop today /
+  // this month / ever, remembered in localStorage as dates only) and the
+  // label count per marketplace. No id, nothing from the PDF.
+  const lcCountAdd=(n,u)=>{
     if(!(n>0)) return;
     if(lcCountTotal!==null){ lcCountTotal+=n; lcCountShow(false); }
     try{ fetch("/api/counter",{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({tool:"label-cropper",n})}).catch(()=>{}); }catch(e){}
+      body:JSON.stringify(u?{tool:"label-cropper",n,u}:{tool:"label-cropper",n})}).catch(()=>{}); }catch(e){}
+  };
+  let lcStatKey="";
+  const lcUsage=list=>{
+    const k=lcFiles.map(f=>f.name+":"+f.size+":"+f.lastModified).join("|");
+    if(!k||k===lcStatKey) return null;   // same files again (a settings change): not a new PDF
+    lcStatKey=k;
+    const day=new Date(Date.now()+19800000).toISOString().slice(0,10);
+    let st={}; try{ st=JSON.parse(localStorage.getItem("lc_use")||"{}")||{}; }catch(e){}
+    const u={s:st.d!==day?1:0,m:String(st.d||"").slice(0,7)!==day.slice(0,7)?1:0,f:st.d?0:1,a:0,fk:0,ms:0};
+    try{ localStorage.setItem("lc_use",JSON.stringify({d:day})); }catch(e){}
+    for(const x of list){ const m=x.mkt||LC_MKT[x.plat]||""; if(m==="Amazon") u.a++; else if(m==="Flipkart"||m==="Shopsy") u.fk++; else if(m==="Meesho") u.ms++; }
+    return u;
   };
   // Per-marketplace PDFs are built by a quiet extra run: it must not touch
   // the status line the main run owns.
@@ -11195,7 +11243,7 @@ function lcBody(page){
         </div>`:"";
       }
 
-      lcCountAdd(labels);
+      lcCountAdd(labels,lcQuiet?null:lcUsage(orderList));
       // Show each marketplace's own options, and what each file held.
       lcSeen=new Set(orderList.map(x=>x.box?x.plat:"amazon"));
       lcFileInfo=lcFiles.map((_,k)=>({err:badFiles[k]}));
