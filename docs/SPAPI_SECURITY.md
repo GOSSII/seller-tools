@@ -13,8 +13,12 @@ Protection Policy.
 | LWA access token | server memory, for one request | never saved or logged | about 1 hour (expires) |
 | Settlement report contents | passed straight through to the seller's browser | never saved or logged | not kept |
 
-No buyer PII is requested. Only the Finance and Accounting role is used, and
-only the Reports API (getReports, getReportDocument) is called.
+No buyer PII is requested. The profile asks only for unrestricted roles:
+Finance and Accounting, Amazon Fulfillment, Inventory and Order Tracking,
+Pricing, Product Listing, Brand Analytics and Selling Partner Insights. The
+code built so far (Phase 1) calls only the Reports API (getReports,
+getReportDocument) for settlement reports. Each later phase adds its calls
+here, and keeps the rule: pass data through, store nothing but the token.
 
 ## 2. Controls
 - **Transport:** HTTPS only, with HSTS (max-age 2 years) on the site. Amazon calls use HTTPS.
@@ -23,7 +27,7 @@ only the Reports API (getReports, getReportDocument) is called.
 - **OAuth state:** HMAC-SHA256 signed, expires after 15 minutes, and bound to the browser by an HttpOnly, Secure, SameSite=Lax nonce cookie. A link started in one browser cannot be finished in another, so one seller's Amazon cannot be attached to another user's account.
 - **Secrets:** `SPAPI_LWA_SECRET` and `SPAPI_TOKEN_KEY` are set only in Vercel → Project → Environment Variables (Production). They are never committed, never sent to the browser, and never logged.
 - **Admin accounts:** Vercel, Supabase, GitHub, the Google account gossiistudio@gmail.com and Seller Central use 2-step verification. Only the owner has access.
-- **Least privilege:** one role (Finance and Accounting); the code calls only the Reports API paths.
+- **Least privilege:** no restricted roles. Each feature calls only the API paths it needs; Phase 1 calls only the Reports API.
 - **Change control:** every change goes through a GitHub pull request with tests (qa/tests/amazon-api.test.mjs covers tampering, a stolen or expired state, revoked tokens, plan checks and path checks).
 - **Logging:** Vercel function logs (request path, status, timing). Our error log keeps messages for 30 days. Tokens and report contents are never put in logs or error messages.
 
