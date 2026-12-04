@@ -2520,7 +2520,7 @@ const HELP={
   "link-builder":{input:`Your ASIN is in <b>Inventory → Manage Inventory</b>, or in any product URL right after <code>/dp/</code>.`,
     steps:["Enter the ASIN, target keyword and cart quantity.","Copy the link you need: search, 2-step, canonical, or add-to-cart.","Open a link in your browser to test it before putting ad spend behind it."]},
   "meesho-shipping-calculator":{tag:"Input — your packed parcel and your Meesho rates",input:`Weigh one <b>packed</b> order (product + bag or box + label) and measure the outside of the parcel in cm. Your shipping charge per slab is in the <b>Meesho Supplier Panel</b>: it is shown when you add or edit a catalog.`,
-    steps:["Enter the packed weight in grams and the parcel's length, breadth and height in cm.","Open \"Your slab rates\" and type your own forward and RTO charges per slab (saved in this browser).","Read the tip: the exact grams or centimetres to cut to reach the next cheaper slab, and the money saved per month.","Optional: drop your product photos in the resizer. Each photo gets 4 versions (Standard, Light, Extra light, Tight crop) with the file size of each; the BEST one is picked for you, or click another and download."]},
+    steps:["Photos: drop your product photos in the resizer. Each one gets 4 versions (Standard, Light, Extra light, Tight crop) with the file size of each; the BEST one is picked for you, or click another and download.","Enter the packed weight in grams and the parcel's length, breadth and height in cm.","Open \"Your slab rates\" and type your own forward and RTO charges per slab (saved in this browser).","Read the tip: the exact grams or centimetres to cut to reach the next cheaper slab, and the money saved per month."]},
   "keyword-combiner":{input:`Best source words: <b>Advertising console → Sponsored ads reports → Search term report</b> — the words customers actually type.`,
     steps:["Paste word lists into A, B and (optionally) C — one term per line.","Pick broad / \"phrase\" / [exact] wrapping; enable reversed A↔B if word order matters.","Copy all combinations into your PPC campaign."]},
   "label-cropper":{tag:"Input — the label PDF from your seller panel",input:`<b>Amazon:</b> <b>Orders → Manage Orders</b> → tick your unshipped Easy Ship orders → <b>Print label &amp; invoice</b>.<br><b>Flipkart / Shopsy:</b> Seller Hub → <b>Orders</b> → select the orders → download the <b>label</b> PDF (label and invoice on one A4 page).<br><b>Meesho:</b> Supplier Panel → <b>Orders → Ready to Ship</b> → select the orders → <b>Label</b> (the <i>Sub_Order_Labels</i> PDF).<br>Drop the files here — several at once, from different marketplaces, is fine.`,
@@ -9306,9 +9306,27 @@ function renderMeeshoShipping(){
   let slabs=mscSlabs();
   app.innerHTML=`
     <div class="wrap page">
-      <h1>Meesho Shipping Charge Calculator</h1>
-      <p class="lede">Meesho charges shipping on the <b>higher</b> of the real weight and the box-size weight. Enter your packed parcel and see your slab, what you pay per order, and exactly how much lighter or smaller it must be to drop to a cheaper slab.</p>
+      <h1>Meesho Photo Resizer &amp; Shipping Charge Calculator</h1>
+      <p class="lede">Two free tools for Meesho sellers: make light, clean catalog photos, then check your shipping slab and how to drop to a cheaper one.</p>
       ${helpHtml("meesho-shipping-calculator")}
+      <h2 class="ms-h2" style="margin-top:8px">1. Catalog photo resizer</h2>
+      <p class="lede">Puts each product photo on a clean white square, compresses it and removes hidden photo data (camera, location). Good for fast catalog uploads and fewer image rejections. <b>It does not change your shipping charge</b>: that comes only from the packed weight and size (calculator below).</p>
+      <div class="card">
+        <div class="fields">
+          <div><label for="mi-q">Fine-tune compression: <span id="mi-qv">80</span>%</label><input id="mi-q" type="range" min="45" max="95" value="80"><p class="note" style="margin:4px 0 0">We make the 4 best versions for you. Move the slider to recompute, then download the one you like.</p></div>
+        </div>
+        <label class="sa-drop" id="mi-drop" style="margin-top:14px">
+          <div class="ico">🖼️</div>
+          <h3>Drop product photos here</h3>
+          <p>or click to choose — JPG, PNG or WEBP, many at once. Each photo gets 4 ready versions to pick from.</p>
+          <input type="file" id="mi-file" accept="image/jpeg,image/png,image/webp" multiple>
+        </label>
+        <div class="sa-priv">🔒 Your photos never leave your device. Everything happens on this page.</div>
+      </div>
+      <div id="mi-out"></div>
+
+      <h2 class="ms-h2">2. Meesho Shipping Charge Calculator</h2>
+      <p class="lede">Meesho charges shipping on the <b>higher</b> of the real weight and the box-size weight. Enter your packed parcel and see your slab, what you pay per order, and exactly how much lighter or smaller it must be to drop to a cheaper slab.</p>
       <div class="card">
         <div class="fields">
           <div><label for="ms-w">Packed weight (grams)</label><input id="ms-w" inputmode="decimal" value="450"></div>
@@ -9325,22 +9343,6 @@ function renderMeeshoShipping(){
         </details>
       </div>
       <div id="ms-out"></div>
-
-      <h2 class="ms-h2">Catalog photo resizer</h2>
-      <p class="lede">Puts each product photo on a clean white square, compresses it and removes hidden photo data (camera, location). Good for fast catalog uploads and fewer image rejections. <b>It does not change your shipping charge</b>: that comes only from the packed weight and size above.</p>
-      <div class="card">
-        <div class="fields">
-          <div><label for="mi-q">Fine-tune compression: <span id="mi-qv">80</span>%</label><input id="mi-q" type="range" min="45" max="95" value="80"><p class="note" style="margin:4px 0 0">We make the 4 best versions for you. Move the slider to recompute, then download the one you like.</p></div>
-        </div>
-        <label class="sa-drop" id="mi-drop" style="margin-top:14px">
-          <div class="ico">🖼️</div>
-          <h3>Drop product photos here</h3>
-          <p>or click to choose — JPG, PNG or WEBP, many at once. Each photo gets 4 ready versions to pick from.</p>
-          <input type="file" id="mi-file" accept="image/jpeg,image/png,image/webp" multiple>
-        </label>
-        <div class="sa-priv">🔒 Your photos never leave your device. Everything happens on this page.</div>
-      </div>
-      <div id="mi-out"></div>
     </div>`;
   const $=id=>document.getElementById(id);
   const num=id=>Math.max(0,parseFloat(String($(id).value).replace(/[^\d.]/g,""))||0);
