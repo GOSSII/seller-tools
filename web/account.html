@@ -365,11 +365,20 @@
   #ms-out,#mi-out{margin-top:16px}
   #ms-out .gnote{font-size:12.5px;color:var(--muted);line-height:1.55}
   #mi-drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
-  .mi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-  .mi-item{border:1px solid var(--line);border-radius:12px;padding:8px;background:#fff;display:flex;flex-direction:column;gap:6px}
-  .mi-item img{width:100%;aspect-ratio:1;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff}
   .mi-meta{font-size:12px;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
-  .mi-item .fbtn{text-align:center;text-decoration:none}
+  .mi-photo{padding:12px 0;border-top:1px solid var(--line)}
+  .mi-photo:first-child{border-top:0;padding-top:0}
+  .mi-ph{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;margin-bottom:8px;overflow-wrap:anywhere}
+  .mi-ph span{color:var(--muted,#667)}
+  .mi-vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:760px){.mi-vgrid{grid-template-columns:repeat(2,1fr)}}
+  .mi-v{position:relative;border:1.5px solid var(--line);border-radius:12px;padding:8px;background:#fff;display:flex;flex-direction:column;gap:6px;cursor:pointer;min-width:0}
+  .mi-v.sel{border-color:#22a35a;box-shadow:0 0 0 3px rgba(34,163,90,.18)}
+  .mi-v img{width:100%;aspect-ratio:1;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .mi-v .fbtn{text-align:center;text-decoration:none;margin-top:auto}
+  .mi-best{position:absolute;top:12px;left:12px;background:#1f7a4a;color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:999px}
+  .mi-dn{color:#1f7a4a}.mi-up{color:#b4491b}
+  .mi-rec{margin:10px 0 0;color:#1f7a4a;font-size:13.5px}
   @media(min-width:800px){.kwgrid{grid-template-columns:1fr 1fr 1fr}}
   .optrow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 
@@ -2481,7 +2490,7 @@ const HELP={
   "link-builder":{input:`Your ASIN is in <b>Inventory → Manage Inventory</b>, or in any product URL right after <code>/dp/</code>.`,
     steps:["Enter the ASIN, target keyword and cart quantity.","Copy the link you need: search, 2-step, canonical, or add-to-cart.","Open a link in your browser to test it before putting ad spend behind it."]},
   "meesho-shipping-calculator":{tag:"Input — your packed parcel and your Meesho rates",input:`Weigh one <b>packed</b> order (product + bag or box + label) and measure the outside of the parcel in cm. Your shipping charge per slab is in the <b>Meesho Supplier Panel</b>: it is shown when you add or edit a catalog.`,
-    steps:["Enter the packed weight in grams and the parcel's length, breadth and height in cm.","Open \"Your slab rates\" and type your own forward and RTO charges per slab (saved in this browser).","Read the tip: the exact grams or centimetres to cut to reach the next cheaper slab, and the money saved per month.","Optional: drop your product photos in the resizer to get clean white-background squares for the catalog."]},
+    steps:["Enter the packed weight in grams and the parcel's length, breadth and height in cm.","Open \"Your slab rates\" and type your own forward and RTO charges per slab (saved in this browser).","Read the tip: the exact grams or centimetres to cut to reach the next cheaper slab, and the money saved per month.","Optional: drop your product photos in the resizer. Each photo gets 4 versions (Standard, Light, Extra light, Tight crop) with the file size of each; the BEST one is picked for you, or click another and download."]},
   "keyword-combiner":{input:`Best source words: <b>Advertising console → Sponsored ads reports → Search term report</b> — the words customers actually type.`,
     steps:["Paste word lists into A, B and (optionally) C — one term per line.","Pick broad / \"phrase\" / [exact] wrapping; enable reversed A↔B if word order matters.","Copy all combinations into your PPC campaign."]},
   "label-cropper":{tag:"Input — the label PDF from your seller panel",input:`<b>Amazon:</b> <b>Orders → Manage Orders</b> → tick your unshipped Easy Ship orders → <b>Print label &amp; invoice</b>.<br><b>Flipkart / Shopsy:</b> Seller Hub → <b>Orders</b> → select the orders → download the <b>label</b> PDF (label and invoice on one A4 page).<br><b>Meesho:</b> Supplier Panel → <b>Orders → Ready to Ship</b> → select the orders → <b>Label</b> (the <i>Sub_Order_Labels</i> PDF).<br>Drop the files here — several at once, from different marketplaces, is fine.`,
@@ -9291,16 +9300,12 @@ function renderMeeshoShipping(){
       <p class="lede">Puts each product photo on a clean white square, compresses it and removes hidden photo data (camera, location). Good for fast catalog uploads and fewer image rejections. <b>It does not change your shipping charge</b>: that comes only from the packed weight and size above.</p>
       <div class="card">
         <div class="fields">
-          <div><label for="mi-size">Size</label><select id="mi-size"><option value="1024" selected>1024 × 1024 px</option><option value="1000">1000 × 1000 px</option><option value="800">800 × 800 px</option><option value="1500">1500 × 1500 px</option></select></div>
-          <div><label for="mi-fill">Product fills <span id="mi-fillv">94</span>% of the square</label><input id="mi-fill" type="range" min="60" max="100" value="94"></div>
-          <div><label for="mi-q">JPEG quality <span id="mi-qv">82</span>%</label><input id="mi-q" type="range" min="40" max="95" value="82"></div>
-          <div><label>Quick presets</label><div class="optrow" style="margin:0">
-            <button class="fbtn" type="button" data-p="1024,94,82">Standard</button><button class="fbtn" type="button" data-p="1024,94,62">Lite</button><button class="fbtn" type="button" data-p="800,95,58">Smallest</button><button class="fbtn" type="button" data-p="1000,98,75">Tight</button></div></div>
+          <div><label for="mi-q">Fine-tune compression: <span id="mi-qv">80</span>%</label><input id="mi-q" type="range" min="45" max="95" value="80"><p class="note" style="margin:4px 0 0">We make the 4 best versions for you. Move the slider to recompute, then download the one you like.</p></div>
         </div>
         <label class="sa-drop" id="mi-drop" style="margin-top:14px">
           <div class="ico">🖼️</div>
           <h3>Drop product photos here</h3>
-          <p>or click to choose — JPG, PNG or WEBP, many at once</p>
+          <p>or click to choose — JPG, PNG or WEBP, many at once. Each photo gets 4 ready versions to pick from.</p>
           <input type="file" id="mi-file" accept="image/jpeg,image/png,image/webp" multiple>
         </label>
         <div class="sa-priv">🔒 Your photos never leave your device. Everything happens on this page.</div>
@@ -9360,10 +9365,16 @@ function renderMeeshoShipping(){
   $("ms-reset").addEventListener("click",()=>{slabs=MSC_SLABS_DEF.map(r=>r.slice());try{localStorage.removeItem("msc_slabs");}catch(e){}drawRates();update();});
   update();
 
-  /* ---- photo resizer ---- */
-  const imgs=[]; // {name, img, url}
+  /* ---- photo resizer: 4 versions per photo ---- */
+  const VARS=[
+    {k:"std",t:"Standard",size:1024,fd:0,qd:0,why:"full 1024 px, best detail"},
+    {k:"lite",t:"Light",size:1024,fd:0,qd:-0.18,why:"full 1024 px size at a much smaller file"},
+    {k:"xl",t:"Extra light",size:800,fd:0.01,qd:-0.24,why:"smallest file, 800 px"},
+    {k:"tight",t:"Tight crop",size:1000,fd:0.04,qd:-0.06,why:"product bigger in the frame"}
+  ];
+  const imgs=[]; // {name, img, url, bytes, outs:{k:{url,size}}, sel, best}
   const kb=b=>b<1048576?Math.round(b/1024)+" KB":(b/1048576).toFixed(1)+" MB";
-  const setting=()=>({size:+$("mi-size").value,fill:+$("mi-fill").value/100,q:+$("mi-q").value/100});
+  const vset=v=>{const q=+$("mi-q").value/100,f=0.94;return {size:v.size,fill:Math.min(1,f+v.fd),q:Math.max(0.35,Math.min(0.95,q+v.qd))};};
   const make=(img,s)=>new Promise(res=>{
     const cv=document.createElement("canvas");cv.width=cv.height=s.size;
     const c=cv.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,s.size,s.size);
@@ -9373,24 +9384,44 @@ function renderMeeshoShipping(){
     c.drawImage(img,(s.size-w)/2,(s.size-h)/2,w,h);
     cv.toBlob(b=>res(b),"image/jpeg",s.q);
   });
+  const pct=(o,n)=>{const d=Math.round((1-n/o)*100);return d>=0?`<b class="mi-dn">${d}% smaller</b>`:`<b class="mi-up">${-d}% bigger</b>`;};
+  const fname=(x,v)=>`${x.name}-${v.k==="std"?"":v.k+"-"}${v.size}.jpg`;
+  const dl=(href,name)=>{const a=document.createElement("a");a.href=href;a.download=name;document.body.appendChild(a);a.click();a.remove();};
+  const freeOuts=x=>{if(x.outs) Object.values(x.outs).forEach(o=>URL.revokeObjectURL(o.url));x.outs=null;};
   let gen=0;
+  const rowHtml=(x,i)=>{
+    const best=VARS.find(v=>v.k===x.best);
+    return `<div class="mi-photo" data-r="${i}"><div class="mi-ph"><b>${esc(x.name)}</b><span>original ${kb(x.bytes)} · ${x.img.naturalWidth}×${x.img.naturalHeight}</span></div>
+      <div class="mi-vgrid">${VARS.map(v=>{const o=x.outs[v.k];return `<div class="mi-v${x.sel===v.k?" sel":""}" data-k="${v.k}" role="button" tabindex="0" aria-pressed="${x.sel===v.k}">${x.best===v.k?'<span class="mi-best">BEST</span>':""}<img alt="${esc(v.t)} version" src="${o.url}"><div class="mi-meta"><b>${v.t}</b><span>${v.size}×${v.size} · ${kb(o.size)} · ${pct(x.bytes,o.size)}</span></div><a class="fbtn on" download="${esc(fname(x,v))}" href="${o.url}">Download</a></div>`;}).join("")}</div>
+      <p class="mi-rec">Recommended: <b>${best.t}</b> — ${kb(x.outs[best.k].size)} (original was ${kb(x.bytes)}), ${best.why}. Smaller photos upload faster; click any version to pick it instead.</p></div>`;
+  };
   const renderImgs=async()=>{
     const out=$("mi-out");
     if(!imgs.length){out.innerHTML="";return;}
-    const my=++gen, s=setting();
-    out.innerHTML=`<div class="panel"><div class="uh" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap"><h4 style="margin:0">${imgs.length} photo${imgs.length>1?"s":""} · ${s.size}×${s.size} · quality ${Math.round(s.q*100)}%</h4><span><button class="copybtn" id="mi-all" type="button">Download all</button> <button class="fbtn" id="mi-clear" type="button">Clear</button></span></div><div class="mi-grid" id="mi-grid"></div></div>`;
-    $("mi-clear").addEventListener("click",()=>{imgs.forEach(x=>{URL.revokeObjectURL(x.url);x.out&&URL.revokeObjectURL(x.out);});imgs.length=0;renderImgs();});
-    $("mi-all").addEventListener("click",()=>{imgs.forEach((x,i)=>{if(!x.out) return;setTimeout(()=>{const a=document.createElement("a");a.href=x.out;a.download=x.name+"-"+s.size+".jpg";document.body.appendChild(a);a.click();a.remove();},i*350);});});
-    const grid=$("mi-grid");
-    for(const x of imgs){
-      const b=await make(x.img,s); if(my!==gen) return;
-      if(x.out) URL.revokeObjectURL(x.out);
-      x.out=URL.createObjectURL(b);
-      const d=document.createElement("div");d.className="mi-item";
-      d.innerHTML=`<img alt="" src="${x.out}"><div class="mi-meta"><b>${esc(x.name)}</b><span>${kb(x.bytes)} → <b>${kb(b.size)}</b></span></div><a class="fbtn on" download="${esc(x.name)}-${s.size}.jpg" href="${x.out}">Download</a>`;
-      grid.appendChild(d);
+    const my=++gen;
+    out.innerHTML=`<div class="panel"><div class="uh" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap"><h4 style="margin:0">Best versions (pick one)${imgs.length>1?` · ${imgs.length} photos`:""}</h4><span><button class="copybtn" id="mi-all" type="button">Download ${imgs.length>1?"all picked":"picked"}</button> <button class="fbtn" id="mi-clear" type="button">Clear</button></span></div><div id="mi-rows"><p class="note">Making versions…</p></div></div>`;
+    $("mi-clear").addEventListener("click",()=>{imgs.forEach(x=>{URL.revokeObjectURL(x.url);freeOuts(x);});imgs.length=0;renderImgs();});
+    $("mi-all").addEventListener("click",()=>{imgs.forEach((x,i)=>{if(!x.outs) return;const v=VARS.find(v=>v.k===x.sel);setTimeout(()=>dl(x.outs[v.k].url,fname(x,v)),i*350);});});
+    const rows=$("mi-rows");let first=true;
+    for(let i=0;i<imgs.length;i++){
+      const x=imgs[i], outs={};
+      for(const v of VARS){const b=await make(x.img,vset(v)); if(my!==gen){Object.values(outs).forEach(o=>URL.revokeObjectURL(o.url));return;} outs[v.k]={url:URL.createObjectURL(b),size:b.size};}
+      freeOuts(x); x.outs=outs;
+      // BEST = smallest file that still keeps at least 1000 px
+      x.best=VARS.filter(v=>v.size>=1000).reduce((m,v)=>outs[v.k].size<outs[m.k].size?v:m).k;
+      if(!x.picked) x.sel=x.best;
+      if(first){rows.innerHTML="";first=false;}
+      rows.insertAdjacentHTML("beforeend",rowHtml(x,i));
     }
   };
+  $("mi-out").addEventListener("click",e=>{
+    if(e.target.closest("a")) return;
+    const c=e.target.closest(".mi-v"); if(!c) return;
+    const row=c.closest(".mi-photo"), x=imgs[+row.dataset.r]; if(!x) return;
+    x.sel=c.dataset.k; x.picked=true;
+    row.querySelectorAll(".mi-v").forEach(d=>{const on=d===c;d.classList.toggle("sel",on);d.setAttribute("aria-pressed",on);});
+  });
+  $("mi-out").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("mi-v")){e.preventDefault();e.target.click();}});
   const add=files=>{
     const list=[...files].filter(f=>/^image\/(jpeg|png|webp)$/.test(f.type)&&f.size<=30*1048576);
     if(!list.length){$("mi-out").innerHTML=`<div class="banner warn" style="margin-top:16px">Choose JPG, PNG or WEBP photos (up to 30 MB each).</div>`;return;}
@@ -9408,10 +9439,8 @@ function renderMeeshoShipping(){
   drop.addEventListener("dragleave",()=>drop.classList.remove("over"));
   drop.addEventListener("drop",e=>{e.preventDefault();drop.classList.remove("over");add(e.dataTransfer.files);});
   let tm;
-  const re=()=>{$("mi-fillv").textContent=$("mi-fill").value;$("mi-qv").textContent=$("mi-q").value;clearTimeout(tm);tm=setTimeout(renderImgs,250);};
-  ["mi-fill","mi-q"].forEach(id=>$(id).addEventListener("input",re));
-  $("mi-size").addEventListener("change",re);
-  app.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{const [sz,f,q]=b.dataset.p.split(",");$("mi-size").value=sz;$("mi-fill").value=f;$("mi-q").value=q;app.querySelectorAll("[data-p]").forEach(x=>x.classList.toggle("on",x===b));re();}));
+  const re=()=>{$("mi-qv").textContent=$("mi-q").value;clearTimeout(tm);tm=setTimeout(renderImgs,300);};
+  $("mi-q").addEventListener("input",re);
 }
 
 /* ============================================================
