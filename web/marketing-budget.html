@@ -25,7 +25,7 @@
 <meta name="twitter:title" content="Amazon Marketing Budget Planner — Seller Tools India">
 <meta name="twitter:description" content="Turn a revenue target and a TACoS you choose into a monthly, weekly and daily ad budget.">
 <meta name="twitter:image" content="https://sellertoolsindia.com/og-card.png">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Amazon Marketing Budget Planner","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Turn a revenue target and a TACoS you choose into a monthly, weekly and daily ad budget.","url":"https://sellertoolsindia.com/marketing-budget","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"isPartOf":{"@type":"WebApplication","name":"Seller Tools India","url":"https://sellertoolsindia.com/"},"publisher":{"@type":"Organization","name":"Seller Tools India","url":"https://sellertoolsindia.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Seller Tools India","item":"https://sellertoolsindia.com/"},{"@type":"ListItem","position":2,"name":"Amazon Marketing Budget Planner","item":"https://sellertoolsindia.com/marketing-budget"}]}]</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Amazon Marketing Budget Planner","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Turn a revenue target and a TACoS you choose into a monthly, weekly and daily ad budget.","url":"https://sellertoolsindia.com/marketing-budget","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"isPartOf":{"@type":"WebApplication","name":"Seller Tools India","url":"https://sellertoolsindia.com/"},"publisher":{"@type":"Organization","name":"Seller Tools India","url":"https://sellertoolsindia.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Seller Tools India","item":"https://sellertoolsindia.com/"},{"@type":"ListItem","position":2,"name":"Amazon Marketing Budget Planner","item":"https://sellertoolsindia.com/marketing-budget"}]}]}</script>
 <style>
   :root{
     --ink:#0f1a2b; --muted:#5b6b82; --faint:#8b98ab;
@@ -4594,7 +4594,7 @@ ${visTiles}
             <tbody>${stats.recent_errors.slice(0,8).map(e2=>`<tr>
               <td style="white-space:nowrap">${esc(fmtDate(e2.at))}</td>
               <td>${esc(e2.route||"—")}</td>
-              <td>${esc((e2.message||"").slice(0,80))}</td></tr>`).join("")}</tbody></table></div>`
+              <td>${esc((e2.message||"").slice(0,80))}</td></tr>`).join("")}</tbody></table></div><p style="margin:10px 0 0"><button type="button" class="lp-btn" id="adm-clr-err" style="padding:6px 14px;font-size:13px">Clear errors</button> <span class="sa-sub" id="adm-clr-msg"></span></p>`
             :'<p style="font-size:13px;margin:2px 0"><span class="pchip g">0 in 24h</span> <span class="sa-sub">· nothing thrown in the last 30 days ✅</span></p>'}</div>
       </div>
     </div>
@@ -4625,6 +4625,14 @@ ${visTiles}
     adminShowUser(b.dataset.uid);
     setTimeout(()=>{const d=document.getElementById("adm-detail"); if(d) d.scrollIntoView({behavior:"smooth",block:"start"});},150);
   }));
+  const clrBtn=document.getElementById("adm-clr-err");
+  if(clrBtn) clrBtn.addEventListener("click",async()=>{
+    if(!confirm("Clear all logged JS errors? Use this after you have fixed them.")) return;
+    clrBtn.disabled=true;
+    try{ const r=await adminCall({action:"clear_errors"}); const j=await r.json().catch(()=>null);
+      if(r.ok&&j&&j.ok){ renderAdmin(); return; } }catch(e){}
+    clrBtn.disabled=false; const m=document.getElementById("adm-clr-msg"); if(m) m.textContent="Could not clear — try again.";
+  });
   const invBtn=document.getElementById("adm-inv-btn");
   if(invBtn) invBtn.addEventListener("click",async()=>{
     const msg=document.getElementById("adm-inv-msg");

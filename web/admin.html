@@ -26,7 +26,7 @@
 <meta name="twitter:title" content="Free Amazon India seller tools — profit, fees &amp; settlement analyzer">
 <meta name="twitter:description" content="Free calculators and tools for Amazon India sellers: true profit per SKU, FBA fees, settlement analyzer, GST report and a 4×6 label cropper for Amazon, Flipkart and Meesho. Files never leave your browser.">
 <meta name="twitter:image" content="https://sellertoolsindia.com/og-card.png">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Seller Tools India", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "description": "Analytics and recovery tools for Amazon India sellers \u2014 settlement analyzer, SAFE-T refund finder, RTO radar, storage and stranded-stock reports, ads optimizer and GST filing reports. All files processed in the browser.", "offers": [{"@type": "Offer", "price": "0", "priceCurrency": "INR", "name": "Free"}, {"@type": "Offer", "price": "199", "priceCurrency": "INR", "name": "Starter (monthly)"}, {"@type": "Offer", "price": "499", "priceCurrency": "INR", "name": "Pro (monthly)"}], "url": "https://sellertoolsindia.com/", "sameAs": ["https://www.instagram.com/sellertoolsindia/"]}, {"@context": "https://schema.org", "@type": "WebSite", "name": "Seller Tools India", "alternateName": "SellerToolsIndia", "url": "https://sellertoolsindia.com/"}, {"@context": "https://schema.org", "@type": "Organization", "name": "Seller Tools India", "url": "https://sellertoolsindia.com/", "logo": {"@type": "ImageObject", "url": "https://sellertoolsindia.com/icon-512.png", "width": 512, "height": 512}, "image": "https://sellertoolsindia.com/icon-512.png", "email": "gossiistudio@gmail.com", "areaServed": {"@type": "Country", "name": "India"}, "sameAs": ["https://www.instagram.com/sellertoolsindia/"]}]</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Seller Tools India","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Analytics and recovery tools for Amazon India sellers — settlement analyzer, SAFE-T refund finder, RTO radar, storage and stranded-stock reports, ads optimizer and GST filing reports. All files processed in the browser.","offers":[{"@type":"Offer","price":"0","priceCurrency":"INR","name":"Free"},{"@type":"Offer","price":"199","priceCurrency":"INR","name":"Starter (monthly)"},{"@type":"Offer","price":"499","priceCurrency":"INR","name":"Pro (monthly)"}],"url":"https://sellertoolsindia.com/","sameAs":["https://www.instagram.com/sellertoolsindia/"]},{"@type":"WebSite","name":"Seller Tools India","alternateName":"SellerToolsIndia","url":"https://sellertoolsindia.com/"},{"@type":"Organization","name":"Seller Tools India","url":"https://sellertoolsindia.com/","logo":{"@type":"ImageObject","url":"https://sellertoolsindia.com/icon-512.png","width":512,"height":512},"image":"https://sellertoolsindia.com/icon-512.png","email":"gossiistudio@gmail.com","areaServed":{"@type":"Country","name":"India"},"sameAs":["https://www.instagram.com/sellertoolsindia/"]}]}</script>
 <style>
   :root{
     --ink:#0f1a2b; --muted:#5b6b82; --faint:#8b98ab;
@@ -4552,7 +4552,7 @@ ${visTiles}
             <tbody>${stats.recent_errors.slice(0,8).map(e2=>`<tr>
               <td style="white-space:nowrap">${esc(fmtDate(e2.at))}</td>
               <td>${esc(e2.route||"—")}</td>
-              <td>${esc((e2.message||"").slice(0,80))}</td></tr>`).join("")}</tbody></table></div>`
+              <td>${esc((e2.message||"").slice(0,80))}</td></tr>`).join("")}</tbody></table></div><p style="margin:10px 0 0"><button type="button" class="lp-btn" id="adm-clr-err" style="padding:6px 14px;font-size:13px">Clear errors</button> <span class="sa-sub" id="adm-clr-msg"></span></p>`
             :'<p style="font-size:13px;margin:2px 0"><span class="pchip g">0 in 24h</span> <span class="sa-sub">· nothing thrown in the last 30 days ✅</span></p>'}</div>
       </div>
     </div>
@@ -4583,6 +4583,14 @@ ${visTiles}
     adminShowUser(b.dataset.uid);
     setTimeout(()=>{const d=document.getElementById("adm-detail"); if(d) d.scrollIntoView({behavior:"smooth",block:"start"});},150);
   }));
+  const clrBtn=document.getElementById("adm-clr-err");
+  if(clrBtn) clrBtn.addEventListener("click",async()=>{
+    if(!confirm("Clear all logged JS errors? Use this after you have fixed them.")) return;
+    clrBtn.disabled=true;
+    try{ const r=await adminCall({action:"clear_errors"}); const j=await r.json().catch(()=>null);
+      if(r.ok&&j&&j.ok){ renderAdmin(); return; } }catch(e){}
+    clrBtn.disabled=false; const m=document.getElementById("adm-clr-msg"); if(m) m.textContent="Could not clear — try again.";
+  });
   const invBtn=document.getElementById("adm-inv-btn");
   if(invBtn) invBtn.addEventListener("click",async()=>{
     const msg=document.getElementById("adm-inv-msg");
