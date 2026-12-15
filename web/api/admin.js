@@ -14,6 +14,7 @@
 //   revoke { user_id }                           → expire active entitlements now
 //   reset_devices { user_id }                    → delete devices + clear active session
 //   set_device_limit { user_id, limit }          → update profiles.device_limit
+//   clear_errors                                 → delete every row in client_errors
 //   delete_user { user_id, confirm_email }       → erase the account for good
 const { userFromToken, rest, bearer, auth } = require('./_lib/supa');
 
@@ -546,6 +547,13 @@ module.exports = async (req, res) => {
       // Reporting success on a failed write would tell the owner an
       // unauthorised device was kicked when it wasn't.
       if (!okBoth) return res.status(502).json({ error: 'db_error' });
+      return res.status(200).json({ ok: true });
+    }
+
+    if (action === 'clear_errors') {
+      const r = await rest('DELETE', '/client_errors?at=gte.1970-01-01');
+      await audit('clear_errors' + (r.ok ? '' : ':FAILED'));
+      if (!r.ok) return res.status(502).json({ error: 'db_error' });
       return res.status(200).json({ ok: true });
     }
 
